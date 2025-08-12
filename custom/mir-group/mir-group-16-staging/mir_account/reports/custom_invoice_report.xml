@@ -1,0 +1,346 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+
+        <template id="report_mir_custom_invoice">
+            <t t-call="web.html_container">
+                <t t-call="mir_account.mir_cement_external_layout">
+                    <style>
+                        .page{
+                        font-size: 11pt;
+                        }
+                        .sale_order, .challan{
+                        min-width: 140px;
+                        }
+                    </style>
+                    <div class="page">
+                        <div class="row mb-5">
+                            <div class="col-12 text-center">
+                                <h1 style="color: green; font-weight:bold">INVOICE</h1>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-4">
+                                <span style="color: green;">Invoice For</span>
+                                <br/>
+                                <t t-if="docs">
+                                    <div class="customer-name-and-address">
+                                        <p>
+                                            <t t-esc="docs[0].partner_id.name"/>
+                                            <br/>
+
+                                            <t t-if="docs[0].partner_id.street">
+                                                <span t-esc="docs[0].partner_id.street"/>
+                                            </t>
+                                            <t t-if="docs[0].partner_id.street2">
+                                                ,
+                                                <span t-esc="docs[0].partner_id.street2"/>
+                                            </t>
+                                            <t t-if="docs[0].partner_id.city">
+                                                ,
+                                                <span t-esc="docs[0].partner_id.city"/>
+                                            </t>
+                                            <t t-if="docs[0].partner_id.state_id">
+                                                ,
+                                                <span t-esc="docs[0].partner_id.state_id.name"/>
+                                            </t>
+                                            <t t-if="docs[0].partner_id.zip">
+                                                ,
+                                                <span t-esc="docs[0].partner_id.zip"/>
+                                            </t>
+                                            <t t-if="docs[0].partner_id.country_id">
+                                                ,
+                                                <span t-esc="docs[0].partner_id.country_id.name"/>
+                                            </t>
+                                        </p>
+                                    </div>
+                                </t>
+                            </div>
+
+                            <div class="col-4">
+                                <p>
+                                    <span style="color: green;">Project Name</span>
+                                    <br/>
+                                    <t t-if="docs">
+                                        <t t-esc="docs[0].sale_id.project_name"/>
+                                    </t>
+                                </p>
+
+                            </div>
+
+                            <div class="col-2" style="color:green">
+                                <span>Invoice</span>
+                                <br/>
+                                <span>Invoice Date</span>
+                                <br/>
+                                <span>Due Date</span>
+                                <br/>
+                                <span>Carrying Mode</span>
+                                <br/>
+                            </div>
+
+                            <div class="col-2">
+                                <span style="color:green">
+                                    <t t-if="docs">
+                                        <t t-esc="docs[0].name"/>
+                                    </t>
+                                </span>
+                                <br/>
+                                <span>
+                                    <t t-if="docs">
+                                        <t t-esc="docs[0].invoice_date"/>
+                                    </t>
+                                </span>
+                                <br/>
+                                <span>
+                                    <t t-if="docs">
+                                        <t t-esc="docs[0].deadline"/>
+                                    </t>
+                                </span>
+                                <br/>
+                                <span>
+                                    <t t-if="docs">
+                                        <span t-field="docs[0].sale_id.transport_mode"/>
+                                    </t>
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="row mt-3">
+                            <div class="col-12">
+                                <table t-attf-style="border-color: black; color: black; border: none;"
+                                       class="table table-bordered table-sm text-center">
+                                    <thead style="color: green;" class="font-weight-bold">
+                                        <tr>
+                                            <th>Order Ref.</th>
+                                            <th>Challan No.</th>
+                                            <th>Delivery Date</th>
+                                            <!--                                            <th>Delivery Address</th>-->
+                                            <th>Product</th>
+                                            <th>Unit of Measure</th>
+                                            <th>Rate</th>
+                                            <th>Quantity</th>
+                                            <th>Amount (Taka)</th>
+                                        </tr>
+                                    </thead>
+
+                                    <tbody>
+                                        <t t-foreach="docs" t-as="invoice">
+                                            <t t-foreach="invoice.invoice_line_ids" t-as="invoice_line">
+                                                <t t-set="product_description"
+                                                   t-value="invoice_line.get_product_description()"/>
+                                                <tr>
+                                                    <td class="sale_order">
+                                                        <span t-field="invoice.sale_id.name"/>
+                                                    </td>
+                                                    <td class="challan">
+                                                        <span t-field="invoice.stock_picking_ids.name"/>
+                                                    </td>
+                                                    <td>
+                                                        <span t-field="invoice.stock_picking_ids.date_done"
+                                                              t-options="{'widget': 'date'}"/>
+                                                    </td>
+                                                    <!--                                                    <td style="text-align: left;">-->
+                                                    <!--                                                        <t t-if="len(invoice.stock_picking_ids) == 1">-->
+                                                    <!--                                                            <span t-field="invoice.stock_picking_ids.customer_delivery_id.customer_address"/>-->
+                                                    <!--                                                        </t>-->
+                                                    <!--                                                    </td>-->
+                                                    <td>
+                                                        <span t-esc="product_description"/>
+                                                    </td>
+                                                    <td>
+                                                        <span t-field="invoice_line.product_uom_id.name"/>
+                                                    </td>
+                                                    <td>
+                                                        <t t-esc="'%.2f'% invoice_line.price_unit"/>
+                                                    </td>
+                                                    <td>
+                                                        <t t-if="invoice.move_type == 'out_refund'">
+                                                            <t t-esc="'%.2f' % (-invoice_line.quantity)"/>
+                                                        </t>
+                                                        <t t-else="">
+                                                            <t t-esc="'%.2f' % invoice_line.quantity"/>
+                                                        </t>
+                                                    </td>
+                                                    <td>
+                                                        <t t-if="invoice.move_type == 'out_refund'">
+                                                            <span t-esc="-invoice_line.price_subtotal"/>
+                                                        </t>
+                                                        <t t-else="">
+                                                            <span t-esc="invoice_line.price_subtotal"/>
+                                                        </t>
+                                                    </td>
+                                                </tr>
+                                            </t>
+                                        </t>
+                                    </tbody>
+
+                                    <tbody>
+                                        <tr style="text-align: right; font-weight: bold;">
+                                            <td colspan="6">Total</td>
+                                            <t t-set="total_quantity"
+                                               t-value="sum(line.quantity * (-1 if line.move_id.move_type == 'out_refund' else 1) for line in docs.invoice_line_ids)"/>
+                                            <td>
+                                                <span t-esc="'%.2f' % total_quantity"/>
+                                            </td>
+                                            <td>
+                                                <t t-set="total_amount"
+                                                   t-value="sum(line.price_subtotal * (-1 if line.move_id.move_type == 'out_refund' else 1) for line in docs.invoice_line_ids)"/>
+                                                <span t-esc="'{:,.2f}'.format(total_amount)"/>
+                                                <span t-field="docs.currency_id.symbol"/>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div>
+                                <strong>In word:</strong>
+                                <t t-set="total_amount"
+                                   t-value="sum(line.price_subtotal * (-1 if line.move_id.move_type == 'out_refund' else 1) for line in docs.invoice_line_ids)"/>
+                                <t t-set="amount_in_words" t-value="docs.number_to_word(total_amount)"/>
+                                <span t-esc="amount_in_words"/>
+                            </div>
+                        </div>
+
+                        <div class="row mt-4">
+                            <div class="col-6">
+                                <p>
+                                    <strong>Terms and Conditions</strong>
+                                </p>
+                                <p>
+                                    <t t-if="docs">
+                                        <div class="terms-and-conditions">
+                                            <p>
+                                                <t t-esc="docs[0].narration"/>
+                                            </p>
+                                        </div>
+                                    </t>
+                                </p>
+                            </div>
+
+                            <div class="col-6" style="text-align: right;">
+                                <p>
+                                    <strong>Invoice Printed By</strong>
+                                </p>
+                                <p>
+                                    <span t-esc="user.name"/>
+                                </p>
+                                <p>
+                                    <span t-esc="user.phone"/>
+                                </p>
+                                <p>
+                                    <span t-esc="user.email"/>
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="row text-center">
+                            <div class="col-12">
+                                <h5>Original Copy</h5>
+                                <p>This is a computer generated document. It requires no signature</p>
+                            </div>
+
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </template>
+
+        <template id="mir_cement_external_layout">
+            <t t-if="not o" t-set="o" t-value="doc"/>
+
+            <t t-if="not company">
+                <!-- Multicompany -->
+                <t t-if="company_id">
+                    <t t-set="company" t-value="company_id"/>
+                </t>
+                <t t-elif="o and 'company_id' in o and o.company_id.sudo()">
+                    <t t-set="company" t-value="o.company_id.sudo()"/>
+                </t>
+                <t t-else="else">
+                    <t t-set="company" t-value="res_company"/>
+                </t>
+            </t>
+
+            <!--            <t t-if="company.external_report_layout_id" t-call="{{company.external_report_layout_id.sudo().key}}">-->
+            <!--                <t t-out="0"/>-->
+            <!--            </t>-->
+            <t t-call="mir_account.mir_cement_external_layout_standard">
+                <t t-out="0"/>
+            </t>
+
+        </template>
+
+        <template id="mir_cement_external_layout_standard">
+            <div t-attf-class="header o_company_#{company.id}_layout" t-att-style="report_header_style">
+                <div class="row">
+                    <div class="col-3 mb4">
+                        <img t-if="company.logo" t-att-src="image_data_uri(company.logo)" style="max-height: 100px;"
+                             alt="Logo"/>
+                    </div>
+                    <div t-if="company.logo or company.report_header" class="col-9 zero_min_height text-end">
+                        <div name="company_address">
+                            <ul class="list-unstyled">
+                                <li t-if="company.is_company_details_empty">
+                                    <t t-esc="company.partner_id"
+                                       t-options='{"widget": "contact", "fields": ["address", "name"], "no_marker": true}'/>
+                                </li>
+                                <li t-else="">
+                                    <t t-esc="company.company_details"/>
+                                </li>
+                                <li t-if="forced_vat">
+                                    <t t-esc="company.country_id.vat_label or 'Tax ID'"/>:
+                                    <span t-esc="forced_vat"/>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div t-attf-class="article o_report_layout_standard o_company_#{company.id}_layout {{  'o_report_layout_background' if company.layout_background in ['Geometric', 'Custom']  else  '' }}"
+                 t-attf-style="background-image: url({{ 'data:image/png;base64,%s' % company.layout_background_image.decode('utf-8') if company.layout_background_image and company.layout_background == 'Custom' else '/base/static/img/bg_background_template.jpg' if company.layout_background == 'Geometric' else ''}});"
+                 t-att-data-oe-model="o and o._name" t-att-data-oe-id="o and o.id"
+                 t-att-data-oe-lang="o and o.env.context.get('lang')">
+                <div class="pt-2">
+                    <!-- This div ensures that the address is not cropped by the header. -->
+                    <t t-call="web.address_layout"/>
+                </div>
+                <t t-out="0"/>
+            </div>
+
+            <div t-attf-class="footer o_standard_footer o_company_#{company.id}_layout">
+                <div class="text-center" style="border-top: 1px solid black;">
+                    <ul class="list-inline mb4">
+                        <div t-field="company.report_footer"/>
+                    </ul>
+
+                    <div t-if="report_type == 'pdf'" class="text-muted">
+                        Page:
+                        <span class="page"/>
+                        /
+                        <span class="topage"/>
+                    </div>
+                    <div t-if="report_type == 'pdf' and display_name_in_footer" class="text-muted">
+                        <span t-field="o.name"/>
+                    </div>
+                </div>
+            </div>
+        </template>
+
+        <record id="action_mir_custom_invoice_report" model="ir.actions.report">
+            <field name="name">Invoice Report</field>
+            <field name="model">account.move</field>
+            <field name="report_type">qweb-html</field>
+            <field name="report_name">mir_account.report_mir_custom_invoice</field>
+            <field name="report_file">mir_account.report_mir_custom_invoice</field>
+            <field name="binding_model_id" ref="model_account_move"/>
+            <field name="binding_type">report</field>
+        </record>
+
+    </data>
+</odoo>

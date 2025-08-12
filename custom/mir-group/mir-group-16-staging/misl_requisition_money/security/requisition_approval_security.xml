@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <data>
+
+        <record id="misl_requisition_money" model="res.groups">
+            <field name="name">Money Requisition</field>
+            <field name="category_id" ref="misl_requisition.module_category_requisition_master"/>
+        </record>
+
+        <record id="misl_requisition.misl_requisition_all" model="res.groups">
+            <field name="implied_ids" eval="[(4, ref('misl_requisition_money.misl_requisition_money'))]"/>
+        </record>
+
+    </data>
+</odoo>

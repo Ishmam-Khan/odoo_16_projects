@@ -1,0 +1,23 @@
+<odoo>
+  <data>
+
+    <record id="mrp_stock_picking_form_view" model="ir.ui.view">
+      <field name="name">mrp.stock.picking.form.view</field>
+      <field name="model">stock.picking</field>
+      <field name="inherit_id" ref="stock.view_picking_form" />
+      <field name="arch" type="xml">
+
+        <xpath expr="//header" position="inside">
+          <button name="button_create_mo" string="Create MO" class="btn btn-info" type="object" attrs="{'invisible': ['|', '|', ('state', 'not in', ('confirmed', 'assigned')), ('picking_type_code', 'not in', ('outgoing', 'internal')), ('show_check_availability', '=', False)]}" />
+        </xpath>
+
+        <xpath expr="//field[@name='move_ids_without_package']/tree/field[@name='product_uom']"
+               position="after">
+          <field name="auto_mo_bom_id" domain="[('product_id', '=', product_id)]" attrs="{'column_invisible': ['|', '&amp;', ('parent.picking_type_code', '=', 'incoming'), ('parent.src_location_usage', '=', 'supplier'), '&amp;', ('parent.picking_type_code', '=', 'outgoing'), ('parent.dest_location_usage', '=', 'supplier')]}"/>
+        </xpath>
+
+      </field>
+    </record>
+
+  </data>
+</odoo>

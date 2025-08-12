@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="lc_report_wizard_view" model="ir.ui.view">
+        <field name="name">lc.report.wizard.view</field>
+        <field name="model">lc.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <group>
+                        <field name="lc_data_id" options="{'no_create': True}" required="True"/>
+                        <field name="lc_number" options="{'no_create': True}"/>
+                        <field name="picking_id"  options="{'no_create': True}"/>
+                        <field name="picking_ids"  options="{'no_create': True}" widget="many2many_tags" invisible="1"/>
+                        <field name="move_ids_without_package" invisible="1"/>
+<!--                        <field name="item_cost_id"/>-->
+                        <field name="cost_material_debit" invisible="1"/>
+
+                        <field name="company_id" options="{'no_create': True}"/>
+                    </group>
+                </group>
+                <footer>
+                    <button name="preview_pdf" string="Preview" type="object" class="btn-outline-info"/>
+                    <button name="print_pdf" string="Print PDF" icon="fa-print" type="object"
+                            class="btn-outline-primary"/>
+                    <button string="Cancel" class="btn-outline-danger" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_mg_lc_report_wizard" model="ir.actions.act_window">
+        <field name="name">LC Report</field>
+        <field name="res_model">lc.wizard</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="lc_report_wizard_view"/>
+        <field name="target">new</field>
+    </record>
+
+
+    <menuitem id="landed_cost_report_root" name="Reporting" parent="mir_lc.menu_root"
+                  groups="stock.group_stock_user" sequence="25"/>
+    <menuitem id="lc_report_menu"
+              name="Landed Cost Report"
+              parent="mir_lc.landed_cost_report_root"
+              groups="stock.group_stock_user"
+              action="action_mg_lc_report_wizard"
+              sequence="35"/>
+</odoo>

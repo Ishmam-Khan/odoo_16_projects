@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <record id="solid_attachment_category" model="ir.module.category">
+            <field name="name">Attachment</field>
+            <field name="sequence">12</field>
+        </record>
+
+        <record id="solid_attachment_deletion_group" model="res.groups">
+            <field name="name">Delete Attachment</field>
+             <field name="category_id" ref="solid_account.solid_attachment_category"/>
+        </record>
+    </data>
+</odoo>

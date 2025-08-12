@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!--    mir block challan dot print-->
+    <record id="action_report_block_challan_dot_print" model="ir.actions.report">
+        <field name="name">Mir Block Challan Dot Print</field>
+        <field name="model">stock.picking</field>
+        <field name="report_type">qweb-html</field>
+        <field name="report_name">mir_challan_dot_print.report_block_challan_dot_print</field>
+        <field name="report_file">mir_challan_dot_print.report_block_challan_dot_print</field>
+        <field name="binding_model_id" ref="model_stock_picking"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <!--    mcpl challan dot print-->
+    <record id="action_report_mcpl_challan_dot_print" model="ir.actions.report">
+        <field name="name">MCPL Challan Dot Print</field>
+        <field name="model">stock.picking</field>
+        <field name="report_type">qweb-html</field>
+        <field name="report_name">mir_challan_dot_print.report_mcpl_challan_dot_print</field>
+        <field name="report_file">mir_challan_dot_print.report_mcpl_challan_dot_print</field>
+        <field name="binding_model_id" ref="model_stock_picking"/>
+        <field name="binding_type">report</field>
+    </record>
+
+        <!--    mir cement dot challan-->
+    <record id="action_report_mir_cement_dot_challan" model="ir.actions.report">
+        <field name="name">Mir Cement Dot Challan</field>
+        <field name="model">stock.picking</field>
+        <field name="report_type">qweb-html</field>
+        <field name="report_name">mir_challan_dot_print.report_mir_cement_dot_challan</field>
+        <field name="report_file">mir_challan_dot_print.report_mir_cement_dot_challan</field>
+        <field name="binding_model_id" ref="model_stock_picking"/>
+        <field name="binding_type">report</field>
+    </record>
+</odoo>

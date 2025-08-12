@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+fleet_company_fleet_user_access,fleet_company_fleet_user_access,model_fleet_company,fleet.fleet_group_user,1,1,1,1
+rental_vehicle_fleet_user_access,rental_vehicle_fleet_user_access,model_rental_vehicle,fleet.fleet_group_user,1,1,1,1
+rental_vehicle_driver_fleet_user_access,rental_vehicle_driver_fleet_user_access,model_rental_vehicle_driver,fleet.fleet_group_user,1,1,1,1

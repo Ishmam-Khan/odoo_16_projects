@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <record id="seq_requi_mfr" model="ir.sequence">
+            <field name="name">Requisition Manufacturing Sequence</field>
+            <field name="code">requisition.manufacture</field>
+            <field name="prefix">MFR-</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+    </data>
+</odoo>

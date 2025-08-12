@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="requisition_master_tree_only_money" model="ir.ui.view">
+            <field name="name">requisition.master.tree.only.money</field>
+            <field name="model">requisition.master</field>
+            <field name="arch" type="xml">
+                <tree string="Requisition Tree">
+                    <field name="name"/>
+                    <field name="requisition_type" string="Requisition Type"/>
+                    <field name="method" optional="hide"/>
+                    <field name="item_type"/>
+                    <field name="employee_id"/>
+                    <field name="requisition_date"/>
+                    <field name="company_id"/>
+                    <field name="stage_id"/>
+                    <field name="state"/>
+                    <field name="requested_amount" sum="Subtotal"/>
+                    <field name="description"/>
+                </tree>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window" id="action_requisition_money_list_menu_action">
+            <field name="name">Money Requisition</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">requisition.master</field>
+            <field name="view_mode">kanban,tree,form</field>
+            <field name="search_view_id" ref="misl_requisition.requisition_master_search"/><field name="view_ids"
+                   eval="[(5, 0, 0),
+                          (0, 0, {'view_mode': 'tree', 'view_id': ref('requisition_master_tree_only_money')}),
+                          (0, 0, {'view_mode': 'kanban', 'view_id': ref('misl_requisition.requisition_kanban_view')})
+                          ]"/>
+
+            <field name="domain">[('requisition_type', '=', 'money')]</field>
+            <field name="context">{
+                "default_requisition_type":'money',
+                "default_item_type": 'money',
+                }
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window" id="action_requisition_money_list">
+            <field name="name">Money Requisition</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">requisition.master</field>
+            <field name="view_mode">tree,form</field>
+            <field name="search_view_id" ref="misl_requisition.requisition_master_search"/>
+            <field name="domain">[('master_requisition', '=', active_id), ('requisition_type', '=', 'money')]</field>
+            <field name="context">{
+                "default_master_requisition":active_id,
+                "default_user_id": uid,
+                }
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window" id="action_po_list">
+            <field name="name">Purchase Orders</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">purchase.order</field>
+            <field name="view_mode">tree,form</field>
+            <field name="domain">[('money_requisition_id','=',active_id)]</field>
+            <field name="context">{
+                "default_money_requisition_id":active_id,
+                "default_user_id": uid,
+                }
+            </field>
+        </record>
+
+        <record id="requisition_form_inherit" model="ir.ui.view">
+            <field name="name">inherit.requisition.form</field>
+            <field name="model">requisition.master</field>
+            <field name="inherit_id" ref="misl_requisition.requisition_master_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//header" position="inside">
+                    <field name="approve_money" invisible="1"/>
+                    <field name="user_can_cancel" invisible="1"/>
+                </xpath>
+                <xpath expr="//button[@name='action_cancel']" position="before">
+                    <button string="Post"
+                                attrs="{'invisible': ['|', ('state', '!=', 'approved'), ('requisition_type', '!=', 'money')]}"
+                                name="action_post"
+                                type="object"
+                                class="oe_highlight" groups="account.group_account_user"/>
+                </xpath>
+
+                <xpath expr="//button[@name='action_cancel']" position="attributes">
+                    <attribute name="attrs">{'invisible': ['|', '|', '|', ('state', 'in', ('draft', 'cancel')), '&amp;', ('requisition_type', '!=', 'money'),('user_can_approve', '=', False), '&amp;',('requisition_type', '!=', 'money'),('is_final', '=', True), '&amp;', ('requisition_type', '=', 'money'), ('user_can_cancel', '=', False)]}</attribute>
+                </xpath>
+                <xpath expr="//field[@name='receiving_status']" position="before">
+                    <field name="pay_to" attrs="{'invisible': [('item_type', '!=', 'money')]}"/>
+                    <field name="requested_amount" attrs="{'invisible': [('item_type', '!=', 'money')]}"/>
+                    <field name="total_amount" attrs="{'invisible': ['|', ('item_type', '!=', 'money'), ('requisition_type', '!=', 'use')]}"/>
+                    <field name="total_received_money"
+                           attrs="{'invisible': ['|', ('item_type', '!=', 'money'), ('requisition_type', '!=', 'use')]}"/>
+                    <field name="remaining_amount"
+                           attrs="{'invisible': ['|', ('item_type', '!=', 'money'), ('requisition_type', '!=', 'use')]}"/>
+<!--                    <field name="payment_method"-->
+<!--                           attrs="{'invisible': ['|', ('requisition_type', '!=', 'money'), ('state', 'not in', ('approved', 'closed'))], 'readonly': [('state', '!=', 'approved')]}"/>-->
+                    <field name="journal_id"
+                           attrs="{'invisible': ['|', ('requisition_type', '!=', 'money'), ('state', 'not in', ('approved', 'closed'))], 'readonly': [('state', '!=', 'approved')]}"/>
+                    <field name="credit_account_id"
+                           attrs="{'invisible': ['|', ('requisition_type', '!=', 'money'), ('state', 'not in', ('approved', 'closed'))], 'readonly': [('state', '!=', 'approved')]}"/>
+                    <field name="move_id" attrs="{'invisible': [('move_id', '=', False)]}"/>
+                </xpath>
+
+                <xpath expr="//notebook/page[@id='requi_tab_product']" position="after">
+                    <page id="requi_tab_money" string="Particular"
+                          attrs="{'invisible': ['|',('item_type','=', False),('item_type', '!=', 'money')]}">
+                        <field name="money_requisition_id"
+                               attrs="{'readonly': [('state', 'in', ('cancel', 'approved'))]}">
+                            <tree string="Requisition Lines" editable="bottom">
+                                <field name="master_requisition_line_id" invisible="1" force_save="1"/>
+                                <field name="requisition_type" invisible='1' string="Requisition Type"/>
+                                <field name="product_id"
+                                       options="{'no_create_edit': True, 'no_open': True, 'no_create':True}"
+                                       attrs="{'readonly': [('parent.master_requisition', '!=', False)]}" domain="[('detailed_type', '=', 'service')]"
+                                       force_save="1"/>
+                                <field name="amount"/>
+                                <field name="approved_amount"
+                                       attrs="{'column_invisible': [('parent.requisition_type', '!=', 'use')]}"/>
+                                <field name="received_money"
+                                       attrs="{'column_invisible': [('parent.requisition_type', '!=', 'use')]}"/>
+                                <field name="remaining_amount"
+                                       attrs="{'column_invisible': [('parent.requisition_type', '!=', 'use')]}"/>
+                                <field name="reason" string="remarks"/>
+                            </tree>
+
+                        </field>
+                    </page>
+                </xpath>
+
+                <xpath expr="//div[@name='button_box']" position="inside">
+
+                    <button name="%(action_requisition_money_list)d"
+                            type="action"
+                            class="oe_stat_button"
+                            style="height: 60px;"
+                            icon="fa-money"
+                            attrs="{'invisible': ['|', ('money_requisition_count', '=', 0), ('requisition_type', '!=', 'use')]}">
+                        <div class="o_field_widget o_stat_info">
+                            <field name="money_requisition_count" widget="statinfo" nolabel="1"/>
+                            <span class="o_stat_text">Money</span>
+                            <span class="o_stat_text">Requisitions</span>
+                        </div>
+<!--                        <field name="manpower_requisition_count" widget="statinfo" string="Manpower Requisitions"/>-->
+                    </button>
+
+                    <button name="%(action_po_list)d"
+                            type="action"
+                            class="oe_stat_button"
+                            style="height: 60px;"
+                            icon="fa-money"
+                            attrs="{'invisible': ['|', ('money_purchase_count', '=', 0), ('requisition_type', '!=', 'money')]}">
+                        <div class="o_field_widget o_stat_info">
+                            <field name="money_purchase_count" widget="statinfo" nolabel="1"/>
+                            <span class="o_stat_text">RFQ/Orders</span>
+                        </div>
+                    </button>
+
+                </xpath>
+            </field>
+        </record>
+
+        <menuitem name="Money Requisition" id="requisition_money_type"
+                  action="action_requisition_money_list_menu_action" sequence="5" parent="misl_requisition.requisition_sidebar_menu"
+                  groups="misl_requisition_money"/>
+
+    </data>
+</odoo>

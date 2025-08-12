@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <data>
+        <record id="misl_requisition_manufacture" model="res.groups">
+            <field name="name">Manufacturing Requisition</field>
+            <field name="category_id" ref="misl_requisition.module_category_requisition_master"/>
+        </record>
+
+        <record id="misl_requisition.misl_requisition_all" model="res.groups">
+            <field name="implied_ids" eval="[(4, ref('misl_requisition_mo.misl_requisition_manufacture'))]"/>
+        </record>
+
+    </data>
+</odoo>

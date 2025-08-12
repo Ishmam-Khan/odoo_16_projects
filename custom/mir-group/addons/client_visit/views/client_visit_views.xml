@@ -1,0 +1,61 @@
+<odoo>
+    <!-- Client Visit Tree -->
+    <record id="view_client_visit_tree" model="ir.ui.view">
+        <field name="name">client.visit.tree</field>
+        <field name="model">client.visit</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="is_existing_customer"/>
+                <field name="existing_client_id"/>
+                <field name="new_client_name"/>
+                <field name="contact_person"/>
+                <field name="contact_no"/>
+                <field name="client_type"/>
+                <field name="communication_type"/>
+                <field name="purpose"/>
+                <field name="entry_time"/>
+                <field name="user_id"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Client Visit Form -->
+    <record id="view_client_visit_form" model="ir.ui.view">
+        <field name="name">client.visit.form</field>
+        <field name="model">client.visit</field>
+        <field name="arch" type="xml">
+            <form string="Client Visit">
+                <sheet>
+                    <group>
+                        <group>
+                        <field name="name"/>
+                        <field name="is_existing_customer"/>
+                        <field name="existing_client_id" attrs="{'invisible': [('is_existing_customer', '=', False)]}"/>
+                        <field name="client_address" readonly="1" attrs="{'invisible': [('is_existing_customer', '=', False)]}"/>
+                        <field name="new_client_name" attrs="{'invisible': [('is_existing_customer', '=', True)]}"/>
+                        <field name="contact_no" placeholder="+8801XXXXXXXXX"/>
+                        <field name="email"/>
+                        <field name="contact_person"/>
+                        </group>
+                        <group>
+                        <field name="client_type"/>
+                        <field name="communication_type"/>
+                        <field name="purpose"/>
+                        <field name="crm_lead_id" readonly="1"/>
+                        <field name="entry_time"/>
+                        <field name="exit_time"/>
+                        <field name="user_id"/>
+                        <field name="company_id"/>
+                        <field name="location"/>
+                        </group>
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+            </form>
+        </field>
+    </record>
+</odoo>

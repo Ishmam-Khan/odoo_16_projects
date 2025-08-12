@@ -1,0 +1,11 @@
+<?xml version="1.0" ?>
+<odoo>
+  <data>
+
+    <record id="fleet_vehicle" model="equipment.type">
+      <field name="name">Fleet Vehicle</field>
+    </record>
+
+  </data>
+</odoo>
+

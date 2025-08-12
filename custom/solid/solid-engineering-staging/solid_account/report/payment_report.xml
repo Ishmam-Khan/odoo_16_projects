@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <template id="payment_report_inherit" inherit_id="account.report_payment_receipt_document">
+        <xpath expr="//h3" position="replace">
+            <h3>
+                <strong>
+                    <t t-if="o.payment_type == 'outbound'">
+                        Payment Voucher:
+                        <span t-field="o.name"/>
+                    </t>
+                    <t t-if="o.payment_type == 'inbound'">
+                        Receipt Voucher:
+                        <span t-field="o.name"/>
+                    </t>
+                </strong>
+            </h3>
+        </xpath>
+
+        <xpath expr="//table" position="before">
+            <div class="row mb-3">
+                <div class="col-6" t-if="o.journal_id">
+                    Bank Account: <span t-field="o.journal_id.default_account_id"/>
+                </div>
+            </div>
+        </xpath>
+    </template>
+</odoo>

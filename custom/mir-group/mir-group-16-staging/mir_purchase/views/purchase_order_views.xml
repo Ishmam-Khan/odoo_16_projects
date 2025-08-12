@@ -1,0 +1,81 @@
+<odoo>
+    <data>
+
+        <record id="inherit_purchase_order_form_view" model="ir.ui.view">
+            <field name="name">inherit.purchase.order.form.view</field>
+            <field name="model">purchase.order</field>
+            <field name="inherit_id" ref="purchase.purchase_order_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='partner_ref']" position="after">
+                    <field name="po_reference"/>
+                    <field name="has_private_access" invisible="1"/>
+                </xpath>
+
+                <xpath expr="//header/button[@name='button_cancel']" position="attributes">
+                    <attribute name="confirm">Are you sure want to cancel?</attribute>
+                </xpath>
+
+                <xpath expr="//field[@name='partner_id']" position="attributes">
+                    <attribute name="domain">[('is_vendor', '=', True)]</attribute>
+                </xpath>
+
+                <xpath expr="//field[@name='order_line']/tree//field[@name='price_unit']" position="attributes">
+                    <attribute name="attrs">{'column_invisible': [('parent.has_private_access', '=', False)],
+                        'readonly': ['|', ('qty_invoiced', '!=', 0), ('parent.state', '=', 'purchase')]}
+                    </attribute>
+                </xpath>
+                <xpath expr="//field[@name='order_line']/tree//field[@name='taxes_id']" position="attributes">
+                    <attribute name="attrs">{'column_invisible': [('parent.has_private_access', '=', False)]}
+                    </attribute>
+                </xpath>
+
+                <xpath expr="//field[@name='order_line']/tree//field[@name='price_subtotal']" position="attributes">
+                    <attribute name="attrs">{'column_invisible': [('parent.has_private_access', '=', False)]}
+                    </attribute>
+                </xpath>
+
+                <xpath expr="//field[@name='order_line']/tree//field[@name='price_total']" position="attributes">
+                    <attribute name="attrs">{'column_invisible': [('parent.has_private_access', '=', False)]}
+                    </attribute>
+                </xpath>
+
+                <xpath expr="//field[@name='order_line']/tree//field[@name='price_tax']" position="attributes">
+                    <attribute name="attrs">{'column_invisible': [('parent.has_private_access', '=', False)]}
+                    </attribute>
+                </xpath>
+
+                <xpath expr="//page/field[@name='order_line']" position="attributes">
+                    <attribute name="attrs">{'readonly': [('state', '=', 'purchase')]}</attribute>
+                </xpath>
+
+                <xpath expr="//header/button[@name='action_create_invoice'][1]" position="attributes">
+                    <attribute name="groups">account.group_account_invoice,mir_purchase.group_mir_purchase_manager
+                    </attribute>
+                </xpath>
+                <xpath expr="//header/button[@name='action_create_invoice'][2]" position="attributes">
+                    <attribute name="groups">account.group_account_invoice,mir_purchase.group_mir_purchase_manager
+                    </attribute>
+                </xpath>
+                <xpath expr="//header/button[@name='button_confirm'][1]" position="attributes">
+                    <attribute name="groups">mir_purchase.group_mir_purchase_head</attribute>
+                </xpath>
+                <xpath expr="//header/button[@name='button_confirm'][2]" position="attributes">
+                    <attribute name="groups">mir_purchase.group_mir_purchase_head</attribute>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="action_batch_purchase_approve" model="ir.actions.server">
+            <field name="name">Approve</field>
+            <field name="model_id" ref="purchase.model_purchase_order"/>
+            <field name="binding_model_id" ref="purchase.model_purchase_order"/>
+            <field name='groups_id' eval="[(4, ref('mir_purchase.group_managing_director'))]"/>
+            <field name="state">code</field>
+            <field name="code">
+                if records:
+                action = records.batch_approve()
+            </field>
+        </record>
+
+    </data>
+</odoo>

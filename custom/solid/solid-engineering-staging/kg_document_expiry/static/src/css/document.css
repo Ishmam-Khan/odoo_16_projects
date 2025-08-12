@@ -1,0 +1,10 @@
+.document-expired-ribbon {
+font-size: 10px;
+font-weight: bold;
+height: 18px;
+width: 150px;
+color: white !important;
+background-color: red !important;
+border-radius: 10px;
+display: inline-flex;
+}

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="delivery_schedule_view_form_filter" model="ir.ui.view">
+      <field name="name">delivery.schedule.select</field>
+      <field name="model">delivery.schedule</field>
+      <field name="arch" type="xml">
+        <search string="Search Delivery Info">
+            <field name="partner_id" string="Customer"/>
+            <field name="sale_order_id" string="Sales Order"/>
+            <filter string="New" name="new" domain="[('state', '=', 'new')]"/>
+            <filter string="Delivery Done" name="done" domain="[('state', '=', 'done')]"/>
+            <filter string="Cancelled" name="cancel" domain="[('state', '=', 'cancel')]"/>
+            <separator/>
+            <filter string="Today's Delivery" name="delivery_today"
+                    domain="[('delivery_date', '=', context_today().strftime('%Y-%m-%d'))]"/>
+            <filter string="Today's Delivery and New" name="delivery_today_new"
+                    domain="[('delivery_date', '=', context_today().strftime('%Y-%m-%d')), ('state', '=', 'new')]"/>
+            <group expand="0" string="Group By">
+                <filter string="Customer" name="customer" domain="[]" context="{'group_by':'partner_id'}"/>
+            </group>
+        </search>
+      </field>
+    </record>
+
+</odoo>

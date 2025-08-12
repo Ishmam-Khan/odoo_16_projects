@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <template id="custom_external_layout_boxed" inherit_id="web.external_layout_boxed">
+        <xpath expr="//div[hasclass('o_boxed_header')]" position="replace">
+            <div class="row">
+                <div class="col-4 mt-3">
+                    <img t-if="company.logo" t-att-src="image_data_uri(company.logo)" style="max-height: 50px;"
+                         alt="Logo"/>
+                </div>
+                <div class="col-4 mt-3">
+                    <img src="solid_account/static/img/Bismillah_Arabic.png"
+                         style="max-height: 50px; max-width: 200px; margin-left: 20px;"/>
+                </div>
+            </div>
+        </xpath>
+    </template>
+</odoo>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="email_template_payslip" model="mail.template">
+        <field name="name">Payslip</field>
+        <field name="model_id" ref="misl_payroll.model_hr_payslip"/>
+        <field name="subject">{{ object.name or 'n/a' }}</field>
+        <field name="email_to">{{ object.employee_id.work_email }}</field>
+        <field name="description">Employee's Payslip</field>
+        <field name="body_html" type="html">
+            <div>
+                Hello <t t-out="object.employee_id.name"/>,
+                <br/>
+                <br/>
+                Your payslip for
+                <t t-out="object.date_from.strftime('%B - %Y')"/>
+                has been attached in this mail.
+                <br/>
+                <br/>
+                Thank You.
+            </div>
+        </field>
+        <field name="report_template" ref="action_report_payslip"/>
+        <field name="report_name">{{ (object.name or '').replace('/','_') }}</field>
+    </record>
+</odoo>

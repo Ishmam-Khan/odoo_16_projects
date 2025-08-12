@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <template id="inherit_employee_report_template" inherit_id="misl_employee.employee_report_template">
+        <xpath expr="//th[@name='th_dob']" position="after">
+            <th name="th_op" class="text-left">Operating Unit</th>
+        </xpath>
+
+        <xpath expr="//td[@name='td_dob']" position="after">
+            <td name="td_op"><t t-esc="row['op_unit']"/></td>
+        </xpath>
+    </template>
+</odoo>

@@ -1,0 +1,266 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <template id="report_mir_delivery">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="o">
+                    <t t-call="mir_delivery.mir_cement_external_layout">
+                        <style>
+                            .signature{
+                            border-top: 1px solid black;
+                            margin: 70px !important;
+                            font-weight: bold !important;
+                            }
+                            table{
+                            border: 1px solid black !important;
+                            }
+                        </style>
+
+                        <div class="page">
+                            <div class="row mb-3" style="margin-top: 5px;">
+                                <div class="col-12 text-center">
+                                    <h2 style="font-weight: bold;">
+                                        <u>Delivery Report (Summary)</u>
+                                    </h2>
+                                </div>
+                            </div>
+
+
+                            <div class="row mb-3">
+                                <div class="col-6">
+                                    <strong>Warehouse:
+                                        <span t-if="len(o.warehouse_id) == 1" t-esc="o.warehouse_id.name"/>
+                                    </strong>
+                                </div>
+
+                                <div class="col-6 text-end">
+                                    <u>
+                                        <strong>Date:
+                                            <span t-esc="o.from_date.strftime('%d-%m-%Y')"/>
+                                            to
+                                            <span t-esc="o.to_date.strftime('%d-%m-%Y')"/>
+                                        </strong>
+                                    </u>
+                                </div>
+                            </div>
+
+
+                            <div class="row mb-5">
+                                <t t-set="product_list" t-value="o.get_detailed_report_data()"/>
+                                <table class="table table-bordered" style="width: 100%">
+                                    <thead class="text-center" style="color: black;">
+                                        <tr>
+                                            <th>
+                                                SL No.
+                                            </th>
+                                            <th>
+                                                Product
+                                            </th>
+                                            <th>
+                                                UoM
+                                            </th>
+                                            <th>
+                                                Delivered Qty
+                                            </th>
+                                            <th>
+                                                In - Transit
+                                            </th>
+                                            <th>
+                                                Return Qty
+                                            </th>
+                                            <th>
+                                                Actual Delivery Qty
+                                            </th>
+                                            <th>
+                                                Remarks
+                                            </th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <t t-foreach="product_list" t-as="product">
+                                            <tr>
+                                                <td>
+                                                    <t t-esc="product_index + 1"/>
+                                                </td>
+                                                <td>
+                                                    <t t-esc="product.get('product_name')"/>
+                                                </td>
+                                                <td>
+                                                    <t t-esc="product.get('uom_name')"/>
+                                                </td>
+                                                <td class="text-end">
+                                                    <t t-esc="'{:,.3f}'.format(product.get('delivery_qty'))"/>
+                                                </td>
+                                                <td class="text-end">
+                                                    <t t-esc="'{:,.3f}'.format(product.get('transit_qty'))"/>
+                                                </td>
+                                                <td class="text-end">
+                                                    <t t-esc="'{:,.3f}'.format(product.get('return_qty'))"/>
+                                                </td>
+                                                <td class="text-end">
+                                                    <t t-esc="'{:,.3f}'.format(product.get('actual_delivery_qty'))"/>
+                                                </td>
+                                                <td class="text-end">
+
+                                                </td>
+                                            </tr>
+                                        </t>
+                                        <tr style="font-weight: bold;">
+                                            <td colspan="3" style="text-align: right;">
+                                                Total
+                                            </td>
+                                            <td class="text-end">
+                                                <t t-esc="'{:,.3f}'.format(sum([p.get('delivery_qty') for p in product_list]))"/>
+                                            </td>
+                                            <td class="text-end">
+                                                <t t-esc="'{:,.3f}'.format(sum([p.get('transit_qty') for p in product_list]))"/>
+                                            </td>
+                                            <td class="text-end">
+                                                <t t-esc="'{:,.3f}'.format(sum([p.get('return_qty') for p in product_list]))"/>
+                                            </td>
+                                            <td class="text-end">
+                                                <t t-esc="'{:,.3f}'.format(sum([p.get('actual_delivery_qty') for p in product_list]))"/>
+                                            </td>
+                                            <td class="text-end">
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+
+                            <div class="row" style="margin-top: 100px;">
+                                <div class="col-4 text-center">
+                                    <div class="signature">
+                                        <p style="margin-top: 5px;">Prepared By</p>
+                                    </div>
+                                </div>
+
+                                <div class="col-4 text-center">
+                                    <div class="signature">
+                                        <p style="margin-top: 5px;">Checked By</p>
+                                    </div>
+                                </div>
+
+                                <div class="col-4 text-center">
+                                    <div class="signature">
+                                        <p style="margin-top: 5px;">Authorize By</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </t>
+            </t>
+        </template>
+
+        <template id="mir_cement_external_layout">
+            <t t-if="not o" t-set="o" t-value="doc"/>
+
+            <t t-if="not company">
+                <!-- Multicompany -->
+                <t t-if="company_id">
+                    <t t-set="company" t-value="company_id"/>
+                </t>
+                <t t-elif="o and 'company_id' in o and o.company_id.sudo()">
+                    <t t-set="company" t-value="o.company_id.sudo()"/>
+                </t>
+                <t t-else="else">
+                    <t t-set="company" t-value="res_company"/>
+                </t>
+            </t>
+
+            <!--            <t t-if="company.external_report_layout_id" t-call="{{company.external_report_layout_id.sudo().key}}">-->
+            <!--                <t t-out="0"/>-->
+            <!--            </t>-->
+            <t t-call="mir_delivery.mir_cement_external_layout_standard">
+                <t t-out="0"/>
+            </t>
+
+        </template>
+
+        <template id="mir_cement_external_layout_standard">
+            <div t-attf-class="header o_company_#{company.id}_layout" t-att-style="report_header_style">
+                <div class="row">
+                    <div class="col-3 mb4">
+                        <img t-if="company.logo" t-att-src="image_data_uri(company.logo)" style="max-height: 100px;"
+                             alt="Logo"/>
+                    </div>
+                    <div t-if="company.logo or company.report_header" class="col-9 zero_min_height text-end">
+                        <div name="company_address">
+                            <ul class="list-unstyled">
+                                <li t-if="company.is_company_details_empty">
+                                    <t t-esc="company.partner_id"
+                                       t-options='{"widget": "contact", "fields": ["address", "name"], "no_marker": true}'/>
+                                </li>
+                                <li t-else="">
+                                    <t t-esc="company.company_details"/>
+                                </li>
+                                <li t-if="forced_vat">
+                                    <t t-esc="company.country_id.vat_label or 'Tax ID'"/>:
+                                    <span t-esc="forced_vat"/>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div t-attf-class="article o_report_layout_standard o_company_#{company.id}_layout {{  'o_report_layout_background' if company.layout_background in ['Geometric', 'Custom']  else  '' }}"
+                 t-attf-style="background-image: url({{ 'data:image/png;base64,%s' % company.layout_background_image.decode('utf-8') if company.layout_background_image and company.layout_background == 'Custom' else '/base/static/img/bg_background_template.jpg' if company.layout_background == 'Geometric' else ''}});"
+                 t-att-data-oe-model="o and o._name" t-att-data-oe-id="o and o.id"
+                 t-att-data-oe-lang="o and o.env.context.get('lang')">
+                <div class="pt-2">
+                    <!-- This div ensures that the address is not cropped by the header. -->
+                    <t t-call="web.address_layout"/>
+                </div>
+                <t t-out="0"/>
+            </div>
+
+            <div t-attf-class="footer o_standard_footer o_company_#{company.id}_layout">
+                <div class="text-center" style="border-top: 1px solid black;">
+                    <ul class="list-inline mb4">
+                        <div t-field="company.report_footer"/>
+                    </ul>
+
+                    <div t-if="report_type == 'pdf'" class="text-muted">
+                        Page:
+                        <span class="page"/>
+                        /
+                        <span class="topage"/>
+                    </div>
+                    <div t-if="report_type == 'pdf' and display_name_in_footer" class="text-muted">
+                        <span t-field="o.name"/>
+                    </div>
+                </div>
+            </div>
+        </template>
+
+        <record id="paperformat_mir_delivery_report" model="report.paperformat">
+            <field name="name">Delivery Report Paper Format</field>
+            <field name="default" eval="True"/>
+            <field name="format">A4</field>
+            <field name="page_height">0</field>
+            <field name="page_width">0</field>
+            <field name="orientation">Landscape</field>
+            <field name="margin_top">30</field>
+            <field name="margin_bottom">30</field>
+            <field name="margin_left">5</field>
+            <field name="margin_right">5</field>
+            <field name="header_line" eval="False"/>
+            <field name="header_spacing">26</field>
+            <field name="dpi">90</field>
+        </record>
+
+        <record id="action_mir_delivery_report" model="ir.actions.report">
+            <field name="name">Delivery Report</field>
+            <field name="model">delivery.wizard</field>
+            <field name="report_type">qweb-html</field>
+            <field name="report_name">mir_delivery.report_mir_delivery</field>
+            <field name="report_file">mir_delivery.report_mir_delivery</field>
+            <field name="binding_type">report</field>
+            <field name="paperformat_id" ref="mir_delivery.paperformat_mir_delivery_report"/>
+        </record>
+    </data>
+</odoo>

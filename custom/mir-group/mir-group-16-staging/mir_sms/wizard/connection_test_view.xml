@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="test_sms_gateway_connection_view" model="ir.ui.view">
+    <field name="name">Test SMS Gateway Connection</field>
+    <field name="model">test.sms.gateway.connection</field>
+    <field name="arch" type="xml">
+      <form string="Connection Test">
+        <sheet>
+          <group>
+            <!-- You are about to test your SMS Gateway connection by sending a SMS Text Message.<br/> -->
+            <group name="test_sms_gateway_connection">
+              <field name="gateway_id" readonly="1"/>
+              <field name="phone_number"/>
+              <field name="message"/>
+            </group>
+          </group>
+
+          <footer>
+            <button name="send_sms" type="object" data-hotkey="q"
+              string="Send SMS" class="oe_highlight"/>
+            <button special="cancel" data-hotkey="z" string="Cancel"/>
+          </footer>
+        </sheet>
+      </form>
+    </field>
+  </record>
+</odoo>
+

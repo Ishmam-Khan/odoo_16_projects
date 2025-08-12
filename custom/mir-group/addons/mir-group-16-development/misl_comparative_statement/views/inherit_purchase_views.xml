@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="inherit_purchase_form_view" model="ir.ui.view">
+        <field name="name">inherit.purchase.form.view.procurement</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_ref']" position="after">
+                <field name="procurement_id" readonly="1"/>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/tree/field[@name='price_tax']" position="after">
+                <field name="remarks" attrs="{'readonly': [('state', 'in', ('done', 'purchase', 'cancel'))]}"/>
+            </xpath>
+        </field>
+
+    </record>
+</odoo>

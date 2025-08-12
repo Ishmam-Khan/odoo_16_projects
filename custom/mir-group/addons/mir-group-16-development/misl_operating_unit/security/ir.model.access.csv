@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+"access_operating_unit_group_erp_manager","operating_unit group_erp_manager","model_operating_unit","base.group_erp_manager",1,1,1,1
+"access_operating_unit_group_user","operating_unit group_user","model_operating_unit",,1,0,0,0
+

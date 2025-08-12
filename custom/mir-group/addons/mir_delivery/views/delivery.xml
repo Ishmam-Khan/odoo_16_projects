@@ -1,0 +1,53 @@
+<odoo>
+    <data>
+        <record id="mir_delivery_graph" model="ir.ui.view">
+            <field name="name">stock.picking.graph</field>
+            <field name="model">stock.picking</field>
+            <field name="arch" type="xml">
+                <graph string="Stock Pickings Analysis" sample="1">
+                    <field name="partner_id" type="row"/>
+                    <field name="done_qty" type="measure"/>
+                </graph>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="mir_delivery_pivot">
+            <field name="name">stock.picking.pivot</field>
+            <field name="model">stock.picking</field>
+            <field name="arch" type="xml">
+                <pivot string="Stock picking" display_quantity="1" sample="1">
+                    <field name="partner_id" type="row"/>
+                    <field name="done_qty" type="measure"/>
+                </pivot>
+            </field>
+        </record>
+
+        <record id="action_delivery" model="ir.actions.act_window">
+            <field name="name">Delivery</field>
+            <field name="res_model">stock.picking</field>
+            <field name="view_mode">tree,form,kanban,pivot,graph</field>
+            <!--            <field name="context">{'default_is_incoming': True}</field>-->
+            <field name="domain">[('picking_type_code','=','outgoing')]</field>
+        </record>
+
+        <!-- Top menu -->
+        <menuitem id="root_delivery_menu"
+                  name="Delivery"
+                  groups="mir_stock.group_view_delivery"
+                  web_icon="mir_delivery,static/description/delivery_icon.png"
+                  sequence="10"/>
+
+
+        <!-- menu categories -->
+        <menuitem id="delivery_menu"
+                  name="Delivery"
+                  parent="root_delivery_menu"
+                  action="action_delivery"
+                  sequence="20"/>
+
+        <menuitem id="reporting_menu"
+                  name="Reporting"
+                  parent="root_delivery_menu"
+                  sequence="50"/>
+    </data>
+</odoo>

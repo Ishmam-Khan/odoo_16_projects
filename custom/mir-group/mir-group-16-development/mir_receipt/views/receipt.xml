@@ -1,0 +1,50 @@
+<odoo>
+    <data>
+        <record id="mir_receipt_graph" model="ir.ui.view">
+            <field name="name">stock.picking.receipt.graph</field>
+            <field name="model">stock.picking</field>
+            <field name="arch" type="xml">
+                <graph string="Stock Pickings Analysis" sample="1">
+                    <field name="partner_id" type="row"/>
+                    <field name="done_qty" type="measure"/>
+                </graph>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="mir_receipt_pivot">
+            <field name="name">stock.picking.receipt.pivot</field>
+            <field name="model">stock.picking</field>
+            <field name="arch" type="xml">
+                <pivot string="Stock picking" display_quantity="1" sample="1">
+                    <field name="partner_id" type="row"/>
+                    <field name="done_qty" type="measure"/>
+                </pivot>
+            </field>
+        </record>
+
+        <record id="action_receipt" model="ir.actions.act_window">
+            <field name="name">Receipts</field>
+            <field name="res_model">stock.picking</field>
+            <field name="view_mode">tree,form,kanban,calendar,pivot,graph</field>
+            <!--            <field name="context">{'default_is_incoming': True}</field>-->
+            <field name="domain">[('picking_type_code','=','incoming')]</field>
+        </record>
+
+        <!-- Top menu -->
+        <menuitem id="root_receipt_menu"
+                  name="Receipts"
+                  groups="mir_stock.group_view_receipt"
+                  web_icon="mir_receipt,static/description/odoo_icon.png"
+                  sequence="10"/>
+
+
+        <!-- menu categories -->
+        <menuitem id="receipt_menu"
+                  name="Receipts"
+                  parent="root_receipt_menu"
+                  action="action_receipt"
+                  sequence="20"/>
+
+
+    </data>
+</odoo>

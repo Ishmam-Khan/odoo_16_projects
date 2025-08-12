@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="view_delivery_schedule_form" model="ir.ui.view">
+        <field name="name">delivery.schedule.form</field>
+        <field name="model">delivery.schedule</field>
+        <field name="arch" type="xml">
+            <form string="Delivery Schedule" create="1" edit="1">
+                <header>
+                    <button name="action_mark_done" string="Mark as Done" type="object"
+                            groups="delivery_schedule.group_delivery_done"
+                            class="btn-success" attrs="{'invisible': [('state', '!=', 'new')]}"/>
+                    <button name="action_cancel" string="Cancel" type="object"
+                            class="btn-danger" attrs="{'invisible': [('state', '!=', 'new')]}"
+                            confirm="Are you sure want to cancel?"/>
+                    <button name="action_reset_to_draft" string="Reset to Draft" type="object"
+                            class="btn-warning" attrs="{'invisible': [('state', '!=', 'cancel')]}"/>
+                    <field name="state" widget="statusbar" statusbar_visible="new,done,cancel"/>
+                </header>
+
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="partner_id" options="{'no_create': True}"
+                                   attrs="{'readonly': [('state', 'in', ['done', 'cancel'])]}" required="1"/>
+                            <field name="delivery_address" attrs="{'readonly': [('state', 'in', ['done', 'cancel'])]}"/>
+                            <field name="sale_order_id" domain="[('partner_id', '=', partner_id)]"
+                                   options="{'no_create': True}"
+                                   attrs="{'readonly': [('state', 'in', ['done', 'cancel'])]}"/>
+                            <field name="delivery_date" options="{'no_create': True}"
+                                   attrs="{'readonly': [('state', 'in', ['done', 'cancel'])]}" required="1"/>
+                            <field name="delivery_time" attrs="{'readonly': [('state', 'in', ['done', 'cancel'])]}"/>
+                            <field name="responsible_person_id" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="company_id" readonly="1" force_save="1"/>
+                            <field name="create_uid" readonly="1"/>
+                            <field name="warehouse_id" options="{'no_create': True}"
+                                   attrs="{'readonly': [('state', 'in', ['done', 'cancel'])]}"/>
+                            <field name="pumping_status" force_save="1"/>
+                            <field name="product_type" force_save="1"/>
+                            <field name="transport_mode" force_save="1"/>
+                            <field name="vehicle_details" attrs="{'readonly': [('state', 'in', ['done', 'cancel'])]}"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Product Details">
+                            <field name="product_line_ids" attrs="{'readonly': [('state', 'in', ['done', 'cancel'])]}">
+                                <tree editable="bottom">
+                                    <field name="product_id"/>
+                                    <field name="uom_id"/>
+                                    <field name="state" invisible="1"/>
+                                    <field name="bom_id" attrs="{'readonly': [('state', '!=', 'new')]}"
+                                           domain="[('product_id', '=', product_id)]"/>
+                                    <field name="available_qty" force_save="1"/>
+                                    <field name="scheduled_qty" attrs="{'readonly': [('state', '!=', 'new')]}"/>
+                                </tree>
+                            </field>
+                            <separator string="Notes:"/>
+                            <field name="note" string="Note" colspan="4"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_delivery_schedule_tree" model="ir.ui.view">
+        <field name="name">delivery.schedule.tree</field>
+        <field name="model">delivery.schedule</field>
+        <field name="arch" type="xml">
+            <tree string="Delivery Schedules" decoration-success="state == 'done'" decoration-info="state == 'new'"
+                  decoration-danger="state == 'cancel'">
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="sale_order_id"/>
+                <field name="delivery_date"/>
+                <field name="delivery_address" optional="show"/>
+                <field name="warehouse_id" optional="show"/>
+                <field name="product_type" optional="show"/>
+                <field name="pumping_status" optional="show"/>
+                <field name="delivery_time" optional="show"/>
+                <field name="vehicle_details" optional="show"/>
+                <field name="display_products" optional="show"/>
+                <field name="display_uoms" optional="show"/>
+                <field name="display_boms" optional="show"/>
+                <field name="display_scheduled_qtys" optional="show"/>
+                <field name="state" widget="badge" decoration-success="state == 'done'" decoration-info="state == 'new'"
+                       decoration-danger="state == 'cancel'"/>
+            </tree>
+        </field>
+    </record>
+
+
+    <record id="action_delivery_schedule" model="ir.actions.act_window">
+        <field name="name">Delivery Schedules</field>
+        <field name="res_model">delivery.schedule</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{'search_default_delivery_today_new': 1}</field>
+    </record>
+
+    <menuitem id="menu_delivery_schedule_root"
+              name="Delivery Schedule"
+              sequence="10"
+              groups="delivery_schedule.group_delivery_user"
+              web_icon="delivery_schedule,static/description/img.png"/>
+
+    <menuitem id="menu_delivery_schedule" name="Schedules"
+              parent="delivery_schedule.menu_delivery_schedule_root"
+              groups="delivery_schedule.group_delivery_user"
+              action="delivery_schedule.action_delivery_schedule"
+              sequence="1"/>
+</odoo>

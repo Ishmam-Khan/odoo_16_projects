@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_real_estate_root"
+              name="Real Estate"
+              sequence="10"
+              web_icon="real_estate,static/rs.png"
+              />
+    <menuitem id="menu_real_estate_main"
+              name="Configuration"
+              parent="real_estate.menu_real_estate_root"
+              action="real_estate.action_delivery_schedule"
+              sequence="1"
+              />
+</odoo>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="inherit_mrp_unbuild_views" model="ir.ui.view">
+        <field name="name">inherit.mrp.unbuild.views</field>
+        <field name="model">mrp.unbuild</field>
+        <field name="inherit_id" ref="mrp.mrp_unbuild_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[hasclass('oe_button_box')]" position="inside">
+                <button type="object"
+                        name="action_account_move_view"
+                        class="oe_stat_button"
+                        groups="account.group_account_user,account.group_account_readonly"
+                        icon="fa-bars" attrs="{'invisible':[('account_move_count','=', 0)]}">
+                    <field name="account_move_count" widget="statinfo" string="Journal Entries"
+                           help="Stock Journal Entries"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+</odoo>

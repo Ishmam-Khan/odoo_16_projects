@@ -1,0 +1,17 @@
+<odoo>
+  <data>
+          <record id="inherit_requisition_view" model="ir.ui.view">
+            <field name="name">inherit.requisition.form</field>
+            <field name="model">requisition.master</field>
+            <field name="inherit_id" ref="misl_requisition.requisition_master_form"/>
+            <field name="arch" type="xml">
+                <data>
+                    <xpath expr="//field[@name='source_type']" position="after">
+                        <field name="sale_order_id" options="{'no_create_edit': True, 'no_open': True, 'no_create':True}"
+                               attrs="{'invisible': [('source_type', '!=', 'sales')]}"/>
+                    </xpath>
+                </data>
+            </field>
+        </record>
+  </data>
+</odoo>

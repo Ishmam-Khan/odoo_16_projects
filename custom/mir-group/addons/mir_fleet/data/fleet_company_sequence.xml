@@ -1,0 +1,15 @@
+<?xml version="1.0" ?>
+<odoo>
+  <data>
+
+    <record id="fleet_company_short_name_seq" model="ir.sequence">
+      <field name="name">Fleet Company Short Name Sequence</field>
+      <field name="code">fleet_company_code</field>
+      <field name="prefix">FC-</field>
+      <field name="padding">4</field>
+      <field name="company_id" eval="False" />
+    </record>
+
+  </data>
+</odoo>
+

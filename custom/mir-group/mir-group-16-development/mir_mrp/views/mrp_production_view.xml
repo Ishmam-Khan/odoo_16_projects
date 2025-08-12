@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="inherit_mrp_production_form_view" model="ir.ui.view">
+        <field name="name">inherit.mrp.production.views</field>
+        <field name="model">mrp.production</field>
+        <field name="inherit_id" ref="mrp.mrp_production_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet/group[1]/group[1]" position="inside">
+                <field name="note"/>
+            </xpath>
+
+            <xpath expr="//header/button[@name='action_cancel'][1]" position="attributes">
+                <attribute name="confirm">Are you sure want to cancel?</attribute>
+            </xpath>
+
+            <xpath expr="//header/button[@name='action_cancel'][2]" position="attributes">
+                <attribute name="confirm">Are you sure want to cancel?</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,13 @@
+<?xml version="1.0" ?>
+<odoo>
+    <data noupdate="0">
+        <record id="sales_confirm_sms_template" model="sms.template">
+            <field name="name">Sales Confirmation SMS Template</field>
+            <field name="model_id" ref="sale.model_sale_order"/>
+            <field name="body">
+              {{ "ID: " + str(object.partner_id.customer_serial_number) + ", Your Order: " + str(object.name) + ", Date: " + (object.date_order + datetime.timedelta(hours=6)).strftime('%d-%m-%Y %I:%M%p') + ", QTY: " + str(','.join(str(line.product_uom_qty) + line.product_uom.name + '@ Tk.' + str(line.price_unit) for line in object.order_line) + ' confirmed') + ", Balance: Tk." + str("%.2f" % object.partner_id.total_due) }}
+            </field>
+        </record>
+    </data>
+</odoo>
+

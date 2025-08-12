@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+  <data>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+      <field
+        name="name"
+        >mir_stock.res.config.settings.view.form</field>
+      <field name="model">res.config.settings</field>
+      <field name="inherit_id" ref="stock.res_config_settings_view_form" />
+      <field name="arch" type="xml">
+        <div id='manage_product_packaging' position="after">
+
+          <div class="col-12 col-lg-6 o_setting_box" id="product_cat_wise_ref">
+            <div class="o_setting_left_pane">
+              <field name="product_cat_wise_ref"/>
+            </div>
+            <div class="o_setting_right_pane">
+              <label for="product_cat_wise_ref"/>
+              <span class="fa fa-lg fa-globe" title="Global Settings" aria-label="Global Settings" role="img"/>
+              <div class="text-muted">
+                Category wise product internal reference separator with size 
+              </div>
+              <div class="content-group" attrs="{'invisible': [('product_cat_wise_ref', '=', False)]}">
+                <div class="row mt16">
+                  <label for="product_ref_padding" string="Padding" class="col-auto o_light_label"/>
+                  <field name="product_ref_padding" attrs="{'required': [('product_cat_wise_ref', '=', True)]}" style="width: 60px; max-width: 60px; text-align: center"/>
+
+                  <label for="product_ref_separator" string="Separator" class="col-auto o_light_label"/>
+                  <field name="product_ref_separator" attrs="{'required': [('product_cat_wise_ref', '=', True)]}" style="width: 60px; max-width: 60px; text-align: center"/>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </field>
+    </record>
+  </data>
+</odoo>

@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Report Action: Custom Quotation Report -->
+    <record id="action_report_custom_saleorder" model="ir.actions.report">
+        <field name="name">Custom Quotation</field>
+        <field name="model">sale.order</field>
+        <field name="report_type">qweb-html</field>
+        <field name="report_name">customer_quotation_report.report_custom_saleorder_document</field>
+        <field name="report_file">customer_quotation_report.report_custom_saleorder_document</field>
+        <field name="print_report_name">
+            (object.state in ('draft', 'sent') and 'Custom Quotation - %s' % (object.name)) or 'Custom Order - %s' % (object.name)
+        </field>
+        <field name="binding_model_id" ref="sale.model_sale_order"/>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="customer_quotation_report.paperformat_quotation_plain"/>
+
+    </record>
+
+
+
+    <!-- HTML wrapper for PDF rendering -->
+    <template id="report_custom_saleorder_document">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="customer_quotation_report.report_custom_saleorder_document_body" t-lang="doc.partner_id.lang"/>
+            </t>
+        </t>
+    </template>
+
+    <!--my content body -->
+    <template id="report_custom_saleorder_document_body">
+        <t t-call="web.external_layout">
+            <t t-set="doc" t-value="doc.with_context(lang=doc.partner_id.lang)"/>
+            <div class="page">
+                <p style="margin: 0; padding: 0; text-align: center;"><strong>Commercial Proposal</strong></p>
+                <p><strong>Date:</strong> <span t-esc="doc.date_order.strftime('%d/%m/%Y') if doc.date_order else ''"/></p>
+                <p><strong>Valid:</strong> 30 days</p>
+<!--                <p><strong>Quote Ref:</strong> <span t-esc="doc.name"/></p>-->
+                <p><strong>Quote Ref:</strong> <strong><span t-out="doc.name"/></strong></p>
+<!--                <p><strong>Mr./Ms.</strong> <span t-esc="doc.partner_id.name"/></p>-->
+                <p><strong>Mr./Ms. <span t-out="doc.partner_id.name"/></strong></p>
+                <p><strong>M/s.</strong> <span t-esc="doc.partner_id.company_name or doc.partner_id.name"/></p>
+                <p><strong>E-mail:</strong> <span t-esc="doc.partner_id.email"/></p>
+                <p><strong>Contact No.:</strong> <span t-esc="doc.partner_id.phone or doc.partner_id.mobile"/></p>
+                <t t-if="doc.quotation_subject">
+                <p><strong>Subject: </strong> <strong><span t-out="doc.quotation_subject"/></strong></p>
+                </t>
+<!--                <p><strong>Subject: </strong> <span t-out="doc.quotation_subject"/></p>-->
+<!--                </t>-->
+
+
+<!--                <p><strong>Subject:</strong> Text to be input</p>-->
+<!--                <p>Dear Sir,</p>-->
+<!--                <p>-->
+<!--                    We are pleased to participate in your ongoing bid reference no. mentioned above for the subjected services.-->
+<!--                    Upon reviewing your RFQ documents we feel we’re very capable and having sufficient resources to cater your all needs.-->
+<!--                </p>-->
+
+<!--                <p>Kindly find our customised rate below for your review and approval for placing valued PO.</p>-->
+<!--                <t t-if="doc.custom_intro_html">-->
+<!--                <div t-raw="doc.custom_intro_html"/>-->
+<!--                </t>-->
+                <t t-if="doc.custom_intro_html">
+                <div t-out="doc.custom_intro_html"/>
+                </t>
+
+
+                <table class="table table-sm">
+                    <thead>
+                        <tr>
+                            <th>SL</th>
+                            <th>Trade</th>
+                            <th>Quantity</th>
+                            <th>UOM</th>
+                            <th>Rate</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <t t-set="index" t-value="0"/>
+                        <t t-foreach="doc.order_line" t-as="line">
+                            <tr>
+                                <td><t t-esc="index + 1"/></td>
+                                <td><t t-esc="line.name"/></td>
+                                <td><t t-esc="line.product_uom_qty"/></td>
+                                <td><t t-esc="line.product_uom.name"/></td>
+                                <td><t t-esc="line.price_unit"/></td>
+                            </tr>
+                            <t t-set="index" t-value="index + 1"/>
+                        </t>
+                    </tbody>
+                </table>
+
+                <p><strong>Contact Duration:</strong> 00 Month</p>
+                <p><strong>VAT:</strong> 5% VAT applicable additionally as per Oman’s VAT law.</p>
+
+                <p><strong>Payment Terms:</strong> Within 30 days upon submission of certified invoice.</p>
+
+                <p><strong>Scope of Solid Engineering:</strong></p>
+                <ul>
+                    <li>Basic safety wears (Cover All, Helmet, Shoes, Goggles)</li>
+                </ul>
+
+                <p><strong>Scope of Client (<span t-esc="doc.partner_id.name"/>)</strong></p>
+                <ul>
+                    <li>Food and accommodation.</li>
+                    <li>Special safety wears required at site.</li>
+                    <li>Any Medical Test towards Joining of the duty (If any).</li>
+                    <li>First-Aid cases to be dealt at site location.</li>
+                    <li>Subcontract Agreement or LPO (Open or limited) to be issued in advance.</li>
+                </ul>
+
+                <p><strong>Mobilization Period:</strong> Within 5 days upon issuance of valid Purchase order.</p>
+
+                <p><strong>Terms and Conditions:</strong></p>
+                <p>Rates mentioned above shall be deemed as final and shall remain unchanged during the PO period.</p>
+                <p>Certified and approved Timesheet should be issued and provided to account sections of Solid Engineering on 03rd of every month.</p>
+
+                <p>We hope our quotation is competitive and look forward for your valued order, please feel free to contact the undersigned in case of any clarification.</p>
+
+                <br/>
+<!--                <p><strong>For Solid Engineering LLC</strong></p>-->
+<!--                <p><strong>M. Anwar Hossain</strong></p>-->
+<!--                <p>GSM- +968 96918900</p>-->
+<!--                <p>Email: anwar@solidengineeringllc.com</p>-->
+<!--                <p>Web: www.solidengineeringllc.com</p>-->
+                    <p><strong t-if="current_user.company_id">Email: <span t-out="current_user.company_id"/></strong></p>
+                    <p><strong t-out="doc.user_id.name"/></p>
+                    <p t-if="doc.user_id.email">Email: <span t-out="doc.user_id.email"/></p>
+                    <p t-if="doc.user_id.phone">Phone: <span t-out="doc.user_id.phone"/></p>
+                    <t t-set="current_user" t-value="user"/>
+                    <t t-if="current_user.user_signature">
+                        <div>
+                            <img t-att-src="'data:image/png;base64,%s' % current_user.user_signature"
+                                 style="max-height:80px; max-width:200px;"
+                                 alt="Signature"/>
+                            <p><t t-esc="current_user.name"/></p>
+                        </div>
+                    </t>
+            </div>
+        </t>
+    </template>
+</odoo>

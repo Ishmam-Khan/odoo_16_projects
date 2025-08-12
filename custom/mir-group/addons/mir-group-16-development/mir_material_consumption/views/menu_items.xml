@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+  <data>
+
+    <menuitem
+      id="menu_root"
+      name="Material Consumption"
+      web_icon="mir_material_consumption,static/description/icon.png"
+      sequence="85"
+      />
+
+    <menuitem
+      id="menu_config"
+      name="Configuration"
+      parent="menu_root"
+      sequence="100"
+      />
+
+  </data>
+</odoo>

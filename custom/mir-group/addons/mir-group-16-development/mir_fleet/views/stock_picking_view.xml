@@ -1,0 +1,38 @@
+<odoo>
+  <data>
+
+    <record id="stock_picking_fleet_form_view" model="ir.ui.view">
+      <field name="name">stock.picking.fleet.form.view</field>
+      <field name="model">stock.picking</field>
+      <field name="inherit_id" ref="stock.view_picking_form" />
+      <field name="arch" type="xml">
+
+        <xpath expr="//notebook/page[@name='operations']" position="after">
+          <page string="Fleet Info" name="fleet">
+            <group name="fleet_info">
+              <group>
+                <field name="transport_mode" invisible="1" />
+                <field name="is_rented" widget="boolean_toggle" attrs="{'invisible': [('transport_mode', 'in', ('customer', 'pcriver'))]}" />
+
+                <field name="fleet_company_id" attrs="{'invisible': ['|', ('is_rented', '=', False), ('transport_mode', 'in', ('customer', 'pcriver'))]}" string="Fleet Company" />
+                <field name="fleet_company" string="Fleet Company" attrs="{'invisible': ['|', ('is_rented', '=', True), ('transport_mode', 'in', ('customer', 'pcriver'))]}" force_save="1"/>
+
+                <field name="fleet_vehicle_id" options="{'no_create': True}" string="Fleet Vehicle" attrs="{'invisible': ['|', ('is_rented', '=', True), ('transport_mode', 'in', ('customer', 'pcriver'))]}"/>
+                <field name="rental_vehicle_id" string="Fleet Vehicle" context="{'default_fleet_company_id': fleet_company_id}" attrs="{'invisible': ['|', ('is_rented', '=', False), ('transport_mode', 'in', ('customer', 'pcriver'))]}"/>
+                <field name="fleet_vehicle" string="Fleet Vehicle" attrs="{'invisible': [('transport_mode', 'not in', ('customer', 'pcriver'))]}" force_save="1"/>
+              </group>
+              <group>
+                <field name="driver_id" options="{'no_create': True}" attrs="{'invisible': ['|', ('is_rented', '=', True), ('transport_mode', 'in', ('customer', 'pcriver'))]}"/>
+                <field name="rental_vehicle_driver_id" context="{'default_fleet_company_id': fleet_company_id}" string="Fleet Driver" attrs="{'invisible': ['|', ('is_rented', '=', False), ('transport_mode', 'in', ('customer', 'pcriver'))]}"/>
+                <field name="driver_name" attrs="{'invisible': [('transport_mode', 'not in', ('customer', 'pcriver'))]}" force_save="1"/>
+                <field name="driver_phone" />
+              </group>
+            </group>
+          </page>
+        </xpath>
+
+      </field>
+    </record>
+
+  </data>
+</odoo>

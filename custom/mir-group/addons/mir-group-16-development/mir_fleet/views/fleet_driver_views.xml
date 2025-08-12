@@ -1,0 +1,47 @@
+<odoo>
+  <data>
+
+    <record id="fleet_driver_view_form" model="ir.ui.view" >
+      <field name="name">fleet driver view form</field>
+      <field name="model">res.partner</field>
+      <field name="inherit_id" ref="base.view_partner_form" />
+      <field name="arch" type="xml">
+        <xpath expr="//field[@name='phone']" position="before">
+          <field name="is_driver" invisible="1" force_save="1"/>
+        </xpath>
+      </field>
+    </record>
+
+    <record id="fleet_vehicle_fleet_driver_form_view" model="ir.ui.view">
+      <field name="name">fleet_vehicle_fleet_driver_form_view</field>
+      <field name="model">fleet.vehicle</field>
+      <field name="inherit_id" ref="fleet.fleet_vehicle_view_form" />
+      <field name="arch" type="xml">
+
+        <xpath expr="//field[@name='driver_id']" position="attributes">
+          <attribute name="context">{'default_is_driver': True}</attribute>
+          <attribute name="domain">[('is_driver', '=', True)]</attribute>
+        </xpath>
+
+      </field>
+    </record>
+
+    <record id="fleet_driver_action_window" model="ir.actions.act_window" >
+      <field name="name">Fleet Driver</field>
+      <field name="res_model">res.partner</field>
+      <field name="view_mode">kanban,tree,form,activity</field>
+      <field name="domain">[('is_driver', '=', True)]</field>
+      <field name="context">{'default_is_driver': True}</field>
+    </record>
+
+    <menuitem
+      id="fleet_driver_menu"
+      name="Fleet Driver"
+      parent="fleet.fleet_vehicles"
+      sequence="85"
+      action="fleet_driver_action_window"
+      groups="fleet.fleet_group_user"
+      />
+
+  </data>
+</odoo>

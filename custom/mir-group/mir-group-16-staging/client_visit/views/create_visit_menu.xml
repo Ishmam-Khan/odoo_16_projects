@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Main Menu -->
+    <menuitem id="menu_client_visit_root"
+              name="Client Visit"
+              sequence="10"/>
+
+    <!-- Client Visit List -->
+    <record id="action_client_visit" model="ir.actions.act_window">
+        <field name="name">Client Visits</field>
+        <field name="res_model">client.visit</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_client_visit_list"
+              name="Client Visits"
+              parent="client_visit.menu_client_visit_root"
+              action="client_visit.action_client_visit"
+              sequence="10"
+              groups="client_visit.group_client_visit_salesperson"
+    />
+
+    <menuitem id="menu_client_visit_configuration"
+              name="Configuration"
+              parent="client_visit.menu_client_visit_root"
+              sequence="20"
+              groups="base.group_erp_manager"
+    />
+
+    <!-- Type of Client -->
+    <record id="action_client_visit_client_type" model="ir.actions.act_window">
+        <field name="name">Type of Client</field>
+        <field name="res_model">client.visit.client.type</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_client_visit_client_type"
+              name="Type of Client"
+              parent="client_visit.menu_client_visit_configuration"
+              action="client_visit.action_client_visit_client_type"
+              sequence="10"/>
+
+    <!-- Type of Communication -->
+    <record id="action_client_visit_comm_type" model="ir.actions.act_window">
+        <field name="name">Type of Communication</field>
+        <field name="res_model">client.visit.communication.type</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_client_visit_comm_type"
+              name="Type of Communication"
+              parent="client_visit.menu_client_visit_configuration"
+              action="client_visit.action_client_visit_comm_type"
+              sequence="20"/>
+
+    <!-- Purpose -->
+    <record id="action_client_visit_purpose" model="ir.actions.act_window">
+        <field name="name">Purpose</field>
+        <field name="res_model">client.visit.purpose</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_client_visit_purpose"
+              name="Purpose"
+              parent="client_visit.menu_client_visit_configuration"
+              action="client_visit.action_client_visit_purpose"
+              sequence="30"/>
+
+</odoo>

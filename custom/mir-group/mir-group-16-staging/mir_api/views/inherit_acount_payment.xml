@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="amount_in_words_view" model="ir.ui.view">
+            <field name="name">amount.for.api</field>
+            <field name="model">account.payment</field>
+            <field name="inherit_id" ref="account.view_account_payment_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//group[@name='group2']" position="inside">
+                    <field name="responsible_person"/>
+                </xpath>
+            </field>
+        </record>
+
+    </data>
+</odoo>

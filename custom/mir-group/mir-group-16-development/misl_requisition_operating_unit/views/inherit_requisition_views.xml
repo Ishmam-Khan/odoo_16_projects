@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="inherit_requisition_views_ou" model="ir.ui.view">
+        <field name="name">inherit.requisition.form.view.ou</field>
+        <field name="model">requisition.master</field>
+        <field name="inherit_id" ref="misl_requisition.requisition_master_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='company_id']" position="after">
+                <field name="operating_unit_id" options="{'no_create_edit': True, 'no_open': True, 'no_create':True}"/>
+            </xpath>
+
+            <xpath expr="//field[@name='item_type']" position="after">
+                <field name="requester_operating_unit" options="{'no_create_edit': True, 'no_open': True, 'no_create':True} " attrs="{'readonly': ['|', ('state', 'in', ('approved', 'cancel', 'closed')), ('master_requisition', '!=', False)]}" force_save="1"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="inherit_requisition_views_tree_ou" model="ir.ui.view">
+        <field name="name">inherit.requisition.tree.view.ou</field>
+        <field name="model">requisition.master</field>
+        <field name="inherit_id" ref="misl_requisition.requisition_master_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='employee_id']" position="after">
+                <field name="requester_operating_unit"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="inherit_requisition_views_tree_master_ou" model="ir.ui.view">
+        <field name="name">inherit.requisition.tree.master.view.ou</field>
+        <field name="model">requisition.master</field>
+        <field name="inherit_id" ref="misl_requisition.requisition_master_tree_only_master"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='employee_id']" position="after">
+                <field name="requester_operating_unit"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="inherit_requisition_views_kanban_ou" model="ir.ui.view">
+        <field name="name">inherit.requisition.kanban.view.ou</field>
+        <field name="model">requisition.master</field>
+        <field name="inherit_id" ref="misl_requisition.requisition_kanban_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='requisition_type']" position="after">
+                <field name="requester_operating_unit" />/>
+            </xpath>
+
+            <xpath expr="//div[hasclass('o_kanban_record_bottom')][2]/div[hasclass('oe_kanban_bottom_right')]" position="before">
+                <div class="oe_kanban_bottom_left">
+                    <t t-if="record.requester_operating_unit.value">
+                        <i class="fa fa-map-marker" title="Operating Unit"/>
+                        <span class="mt-2" title="Operating Unit">
+                            <field name="requester_operating_unit"/>
+                        </span>
+                    </t>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

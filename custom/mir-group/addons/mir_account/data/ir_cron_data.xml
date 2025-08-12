@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="mir_auto_reconciliation_cron" model="ir.cron">
+        <field name="name">Auto Reconciliation (Vendor Bill)</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="numbercall">-1</field>
+        <field name="doall">False</field>
+        <field name="model_id" ref="model_account_move"/>
+        <field name="state">code</field>
+        <field name="code">model._auto_reconciliation_payment()</field>
+    </record>
+
+    <record id="mir_auto_reconciliation_cron_customer_invoice" model="ir.cron">
+        <field name="name">Auto Reconciliation (Customer Invoice)</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="numbercall">-1</field>
+        <field name="active">False</field>
+        <field name="doall">False</field>
+        <field name="model_id" ref="model_account_move"/>
+        <field name="state">code</field>
+        <field name="code">model._auto_reconciliation_customer_payment()</field>
+    </record>
+
+    <record id="mir_auto_reconciliation_cron_customer_invoice_custom" model="ir.cron">
+        <field name="name">Auto Reconciliation Customer Invoice (With Journal Entry)</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="numbercall">-1</field>
+        <field name="active">False</field>
+        <field name="doall">False</field>
+        <field name="model_id" ref="model_account_move"/>
+        <field name="state">code</field>
+        <field name="code">model._auto_customer_reconciliation_payment()</field>
+    </record>
+</odoo>

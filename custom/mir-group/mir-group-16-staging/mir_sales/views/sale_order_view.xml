@@ -1,0 +1,116 @@
+<odoo>
+    <data>
+
+        <record id="inherit_sale_order_form_view" model="ir.ui.view">
+            <field name="name">inherit.sale.order.form.view</field>
+            <field name="model">sale.order</field>
+            <field name="inherit_id" ref="sale.view_order_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//group[@name='partner_details']" position="inside">
+                    <field name="product_type"/>
+                    <field name="transport_mode"/>
+                    <field name="pumping_status"/>
+                    <field name="project_name" attrs="{'readonly': [('state', '=', 'sale')]}"/>
+                    <field name="has_accountant_access" invisible="1"/>
+                </xpath>
+
+                <xpath expr="//sheet/group[1]/group[1]/field[@name='partner_id']" position="attributes">
+                    <attribute name="domain">[('type', '!=', 'private'), ('company_id', 'in', (False, company_id)), ('is_customer', '=', True)]</attribute>
+                </xpath>
+
+                <xpath expr="//group[1]/group[1]/field[@name='partner_invoice_id']" position="attributes">
+                    <attribute name="attrs">{'readonly': [('state', '=', 'sale')]}</attribute>
+                </xpath>
+
+                <xpath expr="//group[1]/group[1]/field[@name='partner_shipping_id']" position="attributes">
+                    <attribute name="attrs">{'readonly': [('state', '=', 'sale')]}</attribute>
+                </xpath>
+
+                <xpath expr="//group[1]/group[2]/field[@name='payment_term_id']" position="attributes">
+                    <attribute name="attrs">{'readonly': [('state', '=', 'sale')]}</attribute>
+                </xpath>
+
+
+                <xpath expr="//group[@name='order_details']" position="inside">
+                    <field name="so_reference"/>
+                    <field name="warehouse_id"/>
+                    <field name="has_private_access" invisible="1"/>
+                </xpath>
+
+                <xpath expr="//notebook" position="inside">
+                    <page name="special_instructions" string="Special Instructions">
+                        <group name="special_instructions">
+                            <field name="special_instructions"/>
+                        </group>
+                    </page>
+                </xpath>
+
+                <xpath expr="//field[@name='order_line']/tree//field[@name='price_unit']" position="attributes">
+                    <attribute name="attrs">{'column_invisible': [('parent.has_private_access', '=', False)],
+                        'readonly': [('qty_invoiced', '&gt;', 0)]}
+                    </attribute>
+                </xpath>
+
+                <xpath expr="//field[@name='order_line']/tree//field[@name='name']" position="after">
+                    <field name="auto_mo_bom_id" domain="[('product_id', '=', product_id)]"/>
+                </xpath>
+
+                <xpath expr="//field[@name='order_line']/tree//field[@name='price_unit']" position="before">
+                    <field name="factory_cost" attrs="{'readonly': [('parent.state', 'in', ('sale', 'done', 'cancel'))]}"/>
+                    <field name="carrying_cost" attrs="{'readonly': [('parent.state', 'in', ('sale', 'done', 'cancel'))]}"/>
+                </xpath>
+
+                <xpath expr="//field[@name='order_line']/tree//field[@name='price_unit']" position="attributes">
+                    <attribute name="readonly">True</attribute>
+                </xpath>
+
+                <field name="state" position="attributes">
+                    <attribute name="statusbar_visible">draft,sent,sale</attribute>
+                </field>
+
+                <xpath expr="//header/button[@name='action_quotation_send'][1]" position="before">
+                    <button name="approve_sale_manager" string="Sales Admin Approve" class="oe_highlight"
+                            type="object" groups="mir_sales.group_sale_manager"
+                            attrs="{'invisible': [('state', 'in', ('sm_approved', 'sh_approved', 'sale', 'done', 'cancel'))]}"/>
+                    <button name="approve_sales_head" string="Sales Head Approve" class="oe_highlight"
+                            type="object" groups="mir_sales.group_sale_head"
+                            attrs="{'invisible': [('state', 'in', ('draft', 'sh_approved', 'sale', 'done', 'cancel'))]}"/>
+                </xpath>
+
+                <xpath expr="//header/button[@name='action_confirm'][2]" position="attributes">
+                    <attribute name="attrs">{'invisible': [('state', '!=', 'sh_approved')]}</attribute>
+                    <attribute name="groups">mir_sales.group_sale_confirmation_manager</attribute>
+                </xpath>
+
+                <xpath expr="//header/button[@name='action_cancel']" position="attributes">
+                    <attribute name="attrs">{'invisible': [('state', '=', 'cancel')]}</attribute>
+                    <attribute name="confirm">Are you sure want to cancel?</attribute>
+                </xpath>
+
+                <xpath expr="//sheet/div[1]/button[@name='action_view_invoice']" position="attributes">
+                    <attribute name="attrs">{'invisible': ['|', ('invoice_count', '=', 0), ('has_accountant_access', '=', False)]}</attribute>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="inherit_sale_order_tree_view" model="ir.ui.view">
+            <field name="name">inherit.sale.order.tree.view</field>
+            <field name="model">sale.order</field>
+            <field name="inherit_id" ref="sale.view_order_tree"/>
+            <field name="arch" type="xml">
+                <field name="amount_total" position="before">
+                    <field name="transport_mode"/>
+                    <field name="product_names" optional="show" sum="Total"/>
+                    <field name="order_qty" optional="show" sum="Total"/>
+                    <field name="delivered_qty" optional="show" sum="Total"/>
+                    <field name="due_qty" optional="show" sum="Total"/>
+                </field>
+                <field name="partner_id" position="after">
+                    <field name="so_reference"/>
+                    <field name="project_name"/>
+                </field>
+            </field>
+        </record>
+
+    </data>
+</odoo>

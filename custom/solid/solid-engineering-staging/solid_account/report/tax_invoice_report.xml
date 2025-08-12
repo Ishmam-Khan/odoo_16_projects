@@ -1,0 +1,399 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <template id="report_tax_invoice">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="o">
+                    <t t-set="print_with_payments" t-value="True"/>
+                    <t t-call="solid_account.solid_tax_invoice_external_layout">
+                        <head>
+                            <style type="text/css">
+                                /* Define common styles for HTML and PDF */
+                                .page {
+                                font-family: Arial;
+                                }
+                                table {
+                                margin-left: auto;
+                                margin-right: auto;
+                                width: 100%;
+                                font-size: 13px;
+                                table-layout: fixed;
+                                }
+                                table, td{
+                                border-right: 1px solid black;
+                                border-left: 1px solid black;
+                                border-top: 0px solid transparent !important;
+                                border-bottom: 0px solid transparent !important;
+                                }
+                                thead{
+                                border: 1px solid black !important;
+                                }
+                                th, td {
+                                padding: 2px 4px 2px 4px !important;
+                                }
+                                th {
+                                background-color: #ffffff;
+                                font-weight: bold;
+                                border: 1px solid black;
+                                }
+                                /* Additional styles for PDF rendering */
+                                .pdf-specific {
+                                font-size: 10px;
+                                /* Add other PDF-specific styles here */
+                                }
+                                .card {
+                                border: 1px solid black !important;
+                                display: flex;
+                                flex-direction: column;
+                                height: 100%;
+                                min-height: 240px;
+                                }
+                                .card-body {
+                                flex: 1;
+                                display: flex;
+                                flex-direction: column;
+                                padding: 3px !important;
+                                }
+                                p {
+                                line-height: 1.2 !important;
+                                margin: 0;
+                                }
+                            </style>
+                        </head>
+
+                        <div class="page">
+                            <div class="row">
+                                <div class="col-12 text-center">
+                                    <h4 style="color: black">TAX INVOICE</h4>
+                                    <hr/>
+                                </div>
+                            </div>
+
+                            <div class="row mt-4">
+                                <div class="col-5">
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <p>Consignee</p>
+                                            <p>
+                                                <span t-field="o.partner_id.name"/>
+                                            </p>
+                                            <p>
+                                                <span t-field="o.partner_id.street"/>
+                                            </p>
+                                            <p>
+                                                <span t-field="o.partner_id.street2"/>
+                                            </p>
+                                            <p>Tel No.
+                                                <span t-field="o.partner_id.phone"/>
+                                            </p>
+                                            <p>VAT TIN:
+                                                <span t-field="o.partner_id.vat"/>
+                                            </p>
+                                            <p>TAX CARD NO:
+                                                <span t-field="o.partner_id.tax_card"/>
+                                            </p>
+                                            <p>Contact Person -
+                                                <span t-field="o.partner_id.contact_person_name"/>
+                                            </p>
+                                            <p>Contact No:
+                                                <span t-field="o.partner_id.contact_person_no"/>
+                                            </p>
+                                            <p>Contact Mail:
+                                                <span t-field="o.partner_id.contact_person_mail"/>
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-2"></div>
+
+                                <div class="col-5">
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <p>Invoice Information</p>
+                                            <p>Invoice No:
+                                                <span t-field="o.name"/>
+                                            </p>
+                                            <p>Invoice Date:
+                                                <span t-field="o.invoice_date"/>
+                                            </p>
+                                            <p>Due Date:
+                                                <span t-field="o.deadline"/>
+                                            </p>
+                                            <p>Invoice Month:
+                                                <t t-if="o.invoice_month">
+                                                    <span t-field="o.invoice_month"/>
+                                                </t>
+                                                <t t-else="">
+                                                    <span t-field="o.x_studio_po_invoice_month"/>
+                                                </t>
+                                            </p>
+                                            <p>Invoice Year:
+                                                <t t-if="o.invoice_year">
+                                                    <span t-field="o.invoice_year"/>
+                                                </t>
+                                                <t t-else="">
+                                                    <span t-field="o.x_studio_po_invoice_year"/>
+                                                </t>
+                                            </p>
+                                            <p>PO No:
+                                                <span t-field="o.x_studio_po_reference_no"/>
+                                            </p>
+                                            <p>Remaining PO Balance:
+                                                <span t-field="o.remaining_progress"
+                                                      t-options='{"widget": "float", "precision": 3}'/>
+                                            </p>
+                                            <p>Contract Ref. No:
+                                                <span t-field="o.contract_ref"/>
+                                            </p>
+                                            <p>VATIN No:
+                                                <span t-field="o.company_id.vat"/>
+                                            </p>
+                                            <p>TAX CARD No:
+                                                <span t-field="o.company_id.tax_card"/>
+                                            </p>
+                                            <p>Payment Terms:
+                                                <span t-field="o.invoice_payment_term_id"/>
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row mt-3"
+                                 style="min-width: 800px; margin-left: auto; margin-right: auto; font-size: 13px;">
+                                <div>
+                                    <span t-field="o.attention"/>
+                                </div>
+                            </div>
+
+                            <div class="row mt-1" style="min-width: 840px; margin-left: auto; margin-right: auto;">
+                                <table class="table">
+                                    <thead class="font-weight-bold">
+                                        <tr>
+                                            <th scope="col" style="width: 5%">SL</th>
+                                            <th scope="col" style="width: 45%;">Description</th>
+                                            <th scope="col">UoM</th>
+                                            <th scope="col">Quantity</th>
+                                            <th scope="col">Unit Price</th>
+                                            <th scope="col">VAT</th>
+                                            <th scope="col" style="width: 15%;">Amount</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <t t-foreach="o.invoice_line_ids" t-as="l">
+                                            <tr>
+                                                <td style="text-align: center;">
+                                                    <t t-esc="l_index + 1"/>
+                                                </td>
+                                                <td>
+                                                    <span t-field="l.name" t-options="{'widget': 'text'}"/>
+                                                </td>
+                                                <td style="text-align: center;">
+                                                    <t t-esc="l.product_uom_id.name"/>
+                                                </td>
+                                                <td style="text-align: right;">
+                                                    <t t-esc="'%.0f'%(l.quantity)"/>
+                                                </td>
+                                                <td style="text-align: right;">
+                                                    <t t-esc="l.price_unit"
+                                                       t-options='{"widget": "float", "precision": 3}'/>
+                                                </td>
+                                                <td>
+                                                    <t t-esc="l.tax_ids.name"/>
+                                                </td>
+                                                <td style="text-align: right;">
+                                                    <t t-esc="l.price_subtotal"
+                                                       t-options='{"widget": "float", "precision": 3}'/>
+                                                </td>
+                                            </tr>
+                                        </t>
+
+                                        <tr style="border: 1px solid black !important;">
+                                            <td colspan="6" style="text-align: right;font-weight: bold">Untaxed Amount
+                                            </td>
+                                            <td colspan="1" style="text-align: right;">
+                                                <t t-esc="o.amount_untaxed"
+                                                   t-options='{"widget": "float", "precision": 3}'/>
+                                            </td>
+                                        </tr>
+
+                                        <t t-set="tax_groups" t-value="o.get_tax_value()"/>
+                                        <t t-foreach="tax_groups"
+                                           t-as="tax_group">
+                                            <tr style="text-align: right;">
+                                                <td style="font-weight: bold" colspan="6">
+                                                    <t t-esc="tax_group['tax_group_name']"/>
+                                                </td>
+                                                <td colspan="1">
+                                                    <t t-esc="tax_group['tax_group_amount']"
+                                                       t-options='{"widget": "float", "precision": 3}'/>
+                                                </td>
+                                            </tr>
+                                        </t>
+
+                                        <tr style="text-align: right; font-size: 15px; background-color: #8B3834;">
+                                            <td style="font-weight: bold; color: white !important;" colspan="6">TOTAL
+                                            </td>
+                                            <td colspan="1" style="color: white !important; font-weight: bold">
+                                                <t t-esc="o.amount_total"
+                                                   t-options='{"widget": "float", "precision": 3}'/>
+                                            </td>
+                                        </tr>
+
+                                        <t t-if="print_with_payments">
+                                            <t t-if="o.payment_state != 'invoicing_legacy'">
+                                                <t t-set="payments_vals"
+                                                   t-value="o.sudo().invoice_payments_widget and o.sudo().invoice_payments_widget['content'] or []"/>
+                                                <t t-foreach="payments_vals" t-as="payment_vals">
+                                                    <tr t-if="payment_vals['is_exchange'] == 0">
+                                                        <td class="text-end" style="font-family: Arial;" colspan="6">
+                                                            <span>Received on
+                                                                <t t-esc="payment_vals['date']"
+                                                                   t-options='{"widget": "date"}'/>
+                                                            </span>
+                                                        </td>
+                                                        <td class="text-end" style="font-family: Arial;" colspan="1">
+                                                            <t t-esc="payment_vals['amount']"
+                                                               t-options='{"widget": "float", "precision": 3}'/>
+                                                        </td>
+                                                    </tr>
+                                                </t>
+                                                <t t-if="len(payments_vals) > 0">
+                                                    <tr class="border-black"
+                                                        style="background-color: black; font-size: 15px;">
+                                                        <td class="text-end" colspan="6"
+                                                            style="color: white !important; font-family: Arial;">
+                                                            <strong>Amount Due</strong>
+                                                        </td>
+                                                        <td class="text-end" colspan="1"
+                                                            style="color: white !important; font-weight: bold; font-family: Arial;">
+                                                            <t t-esc="o.amount_residual"
+                                                               t-options='{"widget": "float", "precision": 3}'/>
+                                                        </td>
+                                                    </tr>
+                                                </t>
+                                            </t>
+                                        </t>
+
+                                        <tr class="font-weight-bold" style="border: 1px solid black !important;">
+                                            <td style="font-weight: bold; font-size: 15px;" colspan="7">Rial Omani:
+                                                <t t-esc="o.currency_id.amount_to_text(o.amount_total)"/>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <div class="row"
+                                 style="margin-top: 5px; margin-left: auto; margin-right: auto; font-size: 13px;">
+                                <div>
+                                    <span t-field="o.narration"/>
+                                </div>
+                            </div>
+
+                            <div class="row" style="margin-top: 20px; text-align: center;">
+                                <div>
+                                    <img t-if="o.env.company.company_stamp"
+                                         t-att-src="image_data_uri(o.env.company.company_stamp)"
+                                         style="max-height: 100px; max-width: 100px;"/>
+                                    <img t-if="o.env.user.user_signature"
+                                         t-att-src="image_data_uri(o.env.user.user_signature)"
+                                         style="max-height: 100px; max-width: 100px;"/>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </t>
+            </t>
+        </template>
+
+        <template id="solid_tax_invoice_external_layout">
+            <t t-if="not o" t-set="o" t-value="doc"/>
+
+            <t t-if="not company">
+                <!-- Multicompany -->
+                <t t-if="company_id">
+                    <t t-set="company" t-value="company_id"/>
+                </t>
+                <t t-elif="o and 'company_id' in o and o.company_id.sudo()">
+                    <t t-set="company" t-value="o.company_id.sudo()"/>
+                </t>
+                <t t-else="else">
+                    <t t-set="company" t-value="res_company"/>
+                </t>
+            </t>
+            <t t-call="solid_account.solid_tax_invoice_external_layout_standard">
+                <t t-out="0"/>
+            </t>
+
+        </template>
+
+        <template id="solid_tax_invoice_external_layout_standard">
+            <div t-attf-class="header o_company_#{company.id}_layout" t-att-style="report_header_style">
+                <div class="row">
+                    <div class="col-4 mt-3">
+                        <img t-if="company.logo" t-att-src="image_data_uri(company.logo)" style="max-height: 50px;"
+                             alt="Logo"/>
+                    </div>
+                    <div class="col-4 mt-3">
+                        <img src="solid_account/static/img/Bismillah_Arabic.png"
+                             style="max-height: 50px; max-width: 200px; margin-left: 20px;"/>
+                    </div>
+                </div>
+            </div>
+
+            <div t-attf-class="article o_report_layout_standard o_company_#{company.id}_layout {{  'o_report_layout_background' if company.layout_background in ['Geometric', 'Custom']  else  '' }}"
+                 t-attf-style="background-image: url({{ 'data:image/png;base64,%s' % company.layout_background_image.decode('utf-8') if company.layout_background_image and company.layout_background == 'Custom' else '/base/static/img/bg_background_template.jpg' if company.layout_background == 'Geometric' else ''}});"
+                 t-att-data-oe-model="o and o._name" t-att-data-oe-id="o and o.id"
+                 t-att-data-oe-lang="o and o.env.context.get('lang')">
+                <div class="pt-2">
+                    <!-- This div ensures that the address is not cropped by the header. -->
+                    <t t-call="web.address_layout"/>
+                </div>
+                <t t-out="0"/>
+            </div>
+
+            <div t-attf-class="footer o_standard_footer o_company_#{company.id}_layout">
+                <div class="text-center" style="border-top: 1px solid black; font-size: 14px !important">
+                    <ul class="mb-3">
+                        <div t-field="company.report_footer"/>
+                        <div>
+                            Printed Date and Time:
+                            <span t-esc="(datetime.datetime.now()+relativedelta(hours=4)).strftime('%Y-%m-%d %H:%M')"/>
+                        </div>
+                    </ul>
+                </div>
+            </div>
+        </template>
+
+
+        <record id="paperformat_tax_invoice" model="report.paperformat">
+            <field name="name">Tax Invoice Format</field>
+            <field name="default" eval="True"/>
+            <field name="format">A4</field>
+            <field name="page_height">0</field>
+            <field name="page_width">0</field>
+            <field name="orientation">Portrait</field>
+            <field name="margin_top">30</field>
+            <field name="margin_bottom">30</field>
+            <field name="margin_left">5</field>
+            <field name="margin_right">5</field>
+            <field name="header_line" eval="False"/>
+            <field name="header_spacing">26</field>
+            <field name="dpi">90</field>
+        </record>
+
+        <record id="action_report_tax_invoice" model="ir.actions.report">
+            <field name="name">Tax Invoice Report</field>
+            <field name="model">account.move</field>
+            <field name="report_type">qweb-html</field>
+            <field name="report_name">solid_account.report_tax_invoice</field>
+            <field name="report_file">solid_account.report_tax_invoice</field>
+            <field name="binding_model_id" ref="model_account_move"/>
+            <field name="binding_type">report</field>
+            <field name="print_report_name">(object._get_report_base_filename())</field>
+            <field name="paperformat_id" ref="solid_account.paperformat_tax_invoice"/>
+        </record>
+    </data>
+</odoo>

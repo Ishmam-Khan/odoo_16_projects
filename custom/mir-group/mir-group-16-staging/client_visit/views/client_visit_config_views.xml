@@ -1,0 +1,95 @@
+<odoo>
+    <!-- Client Type Views and Action -->
+    <record id="view_client_visit_client_type_tree" model="ir.ui.view">
+        <field name="name">client.visit.client.type.tree</field>
+        <field name="model">client.visit.client.type</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_client_visit_client_type_form" model="ir.ui.view">
+        <field name="name">client.visit.client.type.form</field>
+        <field name="model">client.visit.client.type</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_client_visit_client_type" model="ir.actions.act_window">
+        <field name="name">Types of Client</field>
+        <field name="res_model">client.visit.client.type</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- Communication Type Views and Action -->
+    <record id="view_client_visit_communication_type_tree" model="ir.ui.view">
+        <field name="name">client.visit.communication.type.tree</field>
+        <field name="model">client.visit.communication.type</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_client_visit_communication_type_form" model="ir.ui.view">
+        <field name="name">client.visit.communication.type.form</field>
+        <field name="model">client.visit.communication.type</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_client_visit_communication_type" model="ir.actions.act_window">
+        <field name="name">Types of Communication</field>
+        <field name="res_model">client.visit.communication.type</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- Purpose Views and Action -->
+    <record id="view_client_visit_purpose_tree" model="ir.ui.view">
+        <field name="name">client.visit.purpose.tree</field>
+        <field name="model">client.visit.purpose</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_client_visit_purpose_form" model="ir.ui.view">
+        <field name="name">client.visit.purpose.form</field>
+        <field name="model">client.visit.purpose</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="generate_leads"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_client_visit_purpose" model="ir.actions.act_window">
+        <field name="name">Visit Purposes</field>
+        <field name="res_model">client.visit.purpose</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+</odoo>

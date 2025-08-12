@@ -1,0 +1,280 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <template id="report_mir_cement_dot_challan">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="o">
+                    <t t-set="o" t-value="o.with_context(lang=lang)"/>
+                    <head>
+                        <link rel="stylesheet" href="/mir_challan_dot_print/static/css/cement_challan.css"/>
+                        <style type="text/css">
+                            .main {
+                            background: url("/mir_challan_dot_print/static/img/mir_cement_dot_challan.jpg");
+                            background-repeat: no-repeat;
+                            background-size: contain;
+                            width: 660px;
+                            height: 850px;
+                            margin: auto;
+                            font-family: "Arial", sans-serif;
+                            font-size: 10pt;
+                            line-height: 14px;
+                            font-weight: 400;
+                            }
+
+                            body {
+                            margin: 0;
+                            }
+
+                            @media print{
+                            .main{
+                            background:none;
+                            margin-top: 0;
+                            margin-left: -44px;
+                            }
+                            .report_page {
+                            margin-top: 12px;
+                            }
+
+                            header,
+                            footer,
+                            aside,
+                            nav,
+                            form,
+                            iframe,
+                            .menu,
+                            .hero,
+                            .adslot,
+                            {
+                            display: none;
+                            }
+                            }
+                        </style>
+                    </head>
+
+                    <body>
+                        <div class="main">
+                            <div class="container-fluid report_page">
+                                <!--Delivery time starts here-->
+                                <div class="row">
+                                    <div class="col-sm-8">
+
+                                    </div>
+                                    <div class="col-sm-4">
+                                        <div style="margin-top:173px; margin-left:100px;">
+                                            <t t-esc="o.get_printed_time().strftime('%H:%M:%S')"/>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!--Warehouse Address starts here-->
+                                <div class="row" style="margin-top: 30px; height: 20px; width: 618px;">
+                                    <div style="margin-left: 206px; width: 421px;">
+                                        <t t-esc="o.location_id.warehouse_id.partner_id.street"/>
+                                    </div>
+                                </div>
+
+                                <!--Challan starts here-->
+                                <div class="row" style="margin-top: 14px; height: 20px; width: 683px;">
+                                    <div class="col-sm-4" style="margin-left: 35px;">
+                                        <div style="margin-left: 123px; width: 90px; font-size: 10px;">
+                                            <t t-if="o.picking_type_code == 'outgoing'">
+                                                <span t-field="o.name"/>
+                                            </t>
+                                            <t t-if="o.picking_type_code == 'internal'">
+                                                <span t-field="o.name"/>
+                                            </t>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-sm-4" style="width: 153px;">
+                                        <div style="margin-left: 45px;">
+                                            <t t-esc="o.get_printed_time().strftime('%d-%m-%Y')"/>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-sm-4" style="width: 213px;">
+                                        <div style="margin-left: 57px;">
+                                            <t t-if="o.picking_type_code == 'outgoing' and o.transport_mode == 'company' and o.is_rented == False">
+                                                <t t-esc="o.fleet_company"/>
+                                            </t>
+                                            <t t-if="o.picking_type_code == 'outgoing' and o.transport_mode == 'company' and o.is_rented == True">
+                                                <t t-esc="o.fleet_company_id.name"/>
+                                            </t>
+                                            <!--                                        <t t-if="o.picking_type_code == 'outgoing' and o.transport_mode == 'customer'">-->
+                                            <!--                                            <t t-esc="o.fleet_vehicle"/>-->
+                                            <!--                                        </t>-->
+                                            <t t-if="o.picking_type_code == 'internal' and o.is_rented == False">
+                                                <t t-esc="o.fleet_company"/>
+                                            </t>
+                                            <t t-if="o.picking_type_code == 'internal' and o.is_rented == True">
+                                                <t t-esc="o.fleet_company_id.name"/>
+                                            </t>
+
+                                            <t t-if="o.picking_type_code == 'outgoing' and o.transport_mode == 'ccriver' and o.is_rented == True">
+                                                <t t-esc="o.fleet_company_id.name"/>
+                                            </t>
+                                            <t t-if="o.picking_type_code == 'outgoing' and o.transport_mode == 'ccriver' and o.is_rented == False">
+                                                <t t-esc="o.fleet_company"/>
+                                            </t>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!--Customer starts here-->
+                                <div class="row" style="margin-top: 12px; height: 22px; width: 683px;">
+                                    <div style="margin-left: 162px;width: 468px;">
+                                        <span t-field="o.partner_id"/>
+                                    </div>
+                                </div>
+
+                                <!-- Sale order, Point of delivery, Vehicle, Driver Part starts here -->
+                                <div class="row" style="margin-top: 45px; height: 22px; width: 683px; height: 156px;">
+                                    <div class="col-sm-4" style="width: 207px;margin-left: 22px;">
+                                        <div style="margin-left: 94px; margin-top: 45px;">
+                                            <t t-if="o.picking_type_code == 'internal'">
+                                                <span t-field="o.custom_requisition_id"/>
+                                                <br/>
+                                                <t t-esc="o.scheduled_date.strftime('%d-%m-%Y')"/>
+                                            </t>
+                                            <t t-if="o.picking_type_code == 'outgoing'">
+                                                <span t-field="o.sale_id.name"/>
+                                                <br/>
+                                                <t t-esc="o.sale_id.date_order.strftime('%d-%m-%Y')"/>
+                                            </t>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-sm-3">
+                                        <div style="margin-left: 25px; margin-top: 45px;">
+                                            <t t-if="o.picking_type_code == 'outgoing'">
+                                                <t t-esc="o.customer_delivery_id.customer_address"/>
+                                            </t>
+                                            <t t-if="o.picking_type_code == 'internal'">
+                                                <t t-esc="o.location_dest_id.location_id.name"/>
+                                            </t>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-sm-2">
+                                        <div style="margin-top: 45px; margin-left: 25px;">
+                                            <t t-if="o.picking_type_code == 'outgoing' and o.transport_mode == 'company' and o.is_rented == False">
+                                                <t t-esc="o.fleet_vehicle_id.license_plate"/>
+                                            </t>
+
+                                            <t t-if="o.picking_type_code == 'outgoing' and o.transport_mode == 'company' and o.is_rented == True">
+                                                <t t-esc="o.rental_vehicle_id.name"/>
+                                            </t>
+
+                                            <t t-if="o.picking_type_code == 'outgoing' and o.transport_mode == 'customer'">
+                                                <t t-esc="o.fleet_vehicle"/>
+                                            </t>
+
+
+                                            <t t-if="o.picking_type_code == 'internal' and o.is_rented == False">
+                                                <t t-esc="o.fleet_vehicle_id.license_plate"/>
+                                            </t>
+                                            <t t-if="o.picking_type_code == 'internal' and o.is_rented == True">
+                                                <t t-esc="o.rental_vehicle_id.name"/>
+                                            </t>
+
+                                            <t t-if="o.picking_type_code == 'outgoing' and o.transport_mode == 'pcriver'">
+                                                <t t-esc="o.fleet_vehicle"/>
+                                            </t>
+
+                                            <t t-if="o.picking_type_code == 'outgoing' and o.transport_mode == 'ccriver' and o.is_rented == True">
+                                                <t t-esc="o.rental_vehicle_id.name"/>
+                                            </t>
+
+                                            <t t-if="o.picking_type_code == 'outgoing' and o.transport_mode == 'ccriver' and o.is_rented == False">
+                                                <t t-esc="o.fleet_vehicle_id.license_plate"/>
+                                            </t>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-sm-2">
+                                        <div style="margin-top: 45px;">
+                                            <t t-if="o.picking_type_code == 'outgoing' and o.transport_mode == 'company' and o.is_rented == False">
+                                                <span t-field="o.driver_id.name"/>
+                                                <span t-field="o.driver_phone"/>
+                                            </t>
+
+                                            <t t-if="o.picking_type_code == 'outgoing' and o.transport_mode == 'company' and o.is_rented == True">
+                                                <t t-esc="o.rental_vehicle_driver_id.name"/>
+                                                <t t-esc="o.driver_phone"/>
+                                            </t>
+
+                                            <t t-if="o.picking_type_code == 'outgoing' and o.transport_mode == 'customer'">
+                                                <span t-field="o.driver_name"/>
+                                                <span t-field="o.driver_phone"/>
+                                            </t>
+
+
+                                            <t t-if="o.picking_type_code == 'internal' and o.is_rented == False">
+                                                <span t-field="o.driver_id.name"/>
+                                                <span t-field="o.driver_phone"/>
+                                            </t>
+                                            <t t-if="o.picking_type_code == 'internal' and o.is_rented == True">
+                                                <span t-field="o.rental_vehicle_driver_id.name"/>
+                                                <span t-field="o.driver_phone"/>
+                                            </t>
+
+                                            <t t-if="o.picking_type_code == 'outgoing' and o.transport_mode == 'pcriver'">
+                                                <span t-field="o.driver_name"/>
+                                                <span t-field="o.driver_phone"/>
+                                            </t>
+
+                                            <t t-if="o.picking_type_code == 'outgoing' and o.transport_mode == 'ccriver' and o.is_rented == True">
+                                                <span t-field="o.rental_vehicle_driver_id.name"/>
+                                                <span t-field="o.driver_phone"/>
+                                            </t>
+
+                                            <t t-if="o.picking_type_code == 'outgoing' and o.transport_mode == 'ccriver' and o.is_rented == False">
+                                                <span t-field="o.driver_id.name"/>
+                                                <span t-field="o.driver_phone"/>
+                                            </t>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!--Product part starts here -->
+                                <div class="row" style="margin-top: 22px;width: 683px; height: 24px;">
+                                    <div class="col-sm-4" style="margin-left: 35px; height:23px;">
+                                        <div style="margin-left: 107px; overflow: hidden;">
+                                            <t t-foreach="o.move_ids_without_package" t-as="line">
+                                                <p t-esc="line.description_picking"/>
+                                            </t>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-sm-3">
+                                        <div style="margin-left: 60px;">
+                                            <t t-foreach="o.move_ids_without_package" t-as="line">
+                                                <p class="mb-1" t-esc="line.quantity_done"/>
+                                            </t>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-sm-4">
+                                        <div style="margin-left: 44px; font-size: 10px;">
+                                            <span t-field="o.transport_mode"/>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- In words part starts here-->
+                                <div class="row" style="margin-top: 20px;height: 21px;">
+                                    <div style="margin-left: 160px;">
+                                        <t t-foreach="o.move_ids_without_package" t-as="line">
+                                            <span t-esc="o.compute_text(line.quantity_done).upper()"/>
+                                            <span t-esc="line.product_uom.name"/>
+                                        </t>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </body>
+                </t>
+            </t>
+        </template>
+    </data>
+</odoo>

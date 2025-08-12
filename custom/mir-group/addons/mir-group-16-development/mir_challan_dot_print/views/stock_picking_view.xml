@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="dot_challan_stock_picking_form_view" model="ir.ui.view">
+            <field name="name">dot.challan.stock.picking.form.view</field>
+            <field name="model">stock.picking</field>
+            <field name="inherit_id" ref="stock.view_picking_form"/>
+            <field name="arch" type="xml">
+                <button name="action_confirm" position="before">
+                    <field name="product_type" invisible="1"/>
+                    <button name="dot_challan_print" string="Dot Challan Print" class="oe_highlight" type="object"
+                    attrs="{'invisible': ['|', '|', '|', '&amp;', '&amp;', ('picking_type_code', '=', 'outgoing'),
+                    ('product_type', '=', 'bulk'), ('state', 'not in', ('dm_approved', 'done')),
+                    '&amp;', '&amp;', ('picking_type_code', '=', 'outgoing'), ('product_type', '!=', 'bulk'), ('state', '!=', 'done'),
+                    '&amp;', ('picking_type_code', '=', 'internal'), ('state', 'not in', ('src_confirm', 'dst_confirm', 'done')),
+                    ('picking_type_code', '=', 'incoming')]}"/>
+                </button>
+            </field>
+        </record>
+    </data>
+</odoo>

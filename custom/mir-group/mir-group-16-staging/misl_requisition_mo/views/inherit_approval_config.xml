@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="inherit_approval_config_views" model="ir.ui.view">
+        <field name="name">inherit.approval.config</field>
+        <field name="model">approval.config</field>
+        <field
+      name="inherit_id"
+      ref="misl_requisition.requisition_approval_config_view_form"
+    />
+        <field name="arch" type="xml">
+            <xpath
+        expr="//field[@name='create_internal_transfer']"
+        position="after"
+      >
+                <field
+          name="create_mo"
+          attrs="{'invisible': [('approval_type', '!=', 'manufacture')]}"
+        />
+            </xpath>
+        </field>
+    </record>
+</odoo>

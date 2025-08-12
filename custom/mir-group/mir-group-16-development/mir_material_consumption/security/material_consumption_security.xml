@@ -1,0 +1,68 @@
+<?xml version="1.0" ?>
+<odoo>
+
+    <data noupdate="0">
+
+        <!-- Multi Warehouse Rules -->
+        <record id="material_consumption_multi_company_rule" model="ir.rule">
+            <field name="name">Multi-Company Material Consumption</field>
+            <field name="model_id" search="[('model','=','material.consumption')]" model="ir.model"/>
+            <field name="domain_force">['|',('company_id','=',False),('company_id', 'in', company_ids)]</field>
+        </record>
+        <!-- <record id="material_consumption_multi_company_equipment_rule" model="ir.rule"> -->
+        <!--   <field name="name">Multi-Company Equipment Material Consumption</field> -->
+        <!--   <field name="model_id" search="[('model','=','material.consumption')]" model="ir.model"/> -->
+        <!--   <field name="domain_force">['|',('equipment_id.company_id','=',False),('equipment_id.company_id', 'in', company_ids)]</field> -->
+        <!-- </record> -->
+
+        <record id="material_consumption_multi_warehouse_rule" model="ir.rule">
+            <field name="name">Multi-Warehouse Material Consumption</field>
+            <field name="model_id" search="[('model','=','material.consumption')]" model="ir.model"/>
+            <field name="domain_force">['|',('warehouse_id','=',False),('warehouse_id', 'in', warehouse_ids)]</field>
+        </record>
+
+        <record id="material_consumption_owner_rule" model="ir.rule">
+            <field name="name">Personal Material Consumption</field>
+            <field name="model_id" search="[('model','=','material.consumption')]" model="ir.model"/>
+            <field name="groups"
+                   eval="[Command.set([ref('mir_material_consumption.group_material_consumption_own')])]"/>
+            <field name="domain_force">['&amp;', ('user_id','=?', user.id), ('warehouse_id', 'in', warehouse_ids)]</field>
+        </record>
+        <record id="material_consumption_user_rule" model="ir.rule">
+            <field name="name">All Material Consumption</field>
+            <field name="model_id" search="[('model','=','material.consumption')]" model="ir.model"/>
+            <field name="groups"
+                   eval="[Command.set([ref('mir_material_consumption.group_material_consumption_user')])]"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+        </record>
+
+        <!-- other rules -->
+        <record id="equipment_multi_company_rule" model="ir.rule">
+            <field name="name">Multi-Company Equipment</field>
+            <field name="model_id" ref="model_mir_equipment"/>
+            <field name="domain_force">['|',('company_id','=',False),('company_id', 'in', company_ids)]</field>
+        </record>
+
+        <record id="material_consumption_line_multi_company_rule" model="ir.rule">
+            <field name="name">Multi-Company Material Consumption Line</field>
+            <field name="model_id" search="[('model','=','material.consumption.line')]" model="ir.model"/>
+            <field name="domain_force">['|',('company_id','=',False),('company_id', 'in', company_ids)]</field>
+        </record>
+
+        <record id="material_service_fee_multi_company_rule" model="ir.rule">
+            <field name="name">Multi-Company Material Service Fee</field>
+            <field name="model_id" search="[('model','=','material.service.fee')]" model="ir.model"/>
+            <field name="domain_force">['|',('company_id','=',False),('company_id', 'in', company_ids)]</field>
+        </record>
+
+
+        <record id="material_consumption_warehouse_rule" model="ir.rule">
+            <field name="name">Material Consumption Warehouse Wise Rule</field>
+            <field name="model_id" ref="mir_material_consumption.model_material_consumption"/>
+            <field name="domain_force">[('warehouse_id', 'in', warehouse_ids)]
+            </field>
+            <field name="groups" eval="[(6, 0, [ref('mir_material_consumption.group_material_consumption_user')])]"/>
+        </record>
+
+    </data>
+</odoo>

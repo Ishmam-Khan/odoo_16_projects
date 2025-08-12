@@ -1,0 +1,31 @@
+<odoo>
+  <data>
+    <!-- MONEY REQUISITON -->
+    <record id="lc_purchase_requisition_form_view" model="ir.ui.view">
+      <field name="name">lc.purchase_.requisition.form.view</field>
+      <field name="model">requisition.master</field>
+      <field name="inherit_id" ref="misl_requisition.requisition_master_form" />
+      <field name="arch" type="xml">
+
+        <header position="inside">
+          <button name="action_new_lc" groups="mir_lc.group_lc_user" type="object" string="New LC" class="oe_highlight" data-hotkey="l" attrs="{'invisible': ['|', ('requisition_type', '!=', 'purchase'), ('state', '!=', 'approved')]}"/>
+        </header>
+
+        <div name="button_box" position="inside">
+          <button name="action_view_lc" type="object" class="oe_stat_button" icon="fa-th-list" attrs="{'invisible':['|', '|', ('requisition_type', '!=', 'purchase'), ('state', '!=', 'approved'), '&amp;', ('lc_ready_count', '=', 0), ('lc_done_count', '=', 0)]}" groups="mir_lc.group_lc_user">
+              <div class="o_field_widget o_stat_info mr4">
+                <span class="o_stat_text">Ready:</span>
+                <span class="o_stat_text">Done:</span>
+              </div>
+              <div class="o_field_widget o_stat_info">
+                <span class="o_stat_value"><field name="lc_ready_count"/></span>
+                <span class="o_stat_value"><field name="lc_done_count"/></span>
+              </div>
+            </button>
+        </div>
+      </field>
+    </record>
+
+  </data>
+</odoo>
+

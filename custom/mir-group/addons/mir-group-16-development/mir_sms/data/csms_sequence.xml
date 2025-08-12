@@ -1,0 +1,14 @@
+<?xml version="1.0" ?>
+<odoo>
+  <data noupdate="1">
+
+    <record id="csms_id_seq" model="ir.sequence">
+      <field name="name">CSMS ID Sequence</field>
+      <field name="code">csms_id</field>
+      <field name="padding">8</field>
+      <field name="company_id" eval="False" />
+    </record>
+
+  </data>
+</odoo>
+

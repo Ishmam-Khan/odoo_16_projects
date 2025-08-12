@@ -1,0 +1,311 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	<data>
+        <template id="report_cs_requisition_template">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="misl_comparative_statement.report_cs_requisition_document"/>
+            </t>
+        </template>
+
+        <template id="report_cs_requisition_document">
+            <t t-call="web.html_container">
+                <t t-call="misl_comparative_statement.non_web_delivery_external_layout">
+                    <t t-set="i" t-value="1" />
+                    <div class="row mt-3">
+                        <div class="col-5">
+                            <table class="table table-bordered table-sm mt-3" style="border: black">
+                                <tbody>
+                                    <tr style="border-width: 1px; border-color: black;">
+                                        <td style="border-width: 1px; border-color: black;">CS NO:</td>
+                                        <td style="border-width: 1px; border-color: black;"><span t-esc="o.name"/></td>
+                                    </tr>
+                                    <tr style="border-width: 1px; border-color: black;">
+                                        <td style="border-width: 1px; border-color: black;">Product</td>
+                                        <td style="border-width: 1px; border-color: black;"><span t-esc="o.product_id.display_name"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td style="border-width: 1px; border-color: black;">Requisition:</td>
+                                        <td style="border-width: 1px; border-color: black;"><span t-esc="o.custom_requisition_id.name"/></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="col-2">
+
+                        </div>
+                        <div class="col-5">
+                            <table class="table table-bordered table-sm mt-3" style="border: black">
+                                <tbody>
+                                    <tr style="border-width: 1px; border-color: black;">
+                                        <td style="border-width: 1px; border-color: black;">Lowest Price:</td>
+                                        <td style="border-width: 1px; border-color: black;"><span t-esc="o.best_price"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td style="border-width: 1px; border-color: black;">Lowest Bidder:</td>
+                                        <td style="border-width: 1px; border-color: black;"><span t-esc="o.lowest_bidder.name"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td style="border-width: 1px; border-color: black;">Approved Price:</td>
+                                        <td style="border-width: 1px; border-color: black;"><span t-esc="o.approved_price"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td style="border-width: 1px; border-color: black;">Approved Bidder:</td>
+                                        <td style="border-width: 1px; border-color: black;"><span t-esc="o.approved_bidder.name"/></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div style="text-align: center">
+                        Comparison
+                    </div>
+                    <table class="table table-bordered table-sm mt-3">
+                        <thead>
+                            <tr style="border-width: 1px; border-color: black;text-align: center; color:black;">
+                                <th  style="border-width: 1px; border-color: black;text-align: center; font-size: 12px;">
+                                    Quotation No.
+                                </th>
+                                <th style="border-width: 1px; border-color: black;text-align: center; font-size: 12px;">
+                                    Supplier Name
+                                </th>
+                                <th  style="border-width: 1px; border-color: black;text-align: center; font-size: 12px;">
+                                    Order Qty
+                                </th>
+                                <th  style="border-width: 1px; border-color: black;text-align: center; font-size: 12px;">
+                                    Unit
+                                </th>
+                                <th  style="border-width: 1px; border-color: black;text-align: center; font-size: 12px;">
+                                    Rate
+                                </th>
+                                <th  style="border-width: 1px; border-color: black;text-align: center; font-size: 12px;">
+                                    Total Price
+                                </th>
+                                <th  style="border-width: 1px; border-color: black;text-align: center; font-size: 12px;">
+                                    Currency
+                                </th>
+                                <th  style="border-width: 1px; border-color: black;text-align: center; font-size: 12px;">
+                                    Payment Term
+                                </th>
+                                <th  style="border-width: 1px; border-color: black;text-align: center; font-size: 12px;">
+                                    Expected Arrival
+                                </th>
+                                <th  style="border-width: 1px; border-color: black;text-align: center; font-size: 12px;">
+                                    Remarks
+                                </th>
+                            </tr>
+                        </thead>
+
+                        <t t-foreach="o.purchase_order_line_ids" t-as="l">
+                            <tbody>
+                                <t t-call="misl_comparative_statement.report_cs_requisition_table_body"/>
+                            </tbody>
+                        </t>
+                    </table>
+                    
+                    <t t-call="misl_comparative_statement.report_cs_requisition_signature"/>
+                </t>
+            </t>
+        </template>
+
+
+        <template id="report_cs_requisition_table_body">
+
+            <tr>
+                <td class="text-left" style="border-width: 1px; border-color: black;">
+                    <span style="font-size: 12px;" t-field="l.order_id.name"/>
+                </td>
+
+                <td class="text-left" style="border-width: 1px; border-color: black;">
+                    <span style="font-size: 12px;" t-esc="l.partner_id.name"/>
+                </td>
+
+                <td class="text-left" style="border-width: 1px; border-color: black;">
+                    <span style="font-size: 12px;" t-esc="l.product_qty"/>
+                </td>
+
+                <td class="text-left" style="border-width: 1px; border-color: black;">
+                    <span style="font-size: 12px;" t-field="l.product_uom.name"/>
+                </td>
+
+                <td class="text-left" style="border-width: 1px; border-color: black;">
+                    <span style="font-size: 12px;" t-esc="l.price_unit"/>
+                </td>
+                <td class="text-left" style="border-width: 1px; border-color: black;">
+                    <span style="font-size: 12px;" t-esc="l.price_total"/>
+                </td>
+
+                <td class="text-left" style="border-width: 1px; border-color: black;">
+                    <span style="font-size: 12px;" t-field="l.currency_id.name"/>
+                </td>
+
+
+                <td class="text-left" style="border-width: 1px; border-color: black;">
+                     <span style="font-size: 12px;" t-field="l.payment_term_id.name" />
+                </td>
+
+                <td class="text-left" style="border-width: 1px; border-color: black;">
+                     <span style="font-size: 12px;" t-field="l.date_planned" />
+                </td>
+
+                <td class="text-left" style="border-width: 1px; border-color: black;">
+                    <span style="font-size: 12px;" t-esc="l.remarks"/>
+                </td>
+            </tr>
+
+        </template>
+
+
+        <template id="report_cs_requisition_signature"> 
+            <div class="row" t-attf-style="font-family: 'Times New Roman'; font-size: 16px; margin-top:250px;">      
+                <div class="col-3" style="text-align: center">
+                    <!-- <t t-set="creator" t-value="docs.env['hr.employee'].search([('user_id', '=', o.initiator_id.id)])"/>
+                    <t t-if="creator and creator.work_email">
+                        <span style="font-size: 11px;" t-esc="creator.work_email"/><br/>
+                        <span  style="font-size: 11px;" t-esc="o.requisition_date.date()"/>
+                    </t><br/> -->
+                    <hr style="border-top: 2px solid black;"/>
+                    <div style="text-align: center; font-size: 12px;">
+                        <span>Prepared By:</span><br/>
+                    </div>
+                </div>
+
+                <div class="col-1">
+                
+                </div>
+
+                <div class="col-3" style="text-align: center">
+                    <!-- <t t-set="approval_lines" t-value="o.get_approval_history()"/>
+                    <t t-foreach="approval_lines" t-as="line">
+                        <t t-if="line['action']=='head_of_dept'">
+                            <t t-if="line['employee'] and line['employee'].work_email">
+                                <span style="font-size: 11px;" t-esc="line['employee'].work_email"/><br/>
+                                <span style="font-size: 11px;" t-esc="line['date']"/>
+                            </t><br/> -->
+                            <hr style="border-top: 2px solid black;"/>
+                            <div style="text-align: center; font-size: 12px;">
+                                <span>Asstt. Manager</span><br/>
+                                <span>Purchase Dept.</span><br/>
+                            </div>
+                            <!-- <br/>
+                        </t>
+                    </t> -->
+                </div>
+
+                <div class="col-1">
+                
+                </div>
+
+
+                <div class="col-3" style="text-align: center">
+                    <!-- <t t-set="approval_lines" t-value="o.get_approval_history()"/>
+                    <t t-foreach="approval_lines" t-as="line">
+                        <t t-if="line['action']=='head_of_factory'">
+                            <t t-if="line['employee'] and line['employee'].work_email">
+                                <span style="font-size: 11px;" t-esc="line['employee'].work_email"/><br/>
+                                <span style="font-size: 11px;" t-esc="line['date']"/>
+                            </t><br/> -->
+                            <hr style="border-top: 2px solid black;"/>
+                            <div style="text-align: center; font-size: 12px;">
+                                <span>Approved By MD/Chairman</span><br/>
+                            </div>
+                        <!-- </t>
+                    </t> -->
+                </div>
+                <div class="col-1">
+                
+                </div>
+            </div>
+        </template>
+
+        <template id="non_web_delivery_external_layout">
+            <t t-if="not o" t-set="o" t-value="doc"/>
+
+            <t t-if="not company">
+                <!-- Multicompany -->
+                <t t-if="company_id">
+                    <t t-set="company" t-value="company_id"/>
+                </t>
+                <t t-elif="o and 'company_id' in o and o.company_id.sudo()">
+                    <t t-set="company" t-value="o.company_id.sudo()"/>
+                </t>
+                <t t-else="else">
+                    <t t-set="company" t-value="res_company"/>
+                </t>
+            </t>
+
+            <t t-call="misl_comparative_statement.non_web_delivery_external_layout_standard">
+                <t t-raw="0"/>
+            </t>
+        </template>
+
+        <template id="non_web_delivery_external_layout_standard">
+
+            <!-- support for custom header -->
+            <div t-attf-class="header o_company_#{company.id}_layout">
+                <t t-call="misl_comparative_statement.header_non_web_delivery" t-lang="lang"/>
+            </div>
+
+            <div t-attf-class="article o_report_layout_standard o_company_#{company.id}_layout"
+                 t-att-data-oe-model="o and o._name" t-att-data-oe-id="o and o.id"
+                 t-att-data-oe-lang="o and o.env.context.get('lang')">
+                <t t-raw="0"/>
+            </div>
+
+        </template>
+
+        <template id="header_non_web_delivery">
+            <header t-attf-style="font-family: 'Times New Roman';">
+                <div>
+                    <span>
+                        <div t-attf-style="font-weight:bold; font-size: 15px; text-align: center;">
+                                <t t-esc="o.company_id.name" />
+                        </div>
+                        <div t-attf-class="mb-0" style="font-size: 13px; text-align: center;">
+                            <t t-if="o.company_id.street">
+                                <span t-esc="o.company_id.street"/>
+                            </t>
+                            <t t-if="o.company_id.street2">
+                                ,
+                                <span t-esc="o.company_id.street2"/>
+                            </t>
+                            <t t-if="o.company_id.city">
+                                ,
+                                <span t-esc="o.company_id.city"/>
+                            </t>
+                            <t t-if="o.company_id.state_id">
+                                ,
+                                <span t-esc="o.company_id.state_id.name"/>
+                            </t>
+                            <t t-if="o.company_id.zip">
+                                ,
+                                <span t-esc="o.company_id.zip"/>
+                            </t>
+                            <t t-if="o.company_id.country_id">
+                                ,
+                                <span t-esc="o.company_id.country_id.name"/>
+                            </t>                                                          
+                        </div>
+                        <div style="font-size: 13px; text-align: center;">
+                            <t t-if="o.company_id.phone">
+                                <span>Phone: </span> <span t-esc="o.company_id.phone"/>
+                            </t>
+                            <t t-if="o.company_id.email">
+                                <span>Email: </span> <span t-esc="o.company_id.email"/>
+                            </t>
+                            <t t-if="o.company_id.email">
+                                <span>Email: </span> <span t-esc="o.company_id.email"/>
+                            </t>
+                            <t t-if="o.company_id.website">
+                                <span>Website: </span> <span t-esc="o.company_id.website"/>
+                            </t>
+                        </div>
+
+                        <div style="margin-top: 10px; text-align: center;">
+                            <div style="text-align: center; font-size: 16px;font-weight: bold"><span>Comparative Statement</span> </div>
+                        </div>
+                    </span>
+                </div>           
+            </header>
+        </template>
+    </data>
+</odoo>

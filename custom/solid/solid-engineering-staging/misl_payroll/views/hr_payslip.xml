@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <record id="inherit_hr_payslip_form_view" model="ir.ui.view">
+            <field name="name">inherit.hr.payslip.form.view</field>
+            <field name="model">hr.payslip</field>
+            <field name="inherit_id" ref="hr_payroll.view_hr_payslip_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//header/button[@name='action_print_payslip']" position="replace">
+                    <button string="Print Payslip" name="print_payslip" type="object" class="oe_highlight"/>
+                    <button string="Print Final Settlement" name="print_final_settlement" type="object"
+                            class="oe_highlight"/>
+                    <button string="Terminate Contract" name="terminate_contract" type="object" class="oe_highlight"
+                            attrs="{'invisible': [('state', '!=', 'paid')]}"/>
+                </xpath>
+
+                <xpath expr="//header/button[@name='action_payslip_paid']" position="replace">
+                    <button string="Register Payment" name="button_register_payslip_payment" type="object"
+                            class="oe_highlight" attrs="{'invisible': [('state', '!=', 'done')]}"/>
+                </xpath>
+
+                <xpath expr="//sheet/group/field[@name='has_refund_slip']" position="after">
+                    <field name="is_final_settlement"/>
+                </xpath>
+
+                <xpath expr="//header/button[@name='action_payslip_draft']" position="attributes">
+                    <attribute name="attrs">{'invisible': [('state', '!=', 'paid')]}</attribute>
+                </xpath>
+
+                <button name="print_payslip" position="after">
+                    <button name="action_payslip_send" type="object" string="Send Mail" class="oe_highlight"/>
+                </button>
+
+                <xpath expr="//form[1]/sheet[1]/notebook[1]" position="inside">
+                    <page string="Leave Days">
+                        <group string="Leave">
+                            <field name="sick_leave"/>
+                            <field name="emergency_leave"/>
+                            <field name="special_leave"/>
+                            <field name="annual_leave"/>
+                        </group>
+                    </page>
+                    <page string="Final Settlement" name="final_settlement"
+                          attrs="{'invisible': [('is_final_settlement', '=', False)]}">
+                        <group string="Final Settlement">
+                            <field name="resignation_date"
+                                   attrs="{'readonly': [('state', 'in', ('done', 'paid'))]}"/>
+                            <field name="extra_salary_payment"
+                                   attrs="{'readonly': [('state', 'in', ('done', 'paid'))]}"/>
+                            <label for="extra_salary_payment_from" string="Extra Salary Payment Period"/>
+                            <div>
+                                <field name="extra_salary_payment_from" class="oe_inline"
+                                       attrs="{'readonly': [('state', 'in', ('done', 'paid'))]}"
+                                       placeholder="From"/>
+                                -
+                                <field name="extra_salary_payment_to" class="oe_inline"
+                                       attrs="{'readonly': [('state', 'in', ('done', 'paid'))]}" placeholder="To"/>
+                            </div>
+                            <field name="extra_salary_payment_days" invisible="1"
+                                   attrs="{'readonly': [('state', 'in', ('done', 'paid'))]}"/>
+                            <field name="remarks" attrs="{'readonly': [('state', 'in', ('done', 'paid'))]}"/>
+                            <field name="air_ticket_eligibility"
+                                   attrs="{'readonly': [('state', 'in', ('done', 'paid'))]}"/>
+                            <field name="air_ticket_amount"
+                                   attrs="{'invisible': [('air_ticket_eligibility', '=', False)], 'readonly': [('state', 'in', ('done', 'paid'))]}"/>
+
+                            <field name="eligible_for_security_deposit_fund"
+                                   attrs="{'readonly': [('state', 'in', ('done', 'paid'))]}"/>
+                            <field name="security_deposit_fund"
+                                   attrs="{'invisible': [('eligible_for_security_deposit_fund', '=', False)], 'readonly': [('state', 'in', ('done', 'paid'))]}"/>
+                            <field name="days_worked" attrs="{'readonly': [('state', 'in', ('done', 'paid'))]}"/>
+                            <field name="days_absent" attrs="{'readonly': [('state', 'in', ('done', 'paid'))]}"/>
+                            <field name="is_eligible_for_gratuity"
+                                   attrs="{'readonly': [('state', 'in', ('done', 'paid'))]}"/>
+                        </group>
+                    </page>
+                </xpath>
+
+                <xpath expr="//form[1]/sheet[1]/notebook/page[@name='account_info']/group/group[1]" position="inside">
+                    <field name="payslip_remarks"/>
+                </xpath>
+            </field>
+        </record>
+
+        <record model="ir.actions.server" id="action_payslip_payment_register">
+            <field name="name">Register Payment</field>
+            <field name="model_id" ref="hr_payroll.model_hr_payslip"/>
+            <field name="binding_model_id" ref="hr_payroll.model_hr_payslip"/>
+            <field name="binding_view_types">list</field>
+            <field name="state">code</field>
+            <field name="code">
+                if records:
+                action = records.button_register_payslip_payment()
+            </field>
+        </record>
+
+        <record model="ir.actions.server" id="action_payslip_set_to_draft">
+            <field name="name">Reset to Draft</field>
+            <field name="model_id" ref="hr_payroll.model_hr_payslip"/>
+            <field name="binding_model_id" ref="hr_payroll.model_hr_payslip"/>
+            <field name="binding_view_types">list</field>
+            <field name="state">code</field>
+            <field name="code">
+                if records:
+                action = records.batch_payslip_draft()
+            </field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+mir_stock.access_customer_delivery,access_customer_delivery,mir_stock.model_customer_delivery,base.group_user,1,1,1,1
+mir_stock.access_inventory_wizard,access_inventory_wizard,mir_stock.model_inventory_wizard,base.group_user,1,1,1,1

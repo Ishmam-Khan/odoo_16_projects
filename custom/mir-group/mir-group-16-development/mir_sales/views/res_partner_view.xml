@@ -1,0 +1,21 @@
+<odoo>
+  <data>
+
+    <record id="inherit_res_partner_form_view" model="ir.ui.view">
+      <field name="name">inherit.res.partner.form.view</field>
+      <field name="model">res.partner</field>
+      <field name="inherit_id" ref="base.view_partner_form" />
+      <field name="arch" type="xml">
+
+        <xpath expr="//span[@name='address_name']" position="before">
+          <field nolabel="1" name="approval_type" widget="radio" options="{'horizontal': true}"/>
+          <br/>
+          <field name="customer_serial_number" />
+          <field name="customer_category_type" />
+        </xpath>
+
+      </field>
+    </record>
+
+  </data>
+</odoo>

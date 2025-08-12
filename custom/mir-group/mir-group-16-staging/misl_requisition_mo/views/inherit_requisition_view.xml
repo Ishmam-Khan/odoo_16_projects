@@ -1,0 +1,90 @@
+<odoo>
+    <data>
+
+        <record model="ir.actions.act_window" id="action_requisition_mrp_list_menu">
+            <field name="name">Manufacturing Requisitions</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">requisition.master</field>
+            <field name="view_mode">tree,kanban,form</field>
+            <field name="search_view_id" ref="misl_requisition.requisition_master_search"/>
+            <field name="domain">[('requisition_type', '=', 'manufacture')]</field>
+            <field name="context">
+                {'default_requisition_type': 'manufacture'}
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window" id="action_requisition_mrp_list">
+            <field name="name">Manufacturing Requisitions</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">requisition.master</field>
+            <field name="view_mode">tree,form</field>
+            <field name="search_view_id" ref="misl_requisition.requisition_master_search"/>
+            <field name="domain">[('master_requisition', '=', active_id), ('requisition_type', '=', 'manufacture')]
+            </field>
+            <field name="context">{
+                "default_master_requisition":active_id,
+                "default_user_id": uid,
+                }
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window" id="action_mrp_order_list">
+            <field name="name">Manufacturing Orders</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">mrp.production</field>
+            <field name="view_mode">tree,form</field>
+            <field name="domain">[('requisition_id','=',active_id)]</field>
+            <field name="context">{
+                "default_requisition_id":active_id,
+                "default_user_id": uid,
+                }
+            </field>
+        </record>
+
+        <record id="inherit_requisition_view" model="ir.ui.view">
+            <field name="name">inherit.requisition.form</field>
+            <field name="model">requisition.master</field>
+            <field name="inherit_id" ref="misl_requisition.requisition_master_form"/>
+            <field name="arch" type="xml">
+                <data>
+                    <xpath expr="//button[@name='approve']" position="after">
+                        <field name="create_mo" invisible="1"/>
+                        <button name="%(action_mo_wizard)d" type="action"
+                                string="Create MO"
+                                attrs="{'invisible': ['|', '|', ('requisition_type', '!=', 'manufacture'), ('create_mo', '=', False), ('is_fully_received', '=', True)]}"/>
+                    </xpath>
+
+                    <xpath expr="//field[@name='source_type']" position="after">
+                        <field name="mo_id"
+                               attrs="{'invisible': [('source_type', '!=', 'mrp')]}"/>
+                        <field name="master_product_id"
+                               attrs="{'invisible': [('source_type', '!=', 'mrp')]}"
+                               readonly="1" force_save="1"/>
+                    </xpath>
+
+                    <xpath expr="//div[@name='button_box']" position="inside">
+
+                        <button name="%(action_requisition_mrp_list)d" type="action" class="oe_stat_button"
+                                icon="fa-list-alt"
+                                attrs="{'invisible': ['|', ('requisition_type', '!=', 'use'), ('mrp_requisition_count', '=', 0)]}">
+                            <field name="mrp_requisition_count" widget="statinfo"
+                                   string="Manufacturing Requisitions"/>
+                        </button>
+                        <button name="%(action_mrp_order_list)d" type="action" class="oe_stat_button"
+                                icon="fa-list-alt"
+                                attrs="{'invisible': ['|', ('requisition_type', '!=', 'manufacture'), ('mrp_count', '=', 0)]}">
+                            <field name="mrp_count" widget="statinfo"
+                                   string="Manufacturing Orders"/>
+                        </button>
+                    </xpath>
+                    <xpath expr="//field[@name='warehouse_id']" position="attributes">
+                        <attribute name="attrs">{'readonly': [('state', 'in', ('approved', 'cancel', 'closed'))], 'required': [('item_type', '=', 'product')], 'invisible': [('item_type', '!=', 'product')]}</attribute>
+                    </xpath>
+                </data>
+            </field>
+        </record>
+        <menuitem name="Manufacturing Requisition" id="requisition_manufacturing_type"
+                  action="action_requisition_mrp_list_menu" sequence="7"
+                  parent="misl_requisition.requisition_sidebar_menu" groups="misl_requisition_manufacture"/>
+    </data>
+</odoo>

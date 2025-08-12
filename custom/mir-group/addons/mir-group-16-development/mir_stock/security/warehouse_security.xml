@@ -1,0 +1,60 @@
+<?xml version="1.0" ?>
+<odoo>
+  <data noupdate="1">
+
+    <!-- Record Rules For Operating Unit -->
+<!--    <record id="warehouse_rule_portal" model="ir.rule">-->
+<!--      <field name="name">Warehouse rule portal</field>-->
+<!--      <field name="model_id" ref="stock.model_stock_warehouse" />-->
+<!--      <field eval="False" name="global" />-->
+<!--      <field name="groups" eval="[Command.set([ref('base.group_portal')])]" />-->
+<!--      <field name="domain_force">[('id','in', warehouse_ids)]</field>-->
+<!--    </record>-->
+<!--    <record id="warehouse_rule_base_user" model="ir.rule">-->
+<!--      <field name="name">Warehouse Rule User</field>-->
+<!--      <field name="model_id" ref="stock.model_stock_warehouse" />-->
+<!--      <field eval="False" name="global" />-->
+<!--      <field name="groups" eval="[Command.set([ref('base.group_user')])]" />-->
+<!--      <field name="domain_force">[('id','in', warehouse_ids)]</field>-->
+<!--    </record>-->
+<!--    <record id="warehouse_rule_public" model="ir.rule">-->
+<!--      <field name="name">Warehouse rule public</field>-->
+<!--      <field name="model_id" ref="stock.model_stock_warehouse" />-->
+<!--      <field eval="False" name="global" />-->
+<!--      <field name="groups" eval="[Command.set([ref('base.group_public')])]" />-->
+<!--      <field name="domain_force">[('id','in', warehouse_ids)]</field>-->
+<!--    </record>-->
+
+    <record id="warehouse_rule_erp_manager" model="ir.rule">
+      <field name="name">Warehouse rule erp manager</field>
+      <field name="model_id" ref="stock.model_stock_warehouse" />
+      <field eval="False" name="global" />
+      <field name="groups" eval="[Command.set([ref('base.group_erp_manager')])]" />
+      <field name="domain_force">[(1,'=',1)]</field>
+    </record>
+
+    <record id="warehouse_rule_multi_companies" model="ir.rule">
+      <field name="name">Warehouse rule multi-companies</field>
+      <field name="model_id" ref="stock.model_stock_warehouse" />
+      <field name="groups" eval="[Command.set([ref('base.group_portal'), ref('base.group_user'), ref('base.group_public')])]" />
+      <field name="domain_force" >['|',('company_id','=',False),('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <!-- warehouse wise location access rules -->
+<!--    <record id="warehouse_wise_location_access" model="ir.rule">-->
+<!--      <field name="name">Warehouse Wise Location Access</field>-->
+<!--      <field name="model_id" ref="stock.model_stock_location" />-->
+<!--      <field eval="True" name="global" />-->
+<!--      <field name="domain_force">['|', ('warehouse_id', 'in', warehouse_ids), ('warehouse_id', '=', False)]</field>-->
+<!--    </record>-->
+
+    <!-- location wise delivery access rules -->
+    <record id="location_wise_delivery_access" model="ir.rule">
+      <field name="name">Location Wise Delivery Access</field>
+      <field name="model_id" ref="stock.model_stock_picking" />
+      <field eval="True" name="global" />
+      <field name="domain_force">[ '|', '&amp;', ('location_id.usage', '=', 'internal'), ('location_id.warehouse_id', 'in', warehouse_ids), '&amp;', ('location_dest_id.usage', '=', 'internal'), ('location_dest_id.warehouse_id', 'in', warehouse_ids) ]</field>
+    </record>
+
+  </data>
+</odoo>

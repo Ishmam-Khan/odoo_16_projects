@@ -1,0 +1,9 @@
+<odoo>
+    <data>
+        <!-- Top menu item -->
+        <menuitem name="Transfers"
+                  id="misl_transfer.menu_root"
+                  web_icon="misl_transfer,static/description/icon.png"
+                  groups="mir_stock.group_view_transfer"/>
+    </data>
+</odoo>

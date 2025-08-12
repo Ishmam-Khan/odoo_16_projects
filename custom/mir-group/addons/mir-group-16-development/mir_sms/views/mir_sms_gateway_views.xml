@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+  <data>
+
+  <record id="mir_sms_gateway_view_tree" model="ir.ui.view" >
+    <field name="name">SMS Gateway View Tree</field>
+    <field name="model">mir.sms.gateway</field>
+    <field name="arch" type="xml">
+      <tree string="SMS Gateway" default_order="id desc" decoration-info="state == 'active'" decoration-muted="state == 'inactive'">
+        <field name="name" />
+        <field name="service_provider" />
+        <field name="api_token" optional="hide" />
+        <field name="sid" optional="hide" />
+        <field name="company_ids" groups="base.group_multi_company" widget="many2many_tags" optional="hide"/>
+        <field name="state" widget='badge' decoration-success="state == 'active'" decoration-warning="state == 'inactive'" decoration-muted="state == 'draft'"/>
+      </tree>
+    </field>
+  </record>
+
+  <record id="mir_sms_gateway_view_form" model="ir.ui.view" >
+    <field name="name">SMS Gateway View Form</field>
+    <field name="model">mir.sms.gateway</field>
+    <field name="arch" type="xml">
+      <form string="SMS Gateway">
+        <header>
+          <button name="action_active" states="draft,inactive" type="object" string="Activate" class="oe_highlight" data-hotkey="a"/>
+          <button name="action_inactive" states="active" type="object" string="Deactivate" class="btn btn-danger" confirm="This will deactivate the SMS Gateway. Do you still want to proceed ?" data-hotkey="d"/>
+          <button name="test_connection" type="object" string="Test Connection" class="btn btn-success" data-hotkey="t" />
+          <field name="state" widget="statusbar" statusbar_visible="draft,active"/>
+        </header>
+
+        <sheet string="SMS Gateway">
+
+          <!-- SMART BUTTON -->
+          <div class="oe_button_box" name="button_box">
+
+          </div>
+
+          <div class="oe_title mb-3">
+            <label class="o_form_label" for="name"/>
+            <h1 class="d-flex">
+              <field name="name"/>
+            </h1>
+          </div>
+
+          <group name="main">
+            <group name="account_info">
+              <field name="service_provider"/>
+              <field name="api_token"/>
+            </group>
+            <group name="additional_details">
+              <field name="sid"/>
+              <field name="company_ids" groups="base.group_multi_company" widget="many2many_tags" optional="hide"/>
+            </group>
+          </group>
+        </sheet>
+        <div class="oe_chatter">
+          <field name="message_follower_ids" groups="base.group_user"/>
+          <field name="message_ids"/>
+        </div>
+      </form>
+    </field>
+  </record>
+
+  <record id="mir_sms_gateway_order_view_form_filter" model="ir.ui.view">
+    <field name="name">mir.sms.gateway.select</field>
+    <field name="model">mir.sms.gateway</field>
+    <field name="arch" type="xml">
+      <search string="Search SMS Gateway">
+        <field name="name" string="SMS Gateway" filter_domain="['|', ('name', 'ilike', self), ('service_provider', 'ilike', self)]"/>
+        <field name="service_provider" filter_domain="[('service_provider', 'ilike', self)]"/>
+        <field name="sid" filter_domain="[('sid', 'ilike', self)]"/>
+        <filter string="Draft" name="draft" domain="[('state', '=', 'draft')]"/>
+        <filter string="Active" domain="[('state', '=', 'active')]" name="current" />
+        <filter string="Inactive" name="inactive" domain="[('state', '=', 'inactive')]"/>
+        <separator/>
+        <group expand="0" string="Group By">
+          <filter string="Service Provider" name="service_provider" domain="[]" context="{'group_by': 'service_provider'}"/>
+          <filter string="Status" name="status" domain="[]" context="{'group_by': 'state'}"/>
+        </group>
+      </search>
+    </field>
+  </record>
+
+  <!-- window action  -->
+  <record id="mir_sms_gateway_action_window" model="ir.actions.act_window" >
+    <field name="name">SMS Gateway</field>
+    <field name="res_model">mir.sms.gateway</field>
+    <field name="type">ir.actions.act_window</field>
+    <field name="search_view_id" ref="mir_sms_gateway_order_view_form_filter"/>
+    <field name="view_mode">tree,form</field>
+    <field name="help" type="html">
+      <p class="o_view_nocontent_smiling_face">
+        No SMS Gateway found. Let's create one!
+      </p>
+    </field>
+  </record>
+
+  <menuitem
+    id="mir_sms_gateway_menu"
+    name="SMS Gateway"
+    parent="phone_validation.phone_menu_main"
+    action="mir_sms_gateway_action_window"
+    sequence="10"
+    />
+
+</data>
+</odoo>

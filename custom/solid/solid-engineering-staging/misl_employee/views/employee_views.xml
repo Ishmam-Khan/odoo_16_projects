@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="inherit_hr_employee_search" model="ir.ui.view">
+            <field name="name">inherit.hr.employee.search</field>
+            <field name="model">hr.employee</field>
+            <field name="inherit_id" ref="hr.view_employee_filter"/>
+            <field name="arch" type="xml">
+                <field name="job_id" position="after">
+                    <field name="x_studio_employee_id"/>
+                </field>
+            </field>
+        </record>
+
+        <record id="inherit_hr_employee_form_view" model="ir.ui.view">
+            <field name="name">inherit.hr.employee.form.view</field>
+            <field name="model">hr.employee</field>
+            <field name="inherit_id" ref="hr.view_employee_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//notebook/page[@name='hr_settings']/group[1]/group[@name='payroll_group']" position="inside">
+                    <field name="signature" widget="image" class="oe_avatar"/>
+                </xpath>
+
+                <xpath expr="//sheet/group[1]/group[2]/field[@name='coach_id']" position="after">
+                    <field name="is_payroll_manager"/>
+                    <field name="is_payslip_approver"/>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

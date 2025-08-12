@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="view_ammendmend_wizard_form" model="ir.ui.view">
+        <field name="name">ammendmend_wizard_form_view</field>
+        <field name="model">ammendmend.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <group>
+                        <field name="previous_amount" readonly="1"/>
+                        <field name="new_amount"/>
+                    </group>
+                </group>
+                <footer>
+                    <button name="button_confirm" string="Confirm" type="object" class="btn-outline-success"
+                            confirm="Are you sure want to proceed ?"/>
+                    <button string="Cancel" class="btn-outline-danger" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

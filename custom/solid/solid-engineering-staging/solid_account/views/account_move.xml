@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <record id="inherit_account_move_view_form" model="ir.ui.view">
+            <field name="name">inherit.account.move.view.form</field>
+            <field name="model">account.move</field>
+            <field name="inherit_id" ref="bi_customer_progress_billing.account_move_extend_form"/>
+            <field name="arch" type="xml">
+                <field name="analytic_id" position="after">
+                    <field name="contract_ref"/>
+                    <field name="attention"/>
+                    <field name="invoice_month" attrs="{'required': [('move_type', '=', 'out_invoice')], 'invisible': [('move_type', '!=', 'out_invoice')]}"/>
+                    <field name="invoice_year" attrs="{'required': [('move_type', '=', 'out_invoice')], 'invisible': [('move_type', '!=', 'out_invoice')]}"/>
+                </field>
+            </field>
+        </record>
+
+        <record id="inherited_account_move_view_form" model="ir.ui.view">
+            <field name="name">inherited.account.move.view.form</field>
+            <field name="model">account.move</field>
+            <field name="inherit_id" ref="account.view_move_form"/>
+            <field name="arch" type="xml">
+
+                <xpath expr="//header/button[@name='button_draft']" position="attributes">
+                    <attribute name="groups">solid_account.solid_account_reset_to_draft</attribute>
+                </xpath>
+
+                <xpath expr="//header/button[@name='button_cancel'][1]" position="attributes">
+                    <attribute name="groups">solid_account.solid_account_cancel_button</attribute>
+                </xpath>
+
+                <xpath expr="//header/button[@name='button_cancel'][2]" position="attributes">
+                    <attribute name="groups">solid_account.solid_account_cancel_button</attribute>
+                </xpath>
+
+                <xpath expr="//sheet/notebook/page[@name='invoice_tab']/field[@name='invoice_line_ids']/tree/field[@name='product_id']" position="attributes">
+                    <attribute name="options">{'no_create':True}</attribute>
+                </xpath>
+
+                <xpath expr="//sheet/group[1]/group[2]/field[@name='date']" position="before">
+                    <field name='can_edit_account_date' invisible="1"/>
+                </xpath>
+
+                <xpath expr="//sheet/group[1]/group[2]/field[@name='date']" position="attributes">
+                    <attribute name="attrs">{ 'invisible': [('move_type', 'in', ('out_invoice', 'out_refund',
+                        'out_receipt')), ('quick_edit_mode', '=', False)],'readonly': ['|', ('state', '!=', 'draft'),
+                        ('can_edit_account_date', '!=', True)],}
+                    </attribute>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="inherited_account_move_view_tree" model="ir.ui.view">
+            <field name="name">inherited.account.move.view.tree</field>
+            <field name="model">account.move</field>
+            <field name="inherit_id" ref="account.view_invoice_tree"/>
+            <field name="arch" type="xml">
+                <field name="amount_residual_signed" position="before">
+                    <field name="total_paid_amount" string="Total Paid Amount" sum="Total Paid Amount" optional="hide"/>
+                </field>
+            </field>
+        </record>
+    </data>
+</odoo>

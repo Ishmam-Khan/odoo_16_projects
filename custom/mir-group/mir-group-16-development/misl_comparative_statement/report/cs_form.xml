@@ -1,0 +1,376 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	<data>
+        <template id="report_cs_form">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="misl_comparative_statement.report_cs_form_document"/>
+            </t>
+        </template>
+
+        <template id="report_cs_form_document">
+            <t t-call="web.html_container">
+                <t t-call="misl_comparative_statement.non_web_delivery_external_layout">
+                    <t t-set="i" t-value="1" />
+                    <table class="table table-bordered table-sm" style="border: 1px solid black;">
+                        <thead>
+                            <tr style="border-width: 1px; border-color: black;text-align: center; color:black;">
+                                <th colspan="4" col="3" width="20%" style="border-width: 1px; border-color: black;text-align: center; font-size: 12px;">
+                                    Item Description
+                                </th>
+                                <th colspan="3" col="2" width="20%" style="border-width: 1px; border-color: black;text-align: center; font-size: 12px;">
+                                    Present Requirements
+                                </th>
+                                <t t-set="j" t-value="1" />
+                                <t t-foreach="o.purchase_order_line_ids" t-as="lh">
+                                    <th colspan="1" style="border-width: 1px; border-color: black;text-align: center; font-size: 12px; height:3px;">
+                                        Vendor#<span t-esc="j"/>
+                                    </th>
+                                    <t t-set="j" t-value="j+1" />
+                                </t>
+                                <t t-set="cs_length" t-value="len(o.purchase_order_line_ids)+2"/>
+                                <th t-attf-colspan="{{cs_length}}" style="border-width: 1px; border-color: black;text-align: center; font-size: 12px; height:3px;">
+                                        Comparative Statement
+                                </th>
+                            </tr>
+                            <tr style="border-width: 1px; border-color: black;text-align: center; color:black;">
+
+                                <th style="border-width: 1px; border-color: black;text-align: center; font-size: 12px;">
+                                    SL
+                                </th>
+                                <th style="border-width: 1px; border-color: black;text-align: center; font-size: 12px;">
+                                    MR No.
+                                </th>
+                                <th style="border-width: 1px; border-color: black;text-align: center; font-size: 12px;">
+                                    Red Date
+                                </th>
+                                <th style="border-width: 1px; border-color: black;text-align: center; font-size: 12px;">
+                                    Name of Item/Glass
+                                </th>
+
+                                <th style="border-width: 1px; border-color: black;text-align: center; font-size: 12px;">
+                                    Qty
+                                </th>
+                                <th style="border-width: 1px; border-color: black;text-align: center; font-size: 12px;">
+                                    Unit
+                                </th>
+                                <th style="border-width: 1px; border-color: black;text-align: center; font-size: 12px;">
+                                    Brand/Origin
+                                </th>
+
+                                <t t-foreach="o.purchase_order_line_ids" t-as="lh">
+                                    <th style="border-width: 1px; border-color: black;text-align: center; font-size: 12px;">
+                                        <span t-esc="lh.partner_id.name"/>
+                                    </th>
+                                </t>
+                                <t t-foreach="o.purchase_order_line_ids" t-as="lh">
+                                    <th style="border-width: 1px; border-color: black;text-align: center; font-size: 12px;">
+                                        <span t-esc="lh.partner_id.name"/>
+                                    </th>
+                                </t>
+                                <th style="border-width: 1px; border-color: black;text-align: center; font-size: 12px;">
+                                    Lowest &amp; Approved Price
+                                </th>
+                                <th style="border-width: 1px; border-color: black;text-align: center; font-size: 12px;">
+                                    Remarks
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="text-center" style="border-width: 1px; border-color: black;">
+                                    <span style="font-size: 12px;" t-esc="i" />
+                                    <t t-set="i" t-value="i+1" />
+                                </td>
+                                <td style="border-width: 1px; border-color: black;">
+                                    <span style="font-size: 12px;" t-field="o.procurement_id.name" />
+                                </td>
+                                <td class="text-right" style="border-width: 1px; border-color: black;">
+
+                                </td>
+                                <td class="text-right" style="border-width: 1px; border-color: black;">
+                                    <span style="font-size: 12px;" t-field="o.product_id.name" />
+                                </td>
+                                <td class="text-right" style="border-width: 1px; border-color: black;">
+                                    <span style="font-size: 12px;" t-field="o.purchase_order_line_ids[0].product_qty" />
+                                </td>
+                                <td class="text-right" style="border-width: 1px; border-color: black;">
+                                    
+                                </td>
+                                <td class="text-right" style="border-width: 1px; border-color: black;">
+                                    
+                                </td>
+                                <t t-foreach="o.purchase_order_line_ids" t-as="lp">
+                                    <td class="text-right" style="border-width: 1px; border-color: black;">
+                                        <span style="font-size: 12px;" t-field="lp.price_unit" />
+                                    </td>
+                                </t>
+                                <t t-foreach="o.purchase_order_line_ids" t-as="lt">
+                                    <td class="text-right" style="border-width: 1px; border-color: black;">
+                                        <span style="font-size: 12px;" t-esc="lt.price_total"/>
+                                    </td>
+                                </t>
+                                <td class="text-right" style="border-width: 1px; border-color: black;">
+                                    <span style="font-size: 12px;" t-esc="o.get_min_price()"/>
+                                </td>
+                                <t t-foreach="o.purchase_order_line_ids" t-as="lr">
+                                    <td class="text-left" style="border-width: 1px; border-color: black;">
+                                        <span style="font-size: 12px;" t-esc="lr.remarks"/>
+                                    </td>
+                                </t>
+                            </tr>
+
+                            <tr>
+                                <td colspan="7" style="border-width: 2px; border-color: black;">
+                                    <span style="font-weight:bold; font-size: 12px;">Purchase Value</span>
+                                </td>
+
+                                <t t-foreach="o.purchase_order_line_ids" t-as="lp">
+                                    <td class="text-right" style="border-width: 2px; border-color: black;">
+                    
+                                    </td>
+                                </t>
+
+                                <t t-foreach="o.purchase_order_line_ids" t-as="lt">
+                                    <td class="text-right" style="border-width: 2px; border-color: black;">
+                                        <span style="font-size: 12px; font-weight:bold;" t-esc="lt.price_total"/>
+                                    </td>
+                                </t>
+                                <td class="text-right" style="border-width: 2px; border-color: black;">
+                                    <span style="font-size: 12px; font-weight:bold;" t-esc="o.get_min_price()"/>
+                                </td>
+                                <td class="text-right" style="border-width: 2px; border-color: black;">
+                                 
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td colspan="7" style="border-width: 2px; border-color: black;">
+                                    <span style="font-weight:bold; font-size: 12px;">Discount</span>
+                                </td>
+
+                                <t t-foreach="o.purchase_order_line_ids" t-as="lp">
+                                    <td class="text-right" style="border-width: 2px; border-color: black;">
+                    
+                                    </td>
+                                </t>
+
+                                <t t-foreach="o.purchase_order_line_ids" t-as="lt">
+                                    <td class="text-right" style="font-size: 12px; border-width: 2px; border-color: black;">
+                                        0
+                                    </td>
+                                </t>
+                                <td class="text-right" style=" font-size: 12px; border-width: 2px; border-color: black;">
+                                    0
+                                </td>
+                                <td class="text-right" style="font-size: 12px; border-width: 2px; border-color: black;">
+                                   
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td colspan="2" style="border-width: 2px; border-color: black;">
+                                    <span style="font-weight:bold; font-size: 12px;">Payment Mode</span>
+                                </td>
+                                <td colspan="2" style="border-width: 2px; border-color: black;">
+                                    <span style="font-weight:bold; font-size: 12px;">Advance-100%<br/>Credit-0%</span>
+                                </td>
+                                <td colspan="3" style="border-width: 2px; border-color: black;">
+                                    <span style="font-size: 12px;">Carrying Charge-(if Indluding<strong>(IN)</strong>/Excluding-<strong>(EX)</strong>)</span>
+                                </td>
+
+                                <t t-foreach="o.purchase_order_line_ids" t-as="lp">
+                                    <td class="text-right" style="border-width: 2px; border-color: black;">
+                    
+                                    </td>
+                                </t>
+
+                                <t t-foreach="o.purchase_order_line_ids" t-as="lt">
+                                    <td class="text-right" style="border-width: 2px; border-color: black;">
+                                        
+                                    </td>
+                                </t>
+                                <td class="text-right" style="border-width: 2px; border-color: black;">
+                                    
+                                </td>
+                                <td class="text-right" style="border-width: 2px; border-color: black;">
+                                   
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td colspan="2" style="border-width: 2px; border-color: black; text-align:right;">
+                                    
+                                </td>
+                                <td colspan="2" style="border-width: 2px; border-color: black; text-align:right;">
+                                   
+                                </td>
+                                <td colspan="3" style="border-width: 2px; border-color: black;">
+                                    <span style="font-size: 12px;">VAT &amp; AIT-(if including-<strong>(IN)</strong>/Excluding-<strong>(EX)</strong>)</span>
+                                </td>
+
+                                <t t-foreach="o.purchase_order_line_ids" t-as="lp">
+                                    <td class="text-right" style="font-size: 12px; border-width: 2px; border-color: black;">
+                    
+                                    </td>
+                                </t>
+
+                                <t t-foreach="o.purchase_order_line_ids" t-as="lt">
+                                    <td class="text-right" style="border-width: 2px; border-color: black;">
+                                        
+                                    </td>
+                                </t>
+                                <td class="text-right" style="border-width: 2px; border-color: black;">
+                                    
+                                </td>
+                                <td class="text-right" style="border-width: 2px; border-color: black;">
+                                   
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td colspan="2" style="border-width: 2px; border-color: black;">
+                                    <span style="font-weight:bold; font-size: 12px;">Payment Type:</span>
+                                </td>
+                                <td colspan="2" style="border-width: 2px; border-color: black;">
+                                   
+                                </td>
+                                <t t-set="tpv_length" t-value="len(o.purchase_order_line_ids)+3"/>
+                                <td t-attf-colspan="{{tpv_length}}" style="border-width: 2px; border-color: black;">
+                                    <span style="font-weight:bold; font-size: 12px;">Total Purchase Value</span>
+                                </td>
+
+                                <t t-foreach="o.purchase_order_line_ids" t-as="lt">
+                                    <td class="text-right" style="border-width: 2px; border-color: black;">
+                                        <span style="font-size: 12px; font-weight:bold;" t-esc="lt.price_total"/>
+                                    </td>
+                                </t>
+                                <td class="text-right" style="border-width: 2px; border-color: black;">
+                                    <span style="font-size: 12px; font-weight:bold;" t-esc="o.get_min_price()"/>
+                                </td>
+                                <td class="text-right" style="border-width: 2px; border-color: black;">
+                                 
+                                </td>
+                            </tr>
+
+                        </tbody>
+                    </table>
+
+
+
+
+                    <div class="row" style="margin-top: 200px">
+                        <div class="col-3">
+                            <hr style="border-top: 2px solid black;"/>
+                        </div>
+                        <div class="col-1">
+                        </div>
+                        <div class="col-3">
+                            <hr style="border-top: 2px solid black;"/>
+                        </div>
+                        <div class="col-1">
+                        </div>
+                        <div class="col-3">
+                            <hr style="border-top: 2px solid black;"/>
+                        </div>
+                        <div class="col-1">
+                        </div>
+                    </div>
+
+                    <div class="row" t-attf-style="font-family: 'Times New Roman'; font-size: 16px;">
+                    
+                        <div class="col-3">
+                            <span style="text-align: center;">Passed By:</span>
+                        </div>
+                        <div class="col-1">
+                        </div>
+                        <div class="col-3">
+                            <span style="text-align: center;">Checked By:</span>
+                        </div>
+                        <div class="col-1">
+                        </div>
+                        <div class="col-3">
+                            <span style="text-align: center;">Prepared By:</span>
+                        </div>
+                        <div class="col-1">
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </template>
+
+
+        <template id="non_web_delivery_external_layout">
+            <t t-if="not o" t-set="o" t-value="doc"/>
+
+            <t t-if="not company">
+                <!-- Multicompany -->
+                <t t-if="company_id">
+                    <t t-set="company" t-value="company_id"/>
+                </t>
+                <t t-elif="o and 'company_id' in o and o.company_id.sudo()">
+                    <t t-set="company" t-value="o.company_id.sudo()"/>
+                </t>
+                <t t-else="else">
+                    <t t-set="company" t-value="res_company"/>
+                </t>
+            </t>
+
+            <t t-call="misl_comparative_statement.non_web_delivery_external_layout_standard">
+                <t t-raw="0"/>
+            </t>
+        </template>
+
+        <template id="non_web_delivery_external_layout_standard">
+
+            <!-- support for custom header -->
+            <div t-attf-class="header o_company_#{company.id}_layout">
+                <t t-call="misl_comparative_statement.header_non_web_delivery" t-lang="lang"/>
+            </div>
+
+            <div t-attf-class="article o_report_layout_standard o_company_#{company.id}_layout"
+                 t-att-data-oe-model="o and o._name" t-att-data-oe-id="o and o.id"
+                 t-att-data-oe-lang="o and o.env.context.get('lang')">
+                <t t-raw="0"/>
+            </div>
+
+        </template>
+
+        <template id="header_non_web_delivery">
+            <header t-attf-style="font-family: 'Times New Roman';">
+                <div>
+                    <div t-attf-style="text-align: center; font-weight:bold; font-size: 35px;">
+                        <t t-esc="o.company_id.name" />
+                    </div>
+
+                    <div t-attf-style="text-align: center; font-weight:bold; font-size: 25px; text-decoration: underline;">
+                        <span>Comparative Statement (CS)</span>
+                    </div>
+
+                    <div class="row" style="padding-top: 15px;font-size: 20px;">
+                        <div class="col-9"> 
+                            <span style="padding-left: 7px; font-weight:bold;">CS No:</span>
+                            <t t-if="o.name">
+                                <span style="padding-left: 4px; font-weight:bold;" t-esc="o.name"/>
+                            </t>
+                        </div>
+                        <!-- <div class="col" style="padding-left: 50px;">
+                            <t t-if="o.operating_unit_id">
+                                <span style="font-weight:bold;">Delivery Project:</span>
+                                    <span style="padding-left: 4px; font-weight:bold;" t-esc="o.operating_unit_id.name"/>
+                            </t>
+                        </div> -->
+                    </div>
+                    <div style="font-size: 20px;">
+                        <div class="col-9"> 
+                            <span style="padding-left: 7px; font-weight:bold;">Date:</span>
+                            <t t-if="o.request_date">
+                                <span style="padding-left: 4px; font-weight:bold; " t-esc="o.request_date.strftime('%d/%m/%Y')"/>
+                            </t>
+                        </div>
+                    </div>    
+
+                </div>           
+            </header>
+        </template>
+    </data>
+</odoo>

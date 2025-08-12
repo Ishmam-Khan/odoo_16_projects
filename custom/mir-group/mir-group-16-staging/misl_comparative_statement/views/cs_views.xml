@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+  <data>
+
+       <record id="comparative_statement_form" model="ir.ui.view">
+            <field name="name">comparative.statement.form</field>
+            <field name="model">comparative.statement</field>
+            <field name="arch" type="xml">
+                <form string="Comparative Statement Form">
+                    <header>
+                        <field name="state" widget="statusbar" statusbar_visible="draft,confirm"/>
+                        <button string="Approve"
+                              states='draft'
+                              name="confirm"
+                              type="object"
+                              class="oe_highlight" confirm="Are you sure you want to approve this CS?"/>
+                        <button string="Cancel"
+                              states='draft'
+                              name="cancel"
+                              type="object"
+                              class="oe_highlight" confirm="Are you sure you want to cancel this CS?"/>
+                    </header>
+                    <sheet>
+
+                        <div class="pull-left">
+                            <label for="name"/>
+                            <h1>
+                                <field name="name" readonly="1" force_save="1" />
+                            </h1>
+                        </div>
+
+                        <group>
+
+                            <group>
+                                <field name="requester" options="{'no_create_edit': True, 'no_open': True, 'no_create':True}" readonly="1"/>
+                                <field name="request_date" readonly="1"/>
+                                <field name="procurement_id" options="{'no_create_edit': True, 'no_open': True, 'no_create':True}" readonly="1"/>
+                                <field name="custom_requisition_id" string="Purchase Requisition"
+                                       options="{'no_create_edit': True, 'no_open': True, 'no_create':True}"
+                                       readonly="1"/>
+                                <!-- <field name="operating_unit_id" options="{'no_create_edit': True, 'no_open': True, 'no_create':True}" readonly="1" force_save="1"/> -->
+                                <field name="product_id" options="{'no_create_edit': True, 'no_open': True, 'no_create':True}" readonly="1"/>
+                                <field name="description" attrs="{'readonly': [('state', '!=', 'draft')]}"/>
+                                
+                            </group>
+                            <group>
+                                <field name="best_price"/>
+                                <field name="lowest_bidder"/>
+                                <field name="lowest_po_id"/>
+                                <field name="approved_po"/>
+                                <field name="approved_price"/>
+                                <field name="approved_bidder"/>
+                                <field name="best_date_planned" invisible="1"/>
+                            </group>
+
+                        </group>
+
+
+
+                        <notebook>
+
+
+                            <page id="cs_quotations" string="Quotations">
+                                <field name="purchase_order_line_ids" readonly="1">
+
+                                    <tree string="Purchase Order Lines"
+                                          decoration-bf="order_id == parent.approved_po" decoration-muted="parent.approved_po != False and order_id != parent.approved_po" create="0"
+                                          delete="0">
+                                        <field name="partner_id" string="Vendor" readonly="1"/>
+                                        <field name="name" readonly="1"/>
+                                        <field name="order_id" string="Reference" readonly="1"/>
+                                        <field name="state" readonly="1"/>
+                                        <field name="on_time_rate_perc" widget="percentage" attrs="{'invisible': [('on_time_rate_perc', '&lt;', 0)]}" optional="hide" readonly="1"/>
+                                        <field name="date_planned" readonly="1" decoration-success="date_planned == parent.best_date_planned"/>
+                                        <field name="product_qty" readonly="1"/>
+                                        <field name="product_uom" groups="uom.group_uom" readonly="1"/>
+                                        <field name="price_unit" decoration-success="price_unit == parent.best_price" readonly="1"/>
+                                        <field name="price_subtotal" string="Total" readonly="1"/>
+                                        <field name="currency_id" optional="hide" readonly="1"/>
+                                        <field name="payment_term_id"/>
+                                        <field name="remarks" />
+                                        <button name="action_choose" string="Choose" type="object"
+                                                class="o_clear_qty_buttons" icon="fa-bullseye"
+                                                attrs="{'invisible': ['|', ('product_qty', '&lt;=', 0.0), ('parent.state', 'in', ('confirm', 'cancel'))]}"/>
+                                        <button name="action_clear_quantities" string="Clear" type="object"
+                                                class="o_clear_qty_buttons" icon="fa-times"
+                                                attrs="{'invisible': ['|', '|', ('product_qty', '&lt;=', 0.0), ('state', 'in', ['cancel', 'purchase', 'done']), ('parent.state', 'in', ('confirm', 'cancel'))]}"/>
+                                    </tree>
+
+                                </field>
+                                <separator string="Notes"/>
+                                <field name="note" class="oe-bordered-editor"/>
+                            </page>
+
+
+                        </notebook>
+
+                    </sheet>
+
+                    <div class="oe_chatter">
+                      <field name="message_follower_ids" widget="mail_followers"/>
+                      <field name="message_ids" widget="mail_thread"/>
+                  </div>
+
+                </form>
+            </field>
+        </record>
+
+        <record id="comparative_statement_tree" model="ir.ui.view">
+            <field name="name">comparative.statement.tree</field>
+            <field name="model">comparative.statement</field>
+            <field name="arch" type="xml">
+                <tree string="CS Tree">
+                    <field name="name" />
+                    <field name="product_id"/>
+                    <field name="requester" />
+                    <field name="request_date" />
+                    <field name="procurement_id" />
+                    <field name="custom_requisition_id" />
+                    <field name="description" />
+                </tree>
+            </field>
+        </record>
+
+
+
+        <record model="ir.actions.act_window" id="action_comparative_statement">
+            <field name="name">Comparative Statement</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">comparative.statement</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Start a new Comparative Statement
+                </p>
+            </field>
+        </record>
+
+      <menuitem name="Comparative Statement" action="action_comparative_statement" id="cs_menu" sequence="40" parent="purchase.menu_procurement_management" groups="misl_comparative_statement.misl_group_cs"/>
+
+    </data>
+</odoo>

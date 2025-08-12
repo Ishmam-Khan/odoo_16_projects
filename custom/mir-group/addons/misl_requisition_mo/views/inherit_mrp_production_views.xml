@@ -1,0 +1,17 @@
+<odoo>
+  <data>
+      <record id="inherit_mrp_production_view" model="ir.ui.view">
+        <field name="name">inherit.mrp.production</field>
+        <field name="model">mrp.production</field>
+        <field name="inherit_id" ref="mrp.mrp_production_form_view"/>
+        <field name="arch" type="xml">
+            <data>
+                <xpath expr="//div[@name='bom_div']" position="after">
+                    <field name="requisition_id" attrs="{'readonly': [('state', '!=', 'draft')]}" domain="[('requisition_type', '=', 'manufacture')]"/>
+                    <field name="requisition_line_id" invisible="1"/>
+                </xpath>
+            </data>
+        </field>
+    </record>
+  </data>
+</odoo>

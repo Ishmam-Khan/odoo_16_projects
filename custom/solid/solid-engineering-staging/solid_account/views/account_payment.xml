@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <record id="inherit_account_payment_view_form" model="ir.ui.view">
+            <field name="name">inherit.account.payment.view.form</field>
+            <field name="model">account.payment</field>
+            <field name="inherit_id" ref="account.view_account_payment_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//header/button[@name='action_draft']" position="attributes">
+                    <attribute name="groups">solid_account.solid_account_payment_reset_to_draft</attribute>
+                </xpath>
+
+                <xpath expr="//header/button[@name='action_cancel']" position="attributes">
+                    <attribute name="groups">solid_account.solid_account_payment_cancel_button</attribute>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

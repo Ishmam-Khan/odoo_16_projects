@@ -1,0 +1,733 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <template id="report_misl_payslip">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="o">
+                    <t t-call="misl_payroll.solid_payroll_external_layout">
+                        <style>
+                            .page {
+                            font-family: Arial;
+                            }
+                            th,tr,td{
+                            padding: 2px 4px 2px 4px !important;
+                            white-space: nowrap;
+                            }
+                            tr td:last-child {
+                            width: 1%;
+                            white-space: nowrap;
+                            }
+                            table{
+                            margin-left: auto;
+                            margin-right: auto;
+                            font-size: 10px;
+                            width: 100%;
+                            white-space: nowrap;
+                            }
+                            thead, tbody {
+                            border: 1px solid black !important;
+                            }
+                        </style>
+                        <div class="page">
+                            <div class="row" style="margin-left: auto; margin-right: auto;">
+                                <t t-set="worked_day_lines" t-value="o.get_worked_days()"/>
+                                <t t-set="payslip_lines" t-value="o.get_salary_computation_lines()"/>
+                                <t t-set="no_of_allowances" t-value="payslip_lines['no_of_allowances']"/>
+                                <t t-set="current_allowance_index" t-value="0"/>
+                                <table class="table table-bordered">
+                                    <thead>
+                                        <tr>
+                                            <th colspan="4" style="text-align: center;">
+                                                <img t-if="o.company_id.logo"
+                                                     t-att-src="image_data_uri(o.company_id.logo)"
+                                                     style="max-height: 20px;"
+                                                     alt="Logo"/>
+                                            </th>
+                                            <th colspan="5" style="text-align: center;">SALARY ADVICE</th>
+                                        </tr>
+                                        <tr>
+                                            <th colspan="4" style="text-align: center;">
+                                                <t t-esc="o.company_id.name"/>
+                                            </th>
+                                            <th colspan="4" style="text-align: center;">For the Month of</th>
+                                            <th style="text-align: center;">
+                                                <t t-esc="o.date_from.strftime('%B - %Y')"/>
+                                            </th>
+                                        </tr>
+                                        <tr style="text-align: center;">
+                                            <th colspan="2">Name of the Employee</th>
+                                            <th colspan="5">
+                                                <t t-esc="o.employee_id.name"/>
+                                            </th>
+                                            <th>Employee ID</th>
+                                            <th>
+                                                <t t-esc="o.employee_id.x_studio_employee_id"/>
+                                            </th>
+                                        </tr>
+                                    </thead>
+                                    <tbody style="text-align: left;">
+                                        <tr>
+                                            <td colspan="2">Position</td>
+                                            <td colspan="2">
+                                                <t t-esc="o.employee_id.job_title"/>
+                                            </td>
+                                            <td colspan="2" rowspan="2">Bank Detail</td>
+                                            <td colspan="3">
+                                                <t t-esc="o.employee_id.bank_account_id.bank_id.name"/>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td colspan="2">Joining Date</td>
+                                            <td colspan="2">
+                                                <t t-esc="o.employee_id.joining_date.strftime('%d-%m-%Y')"/>
+                                            </td>
+                                            <td colspan="3">
+                                                <t t-esc="o.employee_id.bank_account_id.acc_number"/>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td colspan="2">Residence Card No.</td>
+                                            <td colspan="2">
+                                                <t t-esc="o.employee_id.identification_id"/>
+                                            </td>
+                                            <td colspan="2">Department</td>
+                                            <td colspan="3">
+                                                <t t-esc="o.employee_id.department_id.name"/>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td colspan="2">Remarks</td>
+                                            <td colspan="7">
+                                                <t t-esc="o.payslip_remarks"/>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                    <tbody>
+                                        <tr style="font-weight: bold;">
+                                            <td colspan="4" style="text-align: center;">Remuneration</td>
+                                            <td colspan="3" style="text-align: center;">Attendance Days</td>
+                                            <td style="text-align: center;"></td>
+                                            <td rowspan="3" style="text-align: center;">Total Fixed Salary</td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                Basic
+                                            </td>
+                                            <td class="text-end">
+                                                <t t-esc="'%.3f'% payslip_lines['basic_remuneration']['amount']"/>
+                                            </td>
+                                            <td>
+                                                HRA Special Allowance
+                                            </td>
+                                            <td>
+                                                <t t-if="o.contract_id.x_studio_hra_special_all &gt; 0">
+                                                    <t t-esc="'%.3f'% o.contract_id.x_studio_hra_special_all"/>
+                                                </t>
+                                                <t t-else="">
+                                                    <t t-esc="''"/>
+                                                </t>
+                                            </td>
+                                            <td colspan="2">Worked</td>
+                                            <td style="text-align: center;">
+                                                <t t-if="o.x_studio_payable_days">
+                                                    <t t-esc="'%.0f'% o.x_studio_payable_days"/>
+                                                </t>
+                                                <t t-else="">
+                                                    <t t-esc="'%.0f'% o.x_studio_total_days"/>
+                                                </t>
+                                            </td>
+                                            <td></td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                PA
+                                            </td>
+                                            <td class="text-end">
+                                                <t t-if="o.contract_id.x_studio_pa &gt; 0">
+                                                    <t t-esc="'%.3f'% o.contract_id.x_studio_pa"/>
+                                                </t>
+                                                <t t-else="">
+                                                    <t t-esc="''"/>
+                                                </t>
+                                            </td>
+                                            <td>
+                                                Extra Duty Allowance
+                                            </td>
+                                            <td>
+                                                <t t-if="o.contract_id.x_studio_extra_duty_all &gt; 0">
+                                                    <t t-esc="'%.3f'% o.contract_id.x_studio_extra_duty_all"/>
+                                                </t>
+                                                <t t-else="">
+                                                    <t t-esc="''"/>
+                                                </t>
+                                            </td>
+                                            <td colspan="2">Absent</td>
+                                            <td style="text-align: center;">
+                                                <t t-esc="'%.0f'% o.x_studio_absent_days"/>
+                                            </td>
+                                            <td></td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                HRA
+                                            </td>
+                                            <td class="text-end">
+                                                <t t-if="o.contract_id.x_studio_hra &gt; 0">
+                                                    <t t-esc="'%.3f'% o.contract_id.x_studio_hra"/>
+                                                </t>
+                                                <t t-else="">
+                                                    <t t-esc="''"/>
+                                                </t>
+                                            </td>
+                                            <td>
+                                                Shift Allowance
+                                            </td>
+                                            <td>
+                                                <t t-if="o.contract_id.x_studio_shift_allowance_2 &gt; 0">
+                                                    <t t-esc="'%.3f'% o.contract_id.x_studio_shift_allowance_2"/>
+                                                </t>
+                                                <t t-else="">
+                                                    <t t-esc="''"/>
+                                                </t>
+                                            </td>
+                                            <td colspan="2">Sick Leave</td>
+                                            <td style="text-align: center;">
+                                                <t t-esc="o.sick_leave"/>
+                                            </td>
+                                            <td></td>
+                                            <td rowspan="5" style="text-align: center;">
+                                                <t t-esc="'%.3f'% payslip_lines['remuneration_total']['amount']"/>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                TRP
+                                            </td>
+                                            <td class="text-end">
+                                                <t t-if="o.contract_id.x_studio_trp &gt; 0">
+                                                    <t t-esc="'%.3f'% o.contract_id.x_studio_trp"/>
+                                                </t>
+                                                <t t-else="">
+                                                    <t t-esc="''"/>
+                                                </t>
+                                            </td>
+                                            <td>
+                                                Education Allowance
+                                            </td>
+                                            <td>
+                                                <t t-if="o.contract_id.x_studio_education_all &gt; 0">
+                                                    <t t-esc="'%.3f'% o.contract_id.x_studio_education_all"/>
+                                                </t>
+                                                <t t-else="">
+                                                    <t t-esc="''"/>
+                                                </t>
+                                            </td>
+                                            <td colspan="2">Emergency Leave</td>
+                                            <td style="text-align: center;">
+                                                <t t-esc="o.emergency_leave"/>
+                                            </td>
+                                            <td></td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                Special Allowance
+                                            </td>
+                                            <td class="text-end">
+                                                <t t-if="o.contract_id.x_studio_special_all &gt; 0">
+                                                    <t t-esc="'%.3f'% o.contract_id.x_studio_special_all"/>
+                                                </t>
+                                                <t t-else="">
+                                                    <t t-esc="''"/>
+                                                </t>
+                                            </td>
+                                            <td>
+                                                Other Allowance
+                                            </td>
+                                            <td>
+                                                <t t-if="o.contract_id.x_studio_other_all &gt; 0">
+                                                    <t t-esc="'%.3f'% o.contract_id.x_studio_other_all"/>
+                                                </t>
+                                                <t t-else="">
+                                                    <t t-esc="''"/>
+                                                </t>
+                                            </td>
+                                            <td colspan="2">Special Leave</td>
+                                            <td style="text-align: center;">
+                                                <t t-esc="o.special_leave"/>
+                                            </td>
+                                            <td></td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                Separation Allowance
+                                            </td>
+                                            <td class="text-end">
+                                                <t t-if="o.contract_id.x_studio_special_all &gt; 0">
+                                                    <t t-esc="'%.3f'% o.contract_id.x_studio_separation_all"/>
+                                                </t>
+                                                <t t-else="">
+                                                    <t t-esc="''"/>
+                                                </t>
+                                            </td>
+                                            <td>
+                                                DUQM Allowance
+                                            </td>
+                                            <td>
+                                                <t t-if="o.contract_id.x_studio_duqm_allowance &gt; 0">
+                                                    <t t-esc="'%.3f'% o.contract_id.x_studio_duqm_allowance"/>
+                                                </t>
+                                                <t t-else="">
+                                                    <t t-esc="''"/>
+                                                </t>
+                                            </td>
+                                            <td colspan="2">Annual Leave</td>
+                                            <td style="text-align: center;">
+                                                <t t-esc="o.annual_leave"/>
+                                            </td>
+                                            <td></td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                Hardship Allowance
+                                            </td>
+                                            <td class="text-end">
+                                                <t t-if="o.contract_id.x_studio_hardship_all &gt; 0">
+                                                    <t t-esc="'%.3f'% o.contract_id.x_studio_hardship_all"/>
+                                                </t>
+                                                <t t-else="">
+                                                    <t t-esc="''"/>
+                                                </t>
+                                            </td>
+                                            <td>
+                                                Allowances
+                                            </td>
+                                            <td>
+                                                <t t-if="o.contract_id.x_studio_allowances_all &gt; 0">
+                                                    <t t-esc="'%.3f'% o.contract_id.x_studio_allowances_all"/>
+                                                </t>
+                                                <t t-else="">
+                                                    <t t-esc="''"/>
+                                                </t>
+                                            </td>
+                                            <td colspan="2">Total Month Days</td>
+                                            <td style="text-align: center;">
+                                                <t t-esc="'%.0f'% o.x_studio_total_days"/>
+                                            </td>
+                                            <td></td>
+                                        </tr>
+                                    </tbody>
+                                    <tbody>
+                                        <t t-set="payslip_lines" t-value="o.get_salary_computation_lines()"/>
+                                        <t t-set="no_of_allowances" t-value="payslip_lines['no_of_allowances']"/>
+                                        <t t-set="current_allowance_index" t-value="0"/>
+                                        <tr style="font-weight: bold;">
+                                            <td colspan="4" style="text-align: center;">Earned Gross Salary</td>
+                                            <td style="text-align: center;">Over Time</td>
+                                            <td style="text-align: center;">OT @</td>
+                                            <td style="text-align: center;">OT Hrs.</td>
+                                            <td style="text-align: center;">OT Amt.</td>
+                                            <td rowspan="3" style="text-align: center;">Total Earned G.Salary</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Basic</td>
+                                            <td class="text-end">
+                                                <t t-esc=" '%.3f'% payslip_lines['basic']['amount']"/>
+                                            </td>
+                                            <td>Incentive</td>
+                                            <td class="text-end">0</td>
+                                            <td style="text-align: center;">OT-1</td>
+                                            <td style="text-align: center;">
+                                                <t t-esc="o.contract_id.ot1_rate"/>
+                                            </td>
+                                            <td style="text-align: center;">
+                                                <t t-esc="o.x_studio_ot1"/>
+                                            </td>
+                                            <td style="text-align: center;">
+                                                <t t-esc="'%.3f'% payslip_lines['overtime1']['amount']"/>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <t t-if="current_allowance_index &lt; no_of_allowances">
+                                                    <t t-esc="payslip_lines['allowance'][0]['name']"/>
+                                                </t>
+                                                <t t-else="">
+                                                    <t t-esc="''"/>
+                                                </t>
+                                            </td>
+                                            <td class="text-end">
+                                                <t t-if="current_allowance_index &lt; no_of_allowances">
+                                                    <t t-esc="'%.3f'% payslip_lines['allowance'][0]['amount']"/>
+                                                    <t t-set="current_allowance_index"
+                                                       t-value="current_allowance_index +1"/>
+                                                </t>
+                                                <t t-else="">
+                                                    <t t-esc="''"/>
+                                                </t>
+                                            </td>
+                                            <td>Perfomance Bonus</td>
+                                            <td class="text-end">0</td>
+                                            <td style="text-align: center;">OT-2</td>
+                                            <td style="text-align: center;">
+                                                <t t-esc="o.contract_id.ot2_rate"/>
+                                            </td>
+                                            <td style="text-align: center;">
+                                                <t t-esc="o.x_studio_ot2"/>
+                                            </td>
+                                            <td style="text-align: center;">
+                                                <t t-esc="'%.3f'% payslip_lines['overtime2']['amount']"/>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <t t-if="current_allowance_index &lt; no_of_allowances">
+                                                    <t t-esc="payslip_lines['allowance'][1]['name']"/>
+                                                </t>
+                                                <t t-else="">
+                                                    <t t-esc="''"/>
+                                                </t>
+                                            </td>
+                                            <td class="text-end">
+                                                <t t-if="current_allowance_index &lt; no_of_allowances">
+                                                    <t t-esc="'%.3f'% payslip_lines['allowance'][1]['amount']"/>
+                                                    <t t-set="current_allowance_index"
+                                                       t-value="current_allowance_index +1"/>
+                                                </t>
+                                                <t t-else="">
+                                                    <t t-esc="''"/>
+                                                </t>
+                                            </td>
+                                            <td>Leave Settlement</td>
+                                            <td class="text-end">
+                                                <t t-esc="'%.3f'% payslip_lines['leave_salary']['amount']"/>
+                                            </td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td rowspan="6" style="text-align: center;">
+                                                <t t-esc="'%.3f'% payslip_lines['gross']['amount']"/>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <t t-if="current_allowance_index &lt; no_of_allowances">
+                                                    <t t-esc="payslip_lines['allowance'][2]['name']"/>
+                                                </t>
+                                                <t t-else="">
+                                                    <t t-esc="''"/>
+                                                </t>
+                                            </td>
+                                            <td class="text-end">
+                                                <t t-if="current_allowance_index &lt; no_of_allowances">
+                                                    <t t-esc="'%.3f'% payslip_lines['allowance'][2]['amount']"/>
+                                                    <t t-set="current_allowance_index"
+                                                       t-value="current_allowance_index +1"/>
+                                                </t>
+                                                <t t-else="">
+                                                    <t t-esc="''"/>
+                                                </t>
+                                            </td>
+                                            <td>Gratuity</td>
+                                            <td class="text-end">
+                                                <t t-esc="'%.3f'% payslip_lines['gratuity']['amount']"/>
+                                            </td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <t t-if="current_allowance_index &lt; no_of_allowances">
+                                                    <t t-esc="payslip_lines['allowance'][3]['name']"/>
+                                                </t>
+                                                <t t-else="">
+                                                    <t t-esc="''"/>
+                                                </t>
+                                            </td>
+                                            <td class="text-end">
+                                                <t t-if="current_allowance_index &lt; no_of_allowances">
+                                                    <t t-esc="'%.3f'% payslip_lines['allowance'][3]['amount']"/>
+                                                    <t t-set="current_allowance_index"
+                                                       t-value="current_allowance_index +1"/>
+                                                </t>
+                                                <t t-else="">
+                                                    <t t-esc="''"/>
+                                                </t>
+                                            </td>
+                                            <td>Reimbursement of Tel. / Attendance</td>
+                                            <td class="text-end">0</td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <t t-if="current_allowance_index &lt; no_of_allowances">
+                                                    <t t-esc="payslip_lines['allowance'][4]['name']"/>
+                                                </t>
+                                                <t t-else="">
+                                                    <t t-esc="''"/>
+                                                </t>
+                                            </td>
+                                            <td class="text-end">
+                                                <t t-if="current_allowance_index &lt; no_of_allowances">
+                                                    <t t-esc="'%.3f'% payslip_lines['allowance'][4]['amount']"/>
+                                                    <t t-set="current_allowance_index"
+                                                       t-value="current_allowance_index +1"/>
+                                                </t>
+                                                <t t-else="">
+                                                    <t t-esc="''"/>
+                                                </t>
+                                            </td>
+                                            <td>Arears</td>
+                                            <td class="text-end">0</td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <t t-if="current_allowance_index &lt; no_of_allowances">
+                                                    <t t-esc="payslip_lines['allowance'][5]['name']"/>
+                                                </t>
+                                                <t t-else="">
+                                                    <t t-esc="''"/>
+                                                </t>
+                                            </td>
+                                            <td class="text-end">
+                                                <t t-if="current_allowance_index &lt; no_of_allowances">
+                                                    <t t-esc="'%.3f'% payslip_lines['allowance'][5]['amount']"/>
+                                                    <t t-set="current_allowance_index"
+                                                       t-value="current_allowance_index +1"/>
+                                                </t>
+                                                <t t-else="">
+                                                    <t t-esc="''"/>
+                                                </t>
+                                            </td>
+                                            <td>Miscelleneous</td>
+                                            <td class="text-end">
+                                                <t t-esc="'%.3f'% payslip_lines['miscellaneous']['amount']"/>
+                                            </td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                        </tr>
+                                        <tr>
+                                            <t t-set="total_sum" t-value="0"/>
+                                            <td>
+                                                <t t-if="current_allowance_index &lt; no_of_allowances">
+                                                    <t t-esc="payslip_lines['allowance'][6]['name']"/>
+                                                </t>
+                                                <t t-else="">
+                                                    <t t-esc="''"/>
+                                                </t>
+                                            </td>
+                                            <td class="text-end">
+                                                <t t-if="current_allowance_index &lt; no_of_allowances">
+                                                    <t t-esc="'%.3f'% payslip_lines['allowance'][6]['amount']"/>
+                                                    <t t-set="current_allowance_index"
+                                                       t-value="current_allowance_index +1"/>
+                                                </t>
+                                                <t t-else="">
+                                                    <t t-esc="''"/>
+                                                </t>
+                                            </td>
+                                            <td>Air Ticket Amount</td>
+                                            <td class="text-end">
+                                                <t t-esc="'%.3f'% payslip_lines['air_ticket']['amount']"/>
+                                            </td>
+                                            <td colspan="2" style="text-align: center;">Total Over Time / Amt.</td>
+                                            <td style="text-align: center;">
+                                                <span t-esc="total_sum + o.x_studio_ot1 + o.x_studio_ot2"/>
+                                            </td>
+                                            <td style="text-align: center;">
+                                                <t t-esc="'%.3f'% (payslip_lines['overtime1']['amount'] + payslip_lines['overtime2']['amount'])"/>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                    <tbody>
+                                        <t t-set="no_of_deductions" t-value="payslip_lines['no_of_pasi']"/>
+                                        <t t-set="current_pasi_index" t-value="0"/>
+                                        <tr>
+                                            <td colspan="9" style="font-weight: bold; text-align: center;">Deductions
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                Pasi
+                                            </td>
+                                            <td class="text-end">
+                                                <t t-if="current_pasi_index &lt; no_of_deductions">
+                                                    <t t-esc="'%.3f'% payslip_lines['pasi'][0]['amount']"/>
+                                                    <t t-set="current_pasi_index"
+                                                       t-value="current_pasi_index +1"/>
+                                                </t>
+                                                <t t-else="">
+                                                    <t t-esc="'0.000'"/>
+                                                </t>
+                                            </td>
+                                            <td>Air Ticket Backcharge</td>
+                                            <td class="text-end">0</td>
+                                            <td>Certification Cost</td>
+                                            <td colspan="2" class="text-end">0</td>
+                                            <td></td>
+                                            <td style="font-weight: bold; text-align: center;">Total Deduction</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Telephone/Personal Calls</td>
+                                            <td class="text-end">0</td>
+                                            <td>Attendance/Late Punching</td>
+                                            <td class="text-end">0</td>
+                                            <td>Medical Exps.</td>
+                                            <td colspan="2" class="text-end">0</td>
+                                            <td></td>
+                                            <td rowspan="4" style="text-align: center;">
+                                                <t t-esc="'%.3f'% payslip_lines['total_deduction']['amount']"/>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>ROP Fine</td>
+                                            <td class="text-end">0</td>
+                                            <td>Disciplinary Action</td>
+                                            <td class="text-end">0</td>
+                                            <td>Loan/Advance</td>
+                                            <td colspan="2" class="text-end">
+                                                <t t-esc="'%.3f'% payslip_lines['advance_salary']['amount']"/>
+                                            </td>
+                                            <td></td>
+
+                                        </tr>
+                                        <tr>
+                                            <td>Food and Accomodation</td>
+                                            <td class="text-end">0</td>
+                                            <td>VISA/RC Charges</td>
+                                            <td class="text-end">0</td>
+                                            <td>Others</td>
+                                            <td colspan="2" class="text-end">0</td>
+                                            <td></td>
+
+                                        </tr>
+                                        <tr>
+                                            <td>Overstay Penalty</td>
+                                            <td class="text-end">0</td>
+                                            <td></td>
+                                            <td class="text-end">0</td>
+                                            <td></td>
+                                            <td colspan="2" class="text-end"></td>
+                                            <td></td>
+
+                                        </tr>
+                                        <tr>
+                                            <td colspan="4"></td>
+                                            <td colspan="4" style="text-align: center; font-weight: bold;">Net Salary
+                                                after deductions (RO)
+                                                -
+                                            </td>
+                                            <td style="font-size: 8pt; text-align: center;">
+                                                <strong>
+                                                    <t t-esc="'%.3f'% payslip_lines['net']['amount']"/>
+                                                </strong>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                    <tbody>
+                                        <tr style="font-weight: bold; text-align: center;">
+                                            <td colspan="9">It is system generated. Sign and Stamp is not required.</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </t>
+                </t>
+            </t>
+        </template>
+
+        <template id="solid_payroll_external_layout">
+            <t t-if="not o" t-set="o" t-value="doc"/>
+
+            <t t-if="not company">
+                <!-- Multicompany -->
+                <t t-if="company_id">
+                    <t t-set="company" t-value="company_id"/>
+                </t>
+                <t t-elif="o and 'company_id' in o and o.company_id.sudo()">
+                    <t t-set="company" t-value="o.company_id.sudo()"/>
+                </t>
+                <t t-else="else">
+                    <t t-set="company" t-value="res_company"/>
+                </t>
+            </t>
+
+            <!--            <t t-if="company.external_report_layout_id" t-call="{{company.external_report_layout_id.sudo().key}}">-->
+            <!--                <t t-out="0"/>-->
+            <!--            </t>-->
+            <t t-call="misl_payroll.payroll_external_layout_standard">
+                <t t-out="0"/>
+            </t>
+
+        </template>
+
+        <template id="payroll_external_layout_standard">
+            <div t-attf-class="header o_company_#{company.id}_layout" t-att-style="report_header_style">
+            </div>
+
+            <div t-attf-class="article o_report_layout_standard o_company_#{company.id}_layout {{  'o_report_layout_background' if company.layout_background in ['Geometric', 'Custom']  else  '' }}"
+                 t-attf-style="background-image: url({{ 'data:image/png;base64,%s' % company.layout_background_image.decode('utf-8') if company.layout_background_image and company.layout_background == 'Custom' else '/base/static/img/bg_background_template.jpg' if company.layout_background == 'Geometric' else ''}});"
+                 t-att-data-oe-model="o and o._name" t-att-data-oe-id="o and o.id"
+                 t-att-data-oe-lang="o and o.env.context.get('lang')">
+                <div class="pt-2">
+                    <!-- This div ensures that the address is not cropped by the header. -->
+                    <t t-call="web.address_layout"/>
+                </div>
+                <t t-out="0"/>
+            </div>
+        </template>
+
+        <template id="report_payslip_lang">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="o">
+                    <t t-set="o"
+                       t-value="o.with_context(lang=o.employee_id.sudo().address_home_id.lang or o.env.lang)"/>
+                    <t t-call="misl_payroll.report_misl_payslip" t-lang="o.env.lang"/>
+                </t>
+            </t>
+        </template>
+
+        <record id="paperformat_payslip_misl" model="report.paperformat">
+            <field name="name">Payslip Format</field>
+            <field name="default" eval="True"/>
+            <field name="format">A4</field>
+            <field name="page_height">0</field>
+            <field name="page_width">0</field>
+            <field name="orientation">Portrait</field>
+            <field name="margin_top">5</field>
+            <field name="margin_bottom">8</field>
+            <field name="margin_left">5</field>
+            <field name="margin_right">5</field>
+            <field name="header_line" eval="False"/>
+            <field name="header_spacing">0</field>
+            <field name="dpi">90</field>
+        </record>
+
+        <record id="hr_payroll.action_report_payslip" model="ir.actions.report">
+            <field name="paperformat_id" ref="misl_payroll.paperformat_payslip_misl"/>
+        </record>
+
+        <record id="action_report_payslip" model="ir.actions.report">
+            <field name="name">Payslip</field>
+            <field name="model">hr.payslip</field>
+            <field name="report_type">qweb-html</field>
+            <field name="report_name">misl_payroll.report_misl_payslip</field>
+            <field name="report_file">misl_payroll.report_misl_payslip</field>
+            <field name="binding_model_id" ref="hr_payroll.model_hr_payslip"/>
+            <field name="binding_type">report</field>
+            <field name="paperformat_id" ref="misl_payroll.paperformat_payslip_misl"/>
+        </record>
+    </data>
+</odoo>

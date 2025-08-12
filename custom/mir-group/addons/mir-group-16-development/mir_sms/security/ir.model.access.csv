@@ -1,0 +1,4 @@
+"id","name","model_id:id","group_id:id","perm_read","perm_write","perm_create","perm_unlink"
+access.sms.gateway.account.manager,access.sms.gateway.account.manager,model_mir_sms_gateway,account.group_account_manager,1,1,1,0
+access.sms.gateway.admin,access.sms.gateway.admin,model_mir_sms_gateway,base.group_erp_manager,1,1,1,1
+access.sms.gateway.test.admin,access.sms.gateway.test.admin,model_test_sms_gateway_connection,base.group_erp_manager,1,1,1,1

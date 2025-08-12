@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data noupdate="0">
+
+        <!-- Sequence for MCPL -->
+        <record id="seq_delivery_schedule_mcpl" model="ir.sequence">
+            <field name="name">Delivery Schedule - MCPL</field>
+            <field name="code">delivery.schedule</field>
+            <field name="prefix">MCPL-</field>
+            <field name="padding">5</field>
+            <!-- Replace this with actual company external ID or remove if assigning manually -->
+            <!-- <field name="company_id" ref="your_module.your_company_external_id"/> -->
+        </record>
+
+        <!-- Sequence for MCBL -->
+        <record id="seq_delivery_schedule_mcbl" model="ir.sequence">
+            <field name="name">Delivery Schedule - MCBL</field>
+            <field name="code">delivery.schedule</field>
+            <field name="prefix">MCBL-</field>
+            <field name="padding">5</field>
+        </record>
+
+        <!-- Sequence for MCL -->
+        <record id="seq_delivery_schedule_mcl" model="ir.sequence">
+            <field name="name">Delivery Schedule - MCL</field>
+            <field name="code">delivery.schedule</field>
+            <field name="prefix">MCL-</field>
+            <field name="padding">5</field>
+        </record>
+
+        <!-- Sequence for MG -->
+        <record id="seq_delivery_schedule_mg" model="ir.sequence">
+            <field name="name">Delivery Schedule - MG</field>
+            <field name="code">delivery.schedule.mg</field>
+            <field name="prefix">MG-</field>
+            <field name="padding">5</field>
+        </record>
+
+    </data>
+</odoo>

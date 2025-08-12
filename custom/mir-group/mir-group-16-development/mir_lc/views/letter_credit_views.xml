@@ -1,0 +1,269 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+  <data>
+
+  <record id="lc_view_tree" model="ir.ui.view" >
+    <field name="name">Letter Of Credit View Tree</field>
+    <field name="model">letter.credit</field>
+    <field name="arch" type="xml">
+      <tree string="Letter Of Credit" default_order="id desc" decoration-info="state == 'draft'" decoration-muted="state == 'cancel'">
+        <field name="company_id" invisible="1"/>
+        <field name="name" string="Reference"/>
+        <field name="user_id" optional="show" widget='many2one_avatar_user'/>
+        <field name="lc_number" optional="show" />
+        <field name="expire_date" optional="hide" widget="remaining_days"/>
+        <field name="schedule_date" optional="show" widget="remaining_days"/>
+        <field name="partner_id" optional="hide"/>
+        <field name="requisition_id" optional="hide"/>
+        <field name="origin" optional="hide"/>
+        <field name="country_origin" optional="hide"/>
+        <field name="warehouse_id" optional="hide"/>
+        <field name="company_id" groups="base.group_multi_company" readonly="1" optional="hide"/>
+        <field name="state" widget='badge' decoration-success="state == 'done'" decoration-danger="state == 'cancel'" decoration-info="state not in ('done', 'cancel')"/>
+      </tree>
+    </field>
+  </record>
+
+  <record id="lc_view_form" model="ir.ui.view" >
+    <field name="name">Letter Of Credit View Form</field>
+    <field name="model">letter.credit</field>
+    <field name="arch" type="xml">
+      <form string="Letter Of Credit">
+        <header>
+          <field name="requisition_id" invisible="1"/>
+          <field name="picking_done_count" invisible="1"/>
+
+          <button name="action_confirm" groups="mir_lc.group_lc_user" states="draft" type="object" string="Confirm" class="oe_highlight" data-hotkey="a"/>
+          <button name="action_new_po" groups="mir_lc.group_lc_user" states="confirm" type="object" string="New Quotation" class="oe_highlight" data-hotkey="n"/>
+          <button name="action_done" groups="mir_lc.group_lc_manager" states="approve" type="object" string="L/C Done" class="oe_highlight" data-hotkey="v"/>
+          <button name="action_cancel" groups="mir_lc.group_lc_manager" states="confirm,done" type="object" string="Cancel" class="btn btn-danger" data-hotkey="r" confirm="This will cancel all related Purchase Order. Do you still want to proceed ?" />
+          <!-- <button name="action_reset" groups="mir_lc.group_lc_manager" states="confirm,done,cancel" type="object" string="Reset to Draft" class="btn btn-warning" data-hotkey="r" /> -->
+          <button string="Receive Products" name="action_view_picking" type="object" class="oe_highlight" data-hotkey="p" groups="stock.group_stock_user" attrs="{'invisible':['|',('state', '!=', 'done'), ('picking_done_count','!=', 0)]}"/>
+
+          <button string="Add Landed Cost" name="action_new_landed_cost" groups="stock.group_stock_user" type="object" class="oe_highlight" data-hotkey="l" attrs="{'invisible':['|', ('state', '!=', 'done'), ('picking_done_count','=', 0)]}"/>
+          <field name="state" widget="statusbar" statusbar_visible="draft,confirm,done"/>
+        </header>
+
+        <sheet string="Letter Of Credit">
+
+          <!-- SMART BUTTON -->
+          <div class="oe_button_box" name="button_box">
+
+            <button name="action_view_landed_cost" type="object" class="oe_stat_button" icon="fa-dollar" attrs="{'invisible':['|', '|', '|', ('landed_cost_count','=', 0), ('state', '!=', 'done'), ('landed_cost_posted_count','!=', 0), ('landed_cost_actual_count', '!=', 0)]}" groups="stock.group_stock_user">
+              <field name="landed_cost_count" widget="statinfo" string="Landed Cost" help="Landed Cost"/>
+            </button>
+
+            <button name="action_view_landed_cost" type="object" class="oe_stat_button" icon="fa-dollar" attrs="{'invisible':['|', ('state', '!=', 'done'), '&amp;', ('landed_cost_posted_count','=', 0), ('landed_cost_actual_count', '=', 0)]}" groups="stock.group_stock_user">
+              <div class="o_field_widget o_stat_info mr4">
+                <span class="o_stat_text">Posted:</span>
+                <span class="o_stat_text">Actual:</span>
+              </div>
+              <div class="o_field_widget o_stat_info">
+                <span class="o_stat_value"><field name="landed_cost_posted_count"/></span>
+                <span class="o_stat_value"><field name="landed_cost_actual_count"/></span>
+              </div>
+            </button>
+
+            <button name="action_view_picking" type="object" class="oe_stat_button" icon="fa-truck" attrs="{'invisible':['|', ('state', '!=', 'done'), '&amp;', ('picking_ready_count','=', 0), ('picking_done_count', '=', 0)]}" groups="stock.group_stock_user">
+              <div class="o_field_widget o_stat_info mr4">
+                <span class="o_stat_text">Ready:</span>
+                <span class="o_stat_text">Done :</span>
+              </div>
+              <div class="o_field_widget o_stat_info">
+                <span class="o_stat_value"><field name="picking_ready_count"/></span>
+                <span class="o_stat_value"><field name="picking_done_count"/></span>
+              </div>
+            </button>
+
+            <button name="action_view_po" type="object" class="oe_stat_button" icon="fa-credit-card" attrs="{'invisible': ['|', ('state', 'in', ('draft', 'cancel')), '&amp;', ('offer_count', '=', 0), ('po_count', '=', 0)]}" groups="purchase.group_purchase_user">
+              <div class="o_field_widget o_stat_info mr4">
+                <span class="o_stat_text">Offer:</span>
+                <span class="o_stat_text">Order:</span>
+              </div>
+              <div class="o_field_widget o_stat_info">
+                <span class="o_stat_value"><field name="offer_count"/></span>
+                <span class="o_stat_value"><field name="po_count"/></span>
+              </div>
+            </button>
+
+          </div>
+
+          <div class="oe_title mb-3">
+            <label class="o_form_label" for="name"/>
+            <h1 class="d-flex">
+              <field name="name"/>
+            </h1>
+          </div>
+
+          <field name="company_id" invisible="1" />
+          <group name="main">
+            <group name="lc_info">
+              <field name="requisition_id" options="{'no_create': True}" />
+              <field name="lc_number"/>
+              <field name="advise_bank"/>
+              <field name="issue_bank"/>
+              <field name="port_land" />
+              <field name="port_destination" />
+              <field name="proforma_invoice" />
+              <field name="customer_invoice" />
+              <field name="country_origin" />
+
+              <field name="unit_cost_record" invisible="1"/>
+            </group>
+            <group name="additional_details">
+              <field name="user_id" domain="[('share', '=', False)]" options="{'no_create': True}"/>
+              <field name="partner_id" attrs="{'invisible': [('partner_id', '=', False)]}" widget="res_partner_many2one"/>
+              <field name="opening_date" />
+              <field name="last_shipment_date" />
+              <field name="expire_date" />
+              <field name="schedule_date" />
+              <field name="origin" attrs="{'readonly': [('requisition_id', '!=', False)]}" force_save="1"/>
+              <field name="warehouse_id" options="{'no_create': True}" attrs="{'readonly': [('requisition_id', '!=', False)]}" force_save="1"/>
+              <field name="company_id" groups="base.group_multi_company" options="{'no_create': True}" attrs="{'readonly': [('requisition_id', '!=', False)]}" force_save="1"/>
+              <field name="margin_value"/>
+            </group>
+          </group>
+          <notebook>
+            <page string="Product Lines" name="product_lines">
+              <field name="lc_lines" context="{'default_company_id': company_id}" attrs="{'readonly':[('state', '!=', 'draft')]}">
+                <form string="Product Lines">
+                  <group>
+                    <group>
+                      <field name="lc_id" invisible="1" force_save="1"/>
+                      <field name="requisition_line_id" invisible="1" force_save="1"/>
+                      <field name="company_id" invisible="1" force_save="1"/>
+                      <field name="product_id" force_save="1"/>
+                      <field name="product_uom_category_id" invisible="1"/>
+                      <label for="product_qty"/>
+                      <div class="o_row">
+                        <field name="product_qty"/>
+                        <field name="product_uom" groups="uom.group_uom"/>
+                      </div>
+                      <label for="ordered_qty"/>
+                      <div class="o_row">
+                        <field name="ordered_qty"/>
+                        <field name="product_uom" groups="uom.group_uom"/>
+                      </div>
+                    </group>
+                    <group>
+                    </group>
+                  </group>
+                  <group name="History" string="History" attrs="{'invisible':[('move_id','=', False)]}">
+                    <field name="move_id"/>
+                  </group>
+                </form>
+                <tree string="Product Lines" editable="bottom">
+                  <field name="company_id" invisible="1" force_save="1"/>
+                  <field name="lc_id" invisible="1" force_save="1"/>
+                  <field name="requisition_line_id" invisible="1" force_save="1"/>
+                  <field name="product_id" attrs="{'readonly': [('requisition_line_id', '!=', False)]}" force_save="1" />
+                  <field name="product_uom_category_id" invisible="1"/>
+                  <field name="product_qty" string="Quantity"/>
+                  <field name="ordered_qty" string="Ordered Qty" optional="hide"/>
+                  <field name="product_uom" string="UoM" groups="uom.group_uom" optional="show" attrs="{'readonly': [('requisition_line_id', '!=', False)]}" force_save="1" />
+                  <field name="move_id" optional="hide" readonly="1" force_save="1"/>
+                  <field name="company_id" groups="base.group_multi_company" readonly="1" optional="hide"/>
+                </tree>
+              </field>
+              <div class="clearfix"/>
+            </page>
+            <page string="Internal Notes">
+              <field name="internal_notes" placeholder="Add Internal Notes"/>
+            </page>
+            <page string="Description">
+              <field name="description" placeholder="Add Description"/>
+            </page>
+          </notebook>
+        </sheet>
+        <div class="oe_chatter">
+          <field name="message_follower_ids" groups="base.group_user"/>
+          <field name="activity_ids"/>
+          <field name="message_ids"/>
+        </div>
+      </form>
+    </field>
+  </record>
+
+  <record id="lc_order_view_form_filter" model="ir.ui.view">
+    <field name="name">letter.credit.select</field>
+    <field name="model">letter.credit</field>
+    <field name="arch" type="xml">
+      <search string="Search L/C">
+        <field name="name" string="Consumption Order" filter_domain="['|', ('name', 'ilike', self), ('lc_number', 'ilike', self)]"/>
+        <field name="lc_number"/>
+        <field name="partner_id" filter_domain="[('partner_id', 'child_of', self)]"/>
+        <filter string="Draft" name="draft" domain="[('state', '=', 'draft')]"/>
+        <filter string="Confirmed" domain="[('state', '=', 'confirm')]" name="current" />
+        <filter string="Rate Approved" domain="[('state', '=', 'approve')]" name="current" />
+        <filter string="Done" name="done" domain="[('state', '=', 'done')]"/>
+        <filter string="Cancel" name="cancel" domain="[('state', '=', 'cancel')]"/>
+        <separator/>
+        <filter name="filter_opening_date" date="opening_date"/>
+        <filter name="filter_last_shipment_date" date="last_shipment_date"/>
+        <filter name="filter_expire_date" date="expire_date"/>
+        <filter name="filter_schedule_date" date="schedule_date"/>
+        <separator/>
+        <filter invisible="1" string="Late Activities" name="activities_overdue"
+          domain="[('my_activity_date_deadline', '&lt;', context_today().strftime('%Y-%m-%d'))]"
+          help="Show all records which has next action date is before today"/>
+        <filter invisible="1" string="Today Activities" name="activities_today"
+          domain="[('my_activity_date_deadline', '=', context_today().strftime('%Y-%m-%d'))]"/>
+        <filter invisible="1" string="Future Activities" name="activities_upcoming_all"
+          domain="[('my_activity_date_deadline', '&gt;', context_today().strftime('%Y-%m-%d'))]"/>
+        <group expand="0" string="Group By">
+          <filter string="Responsible User" name="user" domain="[]" context="{'group_by': 'user_id'}"/>
+          <filter string="Requisition" name="requisition_id" domain="[]" context="{'group_by': 'requisition_id'}"/>
+          <filter string="Status" name="status" domain="[]" context="{'group_by': 'state'}"/>
+          <filter string="Company" name="company" domain="[]" context="{'group_by': 'company_id'}" groups="base.group_multi_company"/>
+        </group>
+      </search>
+    </field>
+  </record>
+
+  <record id="lc_view_graph" model="ir.ui.view">
+    <field name="name">letter.credit.graph</field>
+    <field name="model">letter.credit</field>
+    <field name="arch" type="xml">
+      <graph string="Letter Of Credit" sample="1">
+        <field name="create_date"/>
+        <field name="user_id"/>
+      </graph>
+    </field>
+  </record>
+
+  <record id="lc_view_pivot" model="ir.ui.view">
+    <field name="name">letter.credit.pivot</field>
+    <field name="model">letter.credit</field>
+    <field name="arch" type="xml">
+      <pivot string="Letter Of Credit" sample="1">
+        <field name="create_date" type="row"/>
+        <field name="user_id" type="col"/>
+      </pivot>
+    </field>
+  </record>
+
+  <!-- window action  -->
+  <record id="lc_action_window" model="ir.actions.act_window" >
+    <field name="name">Letter Of Credit</field>
+    <field name="res_model">letter.credit</field>
+    <field name="type">ir.actions.act_window</field>
+    <field name="search_view_id" ref="lc_order_view_form_filter"/>
+    <field name="view_mode">tree,graph,pivot,form</field>
+    <field name="help" type="html">
+      <p class="o_view_nocontent_smiling_face">
+        No Letter Of Credit found. Let's create one!
+      </p>
+    </field>
+  </record>
+
+  <menuitem
+    id="lc_menu"
+    name="Letter of Credit"
+    parent="mir_lc.menu_root"
+    groups="mir_lc.group_lc_own"
+    action="lc_action_window"
+    sequence="10"
+    />
+
+</data>
+</odoo>

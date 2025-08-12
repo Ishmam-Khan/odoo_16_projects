@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+  <data>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+      <field
+        name="name"
+        >mir_mrp.res.config.settings.view.form</field>
+      <field name="model">res.config.settings</field>
+      <field name="inherit_id" ref="mrp.res_config_settings_view_form" />
+      <field name="arch" type="xml">
+        <div id='mrp_reception_report' position="after">
+          <div class="col-lg-6 col-12 o_setting_box" id="mir_auto_mrp" title="If the requested quantity is unavailable, auto manufacturing will produce the product upon delivery request.">
+            <div class="o_setting_left_pane">
+              <field name="auto_mrp"/>
+            </div>
+            <div class="o_setting_right_pane">
+              <label for="auto_mrp"/>
+              <span class="fa fa-lg fa-building-o" title="Values set here are company-specific." aria-label="Values set here are company-specific." role="img"></span>
+              <div class="text-muted">
+                Auto manufacturing product on delivery if the requested quantity is unavailable.
+              </div>
+            </div>
+          </div>
+        </div>
+      </field>
+    </record>
+  </data>
+</odoo>

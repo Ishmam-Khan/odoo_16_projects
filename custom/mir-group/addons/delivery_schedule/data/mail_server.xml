@@ -1,0 +1,12 @@
+<odoo>
+    <record id="delivery_schedule_mail_server" model="ir.mail_server">
+        <field name="name">Delivery Schedule Mail Server</field>
+        <field name="smtp_host">smtp.example.com</field>
+        <field name="smtp_port">465</field>
+        <field name="smtp_user">admin</field>
+<!--        <field name="smtp_pass">your_email_password</field>-->
+        <field name="smtp_encryption">starttls</field> <!-- or ssl or none -->
+        <field name="sequence">10</field>
+        <field name="active">True</field>
+    </record>
+</odoo>

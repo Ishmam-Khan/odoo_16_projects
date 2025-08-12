@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+client_visit.access_client_visit,access_client_visit,client_visit.model_client_visit,base.group_user,1,1,1,1
+client_visit.access_client_visit_client_type,access_client_visit_client_type,client_visit.model_client_visit_client_type,base.group_user,1,1,1,1
+client_visit.access_client_visit_communication_type,access_client_visit_communication_type,client_visit.model_client_visit_communication_type,base.group_user,1,1,1,1
+client_visit.access_client_visit_purpose,access_client_visit_purpose,client_visit.model_client_visit_purpose,base.group_user,1,1,1,1

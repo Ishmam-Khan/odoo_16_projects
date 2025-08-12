@@ -1,0 +1,188 @@
+<odoo>
+    <data>
+
+        <record id="inherit_stock_picking_form_view" model="ir.ui.view">
+            <field name="name">inherit.stock.picking.form.view</field>
+            <field name="model">stock.picking</field>
+            <field name="inherit_id" ref="stock.view_picking_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//header/button[@name='action_confirm']" position="before">
+                    <button name="print_mrr" string="Print MRR" class="oe_highlight" type="object"
+                            attrs="{'invisible': ['|', '|', ('state', '!=', 'done'), ('is_locked', '=', False), ('picking_type_code', 'not in', ('incoming', 'internal'))]}"/>
+
+                    <!-- Store manager button for receipt -->
+                    <button name="confirm_sm" string="SM Confirm" class="oe_highlight" type="object"
+                            groups="mir_stock.group_store_manager"
+                            attrs="{'invisible': ['|', ('state', 'not in', ('confirmed', 'assigned')), ('picking_type_code', '!=', 'incoming')]}"/>
+
+                    <!-- Delivery manager approval button for delivery -->
+                    <button name="approve_dm" string="DM Approve" class="oe_highlight" type="object"
+                            groups="mir_stock.group_outgoing_delivery_manager"
+                            attrs="{'invisible': ['|', ('state', 'not in', ('confirmed', 'assigned')), ('picking_type_code', '!=', 'outgoing')]}"/>
+
+                    <!-- source, destination checkboxes for transfer -->
+                    <field name="is_src_button_invisible" invisible="1"/>
+                    <field name="is_dst_button_invisible" invisible="1"/>
+
+
+                    <!-- Buttons for Internal Transfer -->
+                    <button name="confirm_source" string="Source Confirm" class="oe_highlight" type="object"
+                            groups="mir_stock.group_source_manager"
+                            attrs="{'invisible': ['|','|', ('picking_type_code', '!=', 'internal'), ('is_src_button_invisible','=',True), ('state', 'not in', ('confirmed', 'assigned'))]}"/>
+                    <button name="confirm_destination" string="Destination Confirm" class="oe_highlight" type="object"
+                            groups="mir_stock.group_transfer_delivery_manager"
+                            attrs="{'invisible': ['|','|', ('picking_type_code', '!=', 'internal'), ('state', '!=', 'src_confirm'), ('is_dst_button_invisible','=',True)]}"/>
+                </xpath>
+
+                <xpath expr="//header/button[@name='action_cancel']" position="attributes">
+                    <attribute name="confirm">Are you sure want to cancel?</attribute>
+                </xpath>
+
+                <xpath expr="//header" position="inside">
+                    <button name="split_picking" type="object" string="Split Challan"
+                            states="draft,waiting,confirmed,assigned,sm_confirm,qc_approved,dm_approved"
+                            class="oe_highlight"/>
+                </xpath>
+
+                <xpath expr="//field[@name='picking_type_id']" position="after">
+                    <field name="custom_requisition_id" invisible="1"/>
+                    <field name="display_validate" invisible="1"/>
+                    <field name="src_location_usage" invisible="1"/>
+                    <field name="dest_location_usage" invisible="1"/>
+                    <field name="customer_delivery_id"
+                           attrs="{'invisible': ['|', '|', '&amp;', ('picking_type_code', '=', 'incoming'), ('src_location_usage', '=', 'supplier'), '&amp;', ('picking_type_code', '=', 'outgoing'), ('dest_location_usage', '=', 'supplier'), ('picking_type_code', '=', 'internal')], 'required': [('picking_type_code', '=', 'outgoing'), ('dest_location_usage', '=', 'customer')]}"
+                           domain="[('partner_id', '=', partner_id)]" context="{'default_partner_id': partner_id}"/>
+                    <field name="purchase_id" invisible="1"/>
+                </xpath>
+
+                <button name="button_validate" position="attributes">
+                    <attribute name="attrs">
+                        {'invisible': ['|', '|', '|', '|', ('state', 'in', ('waiting','confirmed', 'draft', 'cancel',
+                        'done')), ('display_validate', '=', False),
+                        '&amp;', ('picking_type_code', '=', 'incoming'), ('state', 'in', ('sm_confirm', 'assigned')),
+                        '&amp;', ('picking_type_code', '=', 'outgoing'), ('state', '=', 'assigned'),
+                        '&amp;', ('picking_type_code', '=', 'internal'), ('state', '!=', 'dst_confirm')]}
+                    </attribute>
+                </button>
+
+                <xpath expr="//group[1]/group[1]/div[hasclass('o_td_label')]/label[@for='partner_id'][1]"
+                       position="attributes">
+                    <attribute name="string">Customer</attribute>
+                </xpath>
+
+                <xpath expr="//group[1]/group[1]/field[@name='partner_id']" position="attributes">
+                    <attribute name="attrs">{'readonly': ['|', ('sale_id', '!=', False), ('purchase_id', '!=',
+                        False)]}
+                    </attribute>
+                </xpath>
+
+                <xpath expr="//group[1]/group[1]/field[@name='location_id'][2]" position="attributes">
+                    <attribute name="attrs">{'invisible': [('picking_type_code', '=', 'incoming')],
+                        'readonly': ['|', '|', '|', ('sale_id', '!=', False), ('purchase_id', '!=', False),
+                        ('state', '=', 'done'), ('custom_requisition_id', '!=', False)]}
+                    </attribute>
+                </xpath>
+
+                <!--                <xpath expr="//group[1]/group[1]/field[@name='location_dest_id'][2]" position="attributes">-->
+                <!--                    <attribute name="attrs">{'invisible': [('picking_type_code', '=', 'outgoing')],-->
+                <!--                        'readonly': ['|', ('state', '=', 'done'), ('custom_requisition_id', '!=', False)]}</attribute>-->
+                <!--                </xpath>-->
+
+                <field name="state" position="attributes">
+                    <attribute name="statusbar_visible">draft,confirmed,assigned,done</attribute>
+                </field>
+
+                <xpath expr="//field[@name='location_id']" position="after">
+                    <field name="product_type"/>
+                    <field name="transport_mode"/>
+                </xpath>
+
+                <xpath expr="//page[@name='extra']//group[1]" position="before">
+                    <field name="picking_type_code" invisible="1"/>
+                    <group>
+                        <group>
+                            <field name="pumping_status" attrs="{'readonly': [('state', '=', 'done')]}" force_save="1"/>
+                            <field name="gate_entry_num"
+                                   attrs="{'invisible': [('picking_type_code', 'not in', ('incoming', 'internal'))]}"/>
+                            <field name="in_entry_num"
+                                   attrs="{'invisible': [('picking_type_code', 'not in', ('incoming', 'internal'))]}"/>
+                            <field name="real_quantity"
+                                   attrs="{'invisible': [('picking_type_code', '!=', 'internal')]}"/>
+                        </group>
+                        <group>
+                            <field name="do_id"/>
+                            <field name="challan_number"/>
+                            <field name="qc_note"
+                                   attrs="{'invisible': [('picking_type_code', 'not in', ('incoming', 'internal'))]}"/>
+                            <field name="qc_user_id"/>
+                        </group>
+                    </group>
+                </xpath>
+
+                <page name="detailed_operations" position="attributes">
+                    <attribute name="invisible">1</attribute>
+                </page>
+
+                <xpath expr="//header/button[@name='action_toggle_is_locked'][1]" position="attributes">
+                    <attribute name="attrs">{'invisible': [('state', '=', 'done')]}</attribute>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="inherit_stock_picking_quality_form_view" model="ir.ui.view">
+            <field name="name">inherit.stock.picking.quality.form.view</field>
+            <field name="model">stock.picking</field>
+            <field name="inherit_id" ref="quality_control.stock_picking_view_form_inherit_quality"/>
+            <field name="arch" type="xml">
+                <button name="check_quality" position="before">
+                    <field name="qc_user_access" invisible="1"/>
+                </button>
+                <button name="check_quality" position="attributes">
+                    <attribute name="attrs">{'invisible': ['|', '|', ('picking_type_code', '!=', 'incoming'), ('state',
+                        'in', ('draft', 'waiting', 'confirmed',
+                        'done', 'cancel', 'qc_approved', 'assigned')), ('qc_user_access', '=', False)]}
+                    </attribute>
+                    <attribute name="groups">quality.group_quality_user</attribute>
+                </button>
+
+                <xpath expr="//div/button[@name='action_open_quality_check_picking'][1]" position="attributes">
+                    <attribute name="attrs">{'invisible': ['|', '|', '|', ('check_ids', '=', []), ('quality_check_fail',
+                        '=', True), ('quality_check_todo', '!=', True), ('state', '!=', 'sm_confirm')]}
+                    </attribute>
+                </xpath>
+
+                <!--                <button name="action_open_quality_check_picking" position="attributes">-->
+                <!--                    <attribute name="attrs">{'invisible': [('state', '!=', 'sm_confirm')]}</attribute>-->
+                <!--                </button>-->
+            </field>
+        </record>
+
+        <record id="inherit_stock_picking_tree_view" model="ir.ui.view">
+            <field name="name">inherit.stock.picking.tree.view</field>
+            <field name="model">stock.picking</field>
+            <field name="inherit_id" ref="stock.vpicktree"/>
+            <field name="arch" type="xml">
+                <field name="state" position="before">
+                    <field name="transport_mode" attrs="{'invisible': [('picking_type_code', '!=', 'outgoing')]}"/>
+                    <field name="challan_number"/>
+                </field>
+            </field>
+        </record>
+
+        <record id="inherited_stock_picking_view_trip" model="ir.ui.view">
+            <field name="name">inherit.stock.picking.view.trip</field>
+            <field name="model">stock.picking</field>
+            <field name="inherit_id" ref="mir_account.inherit_stock_picking_form_view"/>
+            <field name="arch" type="xml">
+                <field name="account_move_id" position="after">
+                    <field name="trip_no"
+                           attrs="{'invisible': [('picking_type_code', '=', 'incoming')], 'readonly': [('state', '=', 'done')]}"/>
+                </field>
+            </field>
+        </record>
+
+        <record id="stock.menu_warehouse_report" model="ir.ui.menu">
+            <field name="groups_id" eval="[(6, 0, [ref('stock.group_stock_user')])]"/>
+        </record>
+    </data>
+</odoo>

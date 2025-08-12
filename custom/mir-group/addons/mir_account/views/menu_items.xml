@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="account.menu_finance_receivables" model="ir.ui.menu">
+            <field name="groups_id" eval="[(4, ref('mir_account.group_customer'))]"/>
+        </record>
+
+        <record id="account.menu_action_account_payments_receivable" model="ir.ui.menu">
+            <field name="groups_id" eval="[(4, ref('mir_account.group_customer_payment'))]"/>
+        </record>
+
+        <record id="account.menu_action_move_out_invoice_type" model="ir.ui.menu">
+            <field name="groups_id" eval="[(4, ref('mir_account.group_customer_invoice'))]"/>
+        </record>
+
+        <record id="account.menu_action_move_out_refund_type" model="ir.ui.menu">
+            <field name="groups_id" eval="[(4, ref('mir_account.group_customer_invoice'))]"/>
+        </record>
+
+        <record id="account.menu_finance_payables" model="ir.ui.menu">
+            <field name="groups_id" eval="[(4, ref('mir_account.group_vendor'))]"/>
+        </record>
+
+        <record id="account.menu_action_account_payments_payable" model="ir.ui.menu">
+            <field name="groups_id" eval="[(4, ref('mir_account.group_vendor_payment'))]"/>
+        </record>
+
+        <record id="account.menu_action_move_in_invoice_type" model="ir.ui.menu">
+             <field name="groups_id" eval="[(4, ref('mir_account.group_vendor_bill'))]"/>
+        </record>
+
+        <record id="account.menu_action_move_in_refund_type" model="ir.ui.menu">
+             <field name="groups_id" eval="[(4, ref('mir_account.group_vendor_bill'))]"/>
+        </record>
+    </data>
+</odoo>

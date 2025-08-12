@@ -1,0 +1,22 @@
+<?xml version="1.0" ?>
+<odoo>
+  <data>
+
+    <record id="fuel_consumption_name_seq" model="ir.sequence">
+      <field name="name">Fuel Consumption Name Sequence</field>
+      <field name="code">fuel_consumption_name</field>
+      <field name="prefix">FC-</field>
+      <field name="padding">5</field>
+      <field name="company_id" eval="False" />
+    </record>
+    <record id="repair_consumption_name_seq" model="ir.sequence">
+      <field name="name">Repair Consumption Name Sequence</field>
+      <field name="code">repair_consumption_name</field>
+      <field name="prefix">RC-</field>
+      <field name="padding">5</field>
+      <field name="company_id" eval="False" />
+    </record>
+
+  </data>
+</odoo>
+

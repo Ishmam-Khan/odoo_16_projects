@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <data>
+    <template id="mrr_print_view">
+      <t t-call="web.external_layout">
+        <t t-set="o" t-value="o.with_context(lang=o.partner_id.lang)" />
+        <div class="page pb-3">
+          <div class="row pb-3">
+            <div class="col-12 text-center">
+              <h1 class="text-center">MRR Report</h1>
+            </div>
+          </div>
+
+          <div class="row pb-3">
+            <style>
+              .mrr_table_head, .mrr_table_head tbody, .mrr_table_head tr, .mrr_table_head th, .mrr_table_head td {
+                background: #FFF !important;
+                border: none !important;
+              }
+              .table tr.text-right, .table th.text-right, .table td.text-right {
+                text-align: right !important;
+              }
+              .table tr.text-left, .table th.text-left, .table td.text-left {
+                text-align: left !important;
+              }
+            </style>
+            <table class="mrr_table_head table table-borderless table-sm">
+              <tbody class="text-left">
+                <tr>
+                  <td colspan="4"></td>
+                  <th class="text-right">MRR NO:</th>
+                  <td><span t-field="o.name" /></td>
+                </tr>
+                <tr class="text-left">
+                  <th t-if="o.picking_type_id.code == 'incoming'">Vendor Name:</th>
+                  <td t-if="o.picking_type_id.code == 'incoming'"><span t-field="o.partner_id" /></td>
+                  <th t-if="o.picking_type_id.code == 'internal'">Source Location:</th>
+                  <td t-if="o.picking_type_id.code == 'internal'"><span t-field="o.location_id" /></td>
+
+                  <th t-if="o.picking_type_id.code == 'internal'" class="text-right">Destination Location:</th>
+                  <td t-if="o.picking_type_id.code == 'internal'"><span t-field="o.location_dest_id" /></td>
+                  <th t-if="o.picking_type_id.code == 'incoming'" class="text-right">PO Ref:</th>
+                  <td t-if="o.picking_type_id.code == 'incoming'"><span t-field="o.purchase_id.name" /></td>
+
+                  <th class="text-right">Date:</th>
+                  <td><span t-if="o.date_done" t-esc="o.date_done.strftime('%d %B, %Y')" /></td>
+                </tr>
+                <tr>
+                  <th class="text-left">Challan No:</th>
+                  <td><span t-field="o.challan_number" /></td>
+                  <th class="text-right">Shipment No:</th>
+                  <td><span t-field="o.name" /></td>
+                  <th class="text-right">Plant:</th>
+                  <td>
+                    <t t-if="o.picking_type_id.code == 'incoming'">
+                      <span t-field="o.picking_type_id.warehouse_id" />
+                    </t>
+                    <t t-if="o.picking_type_id.code == 'internal'">
+                      <span t-field="o.location_dest_id.warehouse_id" />
+                    </t>
+
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <table class="table table-bordered" style="width:100%;">
+            <thead>
+              <tr class="text-left">
+                <th class="text-center" width="15%">Product Line Number</th>
+                <th>Material Name</th>
+                <th class="text-right">Receive Quantity</th>
+                <th t-if="o.picking_type_id.code == 'internal'" class="text-right">Real Quantity</th>
+                <th>Unit</th>
+                <th class="text-right">Stock in Hand</th>
+                <th>Quality Note</th>
+              </tr>
+            </thead>
+            <tbody>
+              <t t-set="is_qc_note_printed" t-value="False" />
+              <t t-set="total_line" t-value="len(o.move_ids.ids)" />
+              <tr class="text-left" t-foreach="o.move_ids" t-as="l">
+                <td class="text-center"><span t-field="o.custom_requisition_id" /></td>
+                <td><span t-field="l.product_id" /></td>
+
+                <td class="text-right"><strong><span t-field="l.quantity_done" /></strong></td>
+
+                <td t-if="o.picking_type_id.code == 'internal'" class="text-right"><strong><span t-field="o.real_quantity"/></strong></td>
+
+                <td><span t-field="l.product_uom" /></td>
+
+                <td class="text-right"><span t-field="l.product_id.with_context({'warehouse': o.location_dest_id.warehouse_id.id}).qty_available" /></td>
+                <t t-if="not is_qc_note_printed">
+                  <td t-att-rowspan="total_line"><span t-field="o.qc_note" /></td>
+                  <t t-set="is_qc_note_printed" t-value="True" />
+                </t>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <xpath expr="//div[@class='footer']" position="replace">
+          <div class="footer">
+            <div class="row">
+              <div class="col-12">
+                <p><span t-esc="user.name" /></p>
+              </div>
+            </div>
+            <div class="row align-items-end">
+              <div class="col-4">
+                <p>Prepared by</p>
+              </div>
+              <div class="col-4">
+                <p>Checked by.</p>
+              </div>
+              <div class="col-4">
+                <p>Authorized by</p>
+              </div>
+            </div>
+          </div>
+        </xpath>
+      </t>
+    </template>
+
+    <template id="mrr_print_template">
+      <t t-call="web.html_container">
+        <t t-foreach="docs" t-as="o">
+          <t t-call="mir_stock.mrr_print_view" t-lang="o.partner_id.lang"/>
+        </t>
+      </t>
+    </template>
+
+    <record id="action_print_mrr" model="ir.actions.report">
+      <field name="name">MRR Print</field>
+      <field name="model">stock.picking</field>
+      <field name="report_type">qweb-html</field>
+      <field name="report_name">mir_stock.mrr_print_template</field>
+      <field name="report_file">mir_stock.mrr_print_template</field>
+      <field name="print_report_name">("MRR_" + str(object.origin or "") + "-" + str((object.name or "").replace('/','_')) + ".pdf")</field>
+      <field name="binding_model_id" ref="model_stock_picking"/>
+      <field name="binding_type">report</field>
+    </record>
+
+  </data>
+</odoo>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+          <record id="inherit_hr_department_view" model="ir.ui.view">
+            <field name="name">inherit.hr.department.form</field>
+            <field name="model">hr.department</field>
+            <field name="inherit_id" ref="hr.view_department_form"/>
+            <field name="arch" type="xml">
+                <data>
+                    <xpath expr="//field[@name='company_id']" position="after">
+                        <field name="operating_unit_id" options="{'no_create_edit': True, 'no_open': True, 'no_create':True}"/>
+                    </xpath>
+                </data>
+            </field>
+        </record>
+  </data>
+
+    <menuitem id="menu_hr_department_operating_unit" action="hr.hr_department_tree_action"
+              parent="misl_operating_unit.menu_operating_unit_config_settings" sequence="10" name="Department"/>
+</odoo>

@@ -1,0 +1,46 @@
+<odoo>
+    <data>
+        <record id="paperformat_cs_form" model="report.paperformat">
+            <field name="name">Comparative Statement</field>
+            <field name="default" eval="True"/>
+            <field name="format">custom</field>
+            <field name="page_height">297</field>
+            <field name="page_width">210</field>
+            <field name="orientation">Landscape</field>
+            <field name="margin_top">50</field>
+            <field name="margin_bottom">20</field>
+            <field name="margin_left">20</field>
+            <field name="margin_right">20</field>
+            <field name="header_line" eval="False"/>
+            <field name="header_spacing">30</field>
+            <field name="dpi">90</field>
+        </record>
+
+<!--        <record id="report_cs" model="ir.actions.report">-->
+<!--            <field name="name">Comparative Statement</field>-->
+<!--            <field name="model">comparative.statement</field>-->
+<!--            <field name="report_type">qweb-html</field>-->
+<!--            <field name="report_name">misl_comparative_statement.report_cs_form</field>-->
+<!--            <field name="report_file">misl_comparative_statement.report_cs_form</field>-->
+<!--            <field name="print_report_name">'Comparative Statement'</field>-->
+<!--            <field name="binding_model_id" ref="misl_comparative_statement.model_comparative_statement"/>-->
+<!--            <field name="binding_type">report</field>-->
+<!--            <field name="paperformat_id" ref="misl_comparative_statement.paperformat_cs_form"/>-->
+<!--            <field name="print_report_name">'Comparative Statement-%s' % (object.name if object.name else '')</field>-->
+<!--        </record>-->
+
+
+        <record id="report_cs" model="ir.actions.report">
+            <field name="name">Comparative Statement</field>
+            <field name="model">comparative.statement</field>
+            <field name="report_type">qweb-html</field>
+            <field name="report_name">misl_comparative_statement.report_cs_requisition_template</field>
+            <field name="report_file">misl_comparative_statement.report_cs_requisition_template</field>
+            <field name="print_report_name">'Comparative Statement'</field>
+            <field name="binding_model_id" ref="misl_comparative_statement.model_comparative_statement"/>
+            <field name="binding_type">report</field>
+            <field name="paperformat_id" ref="misl_comparative_statement.paperformat_cs_form"/>
+            <field name="print_report_name">'Comparative Statement-%s' % (object.name if object.name else '')</field>
+        </record>
+    </data>     
+</odoo>

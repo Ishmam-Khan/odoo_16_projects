@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record model="ir.actions.act_window" id="action_mo_create">
+        <field name="name">Manufacturing Order</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">mrp.production</field>
+        <field name="view_mode">form,tree</field>
+        <field name="context">{
+            "default_user_id": uid,
+            }
+        </field>
+    </record>
+    <record id="mo_wizard_views" model="ir.ui.view">
+        <field name="name">mo.wizard.view</field>
+        <field name="model">mo.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Select Product">
+                <group>
+                    <field name="requisition_id" readonly="1"/>
+                    <field name="product_id" string="Product" required="1"/>
+                    <field name="qty"/>
+                    <field name="location_dest_id" invisible="1"/>
+                    <field name="requisition_line_id" invisible="1"/>
+                </group>
+                <footer>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                    <button name="%(action_mo_create)d" type="action"
+                            string="Create MO"
+                            context="{'default_product_id': product_id, 'default_requisition_id': requisition_id, 'product_qty': qty, 'default_requisition_line_id': requisition_line_id}"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="action_mo_wizard">
+        <field name="name">Select Product</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">mo.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="context">{'requisition_id': active_id}</field>
+    </record>
+</odoo>

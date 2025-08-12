@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+"access_cs_user","access_cs_user","misl_comparative_statement.model_comparative_statement","misl_comparative_statement.misl_group_cs",1,1,1,0
+"access_cs_user_purchase_user","access_cs_user_purchase_user","misl_comparative_statement.model_comparative_statement","purchase.group_purchase_user",1,0,0,0
+
+"access_procurement_user","access_procurement_user","misl_comparative_statement.model_procurement_event","purchase.group_purchase_user",1,1,1,0
+"access_procurement_line_user","access_procurement_line_user","misl_comparative_statement.model_procurement_event_line","purchase.group_purchase_user",1,1,1,0

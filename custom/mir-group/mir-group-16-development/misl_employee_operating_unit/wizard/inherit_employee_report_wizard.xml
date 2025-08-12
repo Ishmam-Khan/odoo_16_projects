@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="inherit_employee_report_wizard" model="ir.ui.view">
+        <field name="name">inherit.employee.report.wizard</field>
+        <field name="model">employee.report</field>
+        <field name="inherit_id" ref="misl_employee.employee_report_wizard_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='company_id']" position="after">
+                <field name="operating_unit_id"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

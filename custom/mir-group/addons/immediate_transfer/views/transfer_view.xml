@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="view_custom_transfer_form" model="ir.ui.view">
+        <field name="name">custom.transfer.form</field>
+        <field name="model">custom.transfer</field>
+        <field name="arch" type="xml">
+
+            <form string="Custom Transfer" create="1" edit="1">
+
+                <header>
+                        <button string="Confirm" type="object" name="action_confirm"
+                                class="btn-secondary"
+                                confirm="Are you sure want to confirm?"
+                                attrs="{'invisible': [('state', '!=', 'draft')]}"
+                        />
+
+                        <button string="Transfer" type="object" name="action_transfer"
+                                class="btn-primary"
+                                attrs="{'invisible': [('state', '!=', 'confirmed')]}"
+                        />
+                </header>
+
+
+            <div class="oe_chatter">
+                                <field name="message_follower_ids" widget="mail_followers"/>
+                                <field name="message_ids" widget="mail_thread"/>
+                            </div>
+
+
+                <sheet>
+                    <group>
+                        <field name="name" readonly="1"/>
+                        <field name="location_source_id"/>
+                        <field name="location_dest_id"/>
+                        <field name="state" readonly="1"/>
+                    </group>
+                    <notebook>
+                        <page string="Product Details">
+                            <field name="product_line_ids" attrs="{'readonly': [('state', 'in', ['done'])]}">
+                                <tree editable="bottom">
+                                    <field name="product_id"/>
+                                    <field name="uom_id"/>
+                                    <field name="quantity"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_custom_transfer" model="ir.actions.act_window">
+        <field name="name">Custom Transfers</field>
+        <field name="res_model">custom.transfer</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+
+
+    <menuitem id="menu_custom_transfer_root" name="Immediate Transfer" web_icon="immediate_transfer,static/description/itransfer.png"/>
+    <menuitem id="menu_custom_transfer_main" name="Transfers" parent="menu_custom_transfer_root"/>
+    <menuitem id="menu_custom_transfer_action" name="Manage Transfers" parent="menu_custom_transfer_main" action="action_custom_transfer"/>
+</odoo>

@@ -1,0 +1,24 @@
+<odoo>
+  <data>
+
+    <record id="inherit_stock_picking_form_view" model="ir.ui.view">
+      <field name="name">inherit.stock.picking.form.view</field>
+      <field name="model">stock.picking</field>
+      <field name="inherit_id" ref="stock.view_picking_form" />
+      <field name="arch" type="xml">
+
+        <xpath expr="//header" position="inside">
+          <field name="sale_id" invisible="1" />
+          <field name="picking_type_code" invisible="1" />
+          <button name="create_invoices" type="object" string="Create Invoice" attrs="{'invisible': ['|', '|', '|', ('account_move_id', '!=', False), ('state', '!=', 'done'), ('picking_type_code', '!=', 'outgoing'), ('sale_id', '=', False)]}" class="oe_highlight" />
+        </xpath>
+
+        <field name="origin" position="after">
+          <field name="account_move_id" attrs="{'invisible': [('account_move_id', '=', False)]}" force_save="1" />
+        </field>
+
+      </field>
+    </record>
+
+  </data>
+</odoo>

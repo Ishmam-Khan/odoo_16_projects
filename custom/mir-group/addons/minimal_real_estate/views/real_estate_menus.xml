@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <menuitem id="menu_real_estate_config" name="Configuration" sequence="10"/>
+    <menuitem id="menu_real_estate_type"
+              name="Type"
+              parent="menu_real_estate_config"
+              action="action_real_estate_type"
+              sequence="20"/>
+
+    <record id="action_real_estate_type" model="ir.actions.act_window">
+        <field name="name">Real Estate Types</field>
+        <field name="res_model">real.estate.type</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+</odoo>

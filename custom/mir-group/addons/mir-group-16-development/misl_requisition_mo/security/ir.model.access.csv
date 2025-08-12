@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_mo_wizard,access_mo_wizard,model_mo_wizard,base.group_user,1,1,1,1
+access_requisition_mrp_production,access_requisition_mrp_production,mrp.model_mrp_production,misl_requisition.misl_requisition_user,1,0,0,0

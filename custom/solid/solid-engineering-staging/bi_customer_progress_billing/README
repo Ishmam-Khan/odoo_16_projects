@@ -1,0 +1,10 @@
+
+Version 16.0.0.1 
+    - Resolved issue in progress billing report below the tax field it shows Subtotal amount which is not proper.
+
+16.0.0.2 ==> Now process billing information filter data based on customer/vendor, analytic account, and move type and also separate billing information for invoice and bill and also update progress billing report.
+Version 16.0.0.3 --< pyc file removed
+
+=> 16.0.0.4 : Improved an index as per latest changes.
+
+16.0.0.5 ==> Fixed issue of when open journal entry at that time trace back occur.

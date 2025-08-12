@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Company 1: MCPL -->
+        <record id="res_company_mcpl" model="res.company">
+            <field name="name">MCPL</field>
+        </record>
+
+        <!-- Company 2: MCBL -->
+        <record id="res_company_mcbl" model="res.company">
+            <field name="name">MCBL</field>
+        </record>
+
+        <!-- Company 3: MCL -->
+        <record id="res_company_mcl" model="res.company">
+            <field name="name">MCL</field>
+        </record>
+
+        <!-- Main Company: MG -->
+        <record id="res_company_mg" model="res.company">
+            <field name="name">MG</field>
+        </record>
+    </data>
+</odoo>
+

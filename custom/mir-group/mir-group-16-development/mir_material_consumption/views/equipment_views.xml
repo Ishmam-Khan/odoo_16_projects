@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+  <data>
+
+    <record id="equipment_view_tree" model="ir.ui.view" >
+      <field name="name">equipment view tree</field>
+      <field name="model">mir.equipment</field>
+      <field name="arch" type="xml">
+        <tree string="Equipment" default_order="name asc">
+          <field name="name" />
+          <field name="equipment_type_id" />
+          <field name="capacity" />
+          <field name="company_id" optional="hide"/>
+          <field name="partner_id" optional="hide"/>
+          <field name="partner_ref" optional="hide"/>
+          <field name="model" optional="hide"/>
+          <field name="serial_no" optional="hide"/>
+          <field name="consumption_location_id" optional="hide"/>
+          <field name="maintenance_location_id" optional="hide"/>
+        </tree>
+      </field>
+    </record>
+
+    <record id="equipment_view_form" model="ir.ui.view" >
+      <field name="name">equipment view form</field>
+      <field name="model">mir.equipment</field>
+      <field name="arch" type="xml">
+        <form string="Equipment">
+          <sheet string="Equipment">
+            <div class="oe_title mb-4">
+              <label for="name" />
+              <h1>
+                <field name="name" placeholder="e.g. Plant" />
+              </h1>
+            </div>
+            <group name="main">
+              <group name="main_1">
+                <field name="equipment_type_id" />
+                <label for="capacity"/>
+                <div class="o_row" name="capacity">
+                  <field name="capacity"/> <span>m3/h</span>
+                </div>
+                <field name="company_id" options="{'no_create': True}" groups="base.group_multi_company"/>
+              </group>
+              <group name="main_2">
+                <label for="pumping_rate"/>
+                <div class="o_row" name="pumping_rate">
+                  <field name="pumping_rate"/> <span>cm/h</span>
+                </div>
+                <label for="cylinder_diameter"/>
+                <div class="o_row" name="cylinder_diameter">
+                  <field name="cylinder_diameter"/><span>mm</span>
+                </div>
+              </group>
+            </group>
+            <notebook>
+              <page name="consumption_info" string="Consumption Info">
+                <group name="consumption_config">
+                  <group>
+                    <field name="consumption_location_id" />
+                    <field name="maintenance_location_id" optional="hide"/>
+                    <field name="consumption_account_id"/>
+                    <field name="maintenance_account_id"/>
+                  </group>
+                </group>
+              </page>
+              <page name="product_info" string="Product Info">
+                <group name="product_info">
+                  <group>
+                    <field name="partner_id" />
+                    <field name="partner_ref" />
+                    <field name="cost" />
+                  </group>
+                  <group>
+                    <field name="model" />
+                    <field name="serial_no" />
+                    <field name="warranty" />
+                  </group>
+                </group>
+              </page>
+              <page name="other_info" string="Other Info">
+                <group name="group_other_info">
+                  <group name="other_1">
+                    <label for="productivity"/>
+                    <div class="o_row" name="productivity">
+                      <field name="productivity"/> <span>m3</span>
+                    </div>
+                    <label for="aggregate_bin"/>
+                    <div class="o_row" name="aggregate_bin">
+                      <field name="aggregate_bin"/> <span>Quantity</span>
+                    </div>
+                    <label for="discharge_height"/>
+                    <div class="o_row" name="discharge_height">
+                      <field name="discharge_height"/> <span>m</span>
+                    </div>
+                  </group>
+                  <group name="other_2">
+                    <field name="transformer" />
+                    <field name="voltage" />
+                  </group>
+                </group>
+              </page>
+              <page name="description" string="Description">
+                <group name="description_note">
+                  <group name="note">
+                    <field name="note" />
+                  </group>
+                </group>
+              </page>
+            </notebook>
+          </sheet>
+          <div class="oe_chatter">
+            <field name="message_follower_ids" groups="base.group_user"/>
+            <field name="activity_ids"/>
+            <field name="message_ids"/>
+          </div>
+        </form>
+      </field>
+    </record>
+
+    <!-- Equipment type views -->
+    <record id="equipment_type_view_tree" model="ir.ui.view" >
+      <field name="name">equipment view tree</field>
+      <field name="model">equipment.type</field>
+      <field name="arch" type="xml">
+        <tree string="Equipment Type" default_order="name asc" editable="top">
+          <field name="name" />
+        </tree>
+      </field>
+    </record>
+
+    <record id="equipment_type_view_form" model="ir.ui.view" >
+      <field name="name">equipment type view form</field>
+      <field name="model">equipment.type</field>
+      <field name="arch" type="xml">
+        <form string="Equipment Type">
+          <sheet string="Equipment Type">
+            <div class="oe_title">
+              <label for="name" />
+              <h1>
+                <field name="name" placeholder="Equipment Name" />
+              </h1>
+            </div>
+          </sheet>
+          <div class="oe_chatter">
+            <field name="message_follower_ids" groups="base.group_user"/>
+            <field name="activity_ids"/>
+            <field name="message_ids"/>
+          </div>
+        </form>
+      </field>
+    </record>
+
+
+    <!-- window actions -->
+    <record id="equipment_action_window" model="ir.actions.act_window" >
+      <field name="name">Equipment</field>
+      <field name="res_model">mir.equipment</field>
+      <field name="view_mode">tree,form</field>
+    </record>
+    <record id="equipment_type_action_window" model="ir.actions.act_window" >
+      <field name="name">Equipment Type</field>
+      <field name="res_model">equipment.type</field>
+      <field name="view_mode">tree,form</field>
+    </record>
+
+
+    <!-- menu items -->
+    <menuitem
+      id="menu_equipment"
+      name="Equipment"
+      sequence="15"
+      parent="mir_material_consumption.menu_root"
+      action="equipment_action_window"
+      groups="mir_material_consumption.group_material_consumption_own"
+      />
+    <menuitem
+      id="menu_equipment_type"
+      name="Equipment Type"
+      parent="mir_material_consumption.menu_config"
+      sequence="15"
+      action="equipment_type_action_window"
+      groups="mir_material_consumption.group_material_consumption_manager"
+      />
+  </data>
+</odoo>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="group_category_client_visit" model="ir.module.category">
+        <field name="name">Client Visit Access</field>
+        <field name="description">Groups related to Client Visit operations</field>
+        <field name="sequence">10</field>
+    </record>
+
+    <record id="group_client_visit_salesperson" model="res.groups">
+      <field name="name">Client Visit Salesperson</field>
+      <field name="category_id" ref="client_visit.group_category_client_visit"/>
+    </record>
+</odoo>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="transfer_report_wizard_view" model="ir.ui.view">
+        <field name="name">transfer.report.wizard.view</field>
+        <field name="model">transfer.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <group>
+                        <field name="from_date"/>
+                        <field name="to_date"/>
+                        <field name="product_ids" options="{'no_create': True}" widget="many2many_tags"/>
+                        <field name="warehouse_id"/>
+                        <field name="active_destination_whs"/>
+
+<!--                        <field name="destination_ids" attrs="{'invisible': [('active_destination_whs', '=', False)]}" widget="many2many_tags"/>-->
+<!--                        <field name="destination_ids" attrs="{'invisible': 1}" widget="many2many_tags"/>-->
+                        <field name="destination_warehouse_id" attrs="{'invisible': [('active_destination_whs', '=', True)]}"/>
+                        <field name="company_id"/>
+                    </group>
+                </group>
+                <footer>
+                    <button name="preview_pdf" string="Preview" type="object" class="btn-outline-info"/>
+                    <button name="print_pdf" string="Print PDF" icon="fa-print" type="object"
+                            class="btn-outline-primary"/>
+                    <button string="Cancel" class="btn-outline-danger" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_transfer_report_wizard" model="ir.actions.act_window">
+        <field name="name">Transfer Report</field>
+        <field name="res_model">transfer.wizard</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="transfer_report_wizard_view"/>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="menu_transfer_report_wizard"
+              name="Transfer Report"
+              action="action_transfer_report_wizard"
+              groups="stock.group_stock_user"
+              parent="misl_internal_transfer.menu_internal_transfer_reporting"/>
+</odoo>

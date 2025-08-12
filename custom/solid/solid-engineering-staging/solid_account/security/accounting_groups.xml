@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <record model="ir.module.category" id="module_solid_account_move_category">
+            <field name="name">Customer Invoice / Vendor Bill</field>
+            <field name="sequence">10</field>
+        </record>
+
+        <record id="solid_account_reset_to_draft" model="res.groups">
+            <field name="name">Reset to Draft</field>
+            <field name="category_id" ref="solid_account.module_solid_account_move_category"/>
+        </record>
+
+        <record id="solid_account_cancel_button" model="res.groups">
+            <field name="name">Cancel</field>
+            <field name="category_id" ref="solid_account.module_solid_account_move_category"/>
+        </record>
+
+        <record id="solid_account_can_edit_accounting_date" model="res.groups">
+            <field name="name">Edit Accounting Date</field>
+            <field name="category_id" ref="solid_account.module_solid_account_move_category"/>
+        </record>
+
+
+        <record model="ir.module.category" id="module_solid_account_payment_category">
+            <field name="name">Customer Payment / Vendor Payment</field>
+            <field name="sequence">11</field>
+        </record>
+
+        <record id="solid_account_payment_reset_to_draft" model="res.groups">
+            <field name="name">Reset to Draft</field>
+            <field name="category_id" ref="solid_account.module_solid_account_payment_category"/>
+        </record>
+
+        <record id="solid_account_payment_cancel_button" model="res.groups">
+            <field name="name">Cancel</field>
+            <field name="category_id" ref="solid_account.module_solid_account_payment_category"/>
+        </record>
+    </data>
+</odoo>

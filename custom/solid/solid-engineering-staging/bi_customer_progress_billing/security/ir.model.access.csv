@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+bi_customer_progress_billing.access_po_analytic_account,access_po_analytic_account,bi_customer_progress_billing.model_po_analytic_account,base.group_user,1,1,1,1
+bi_customer_progress_billing.access_ammendmend_wizard,access_ammendmend_wizard,bi_customer_progress_billing.model_ammendmend_wizard,base.group_user,1,1,1,1
+bi_customer_progress_billing.access_ammendmend_line,access_ammendmend_line,bi_customer_progress_billing.model_ammendmend_line,base.group_user,1,1,1,1

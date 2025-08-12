@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <data noupdate="0">
+    <record id="cat_fleet" model="product.category">
+      <field name="parent_id" ref="product.product_category_all"/>
+      <field name="name">Fleet</field>
+    </record>
+    <record id="cat_fuel" model="product.category">
+      <field name="parent_id" ref="cat_fleet"/>
+      <field name="name">Fuel</field>
+    </record>
+  </data>
+</odoo>

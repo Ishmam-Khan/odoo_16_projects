@@ -1,0 +1,51 @@
+<odoo>
+  <data>
+      <record id="misl_internal_transfer_graph" model="ir.ui.view">
+          <field name="name">stock.picking.transfer.graph</field>
+          <field name="model">stock.picking</field>
+          <field name="arch" type="xml">
+              <graph string="Stock Pickings Analysis" sample="1">
+                  <field name="partner_id" type="row"/>
+                  <field name="done_qty" type="measure"/>
+              </graph>
+          </field>
+      </record>
+
+      <record model="ir.ui.view" id="misl_internal_transfer_pivot">
+            <field name="name">stock.picking.pivot</field>
+            <field name="model">stock.picking</field>
+            <field name="arch" type="xml">
+                <pivot string="Stock picking" display_quantity="1" sample="1">
+                    <field name="partner_id" type="row"/>
+                    <field name="done_qty" type="measure"/>
+                </pivot>
+            </field>
+        </record>
+
+    <record id="action_view_transfer" model="ir.actions.act_window">
+      <field name="name">Transfers</field>
+      <field name="res_model">stock.picking</field>
+      <field name="view_mode">tree,form,kanban,pivot,graph</field>
+      <field name="context">{'default_is_internal': True}</field>
+      <field name="domain">[('picking_type_id.code','=','internal')]</field>
+    </record>
+
+
+    <!-- menu categories -->
+    <menuitem
+      name="Transfers"
+      id="misl_internal_transfer.menu_internal_transfer"
+      parent="misl_transfer.menu_root"
+      action="action_view_transfer"
+      sequence="30"
+    />
+
+      <menuitem
+      name="Reporting"
+      id="menu_internal_transfer_reporting"
+      parent="misl_transfer.menu_root"
+      sequence="40"
+    />
+
+  </data>
+</odoo>

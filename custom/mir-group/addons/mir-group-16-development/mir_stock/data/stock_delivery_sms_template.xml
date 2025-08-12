@@ -1,0 +1,13 @@
+<?xml version="1.0" ?>
+<odoo>
+    <data noupdate="0">
+        <record id="stock_delivery_sms_template" model="sms.template">
+            <field name="name">Delivery Confirmation SMS Template</field>
+            <field name="model_id" ref="stock.model_stock_picking"/>
+            <field name="body">
+              {{ "ID: " + str(object.partner_id.customer_serial_number) + ", Your Order:" + str(object.sale_id.name) + ",Challan:" + str(object.name) + ",Qty:" + str(','.join(str(line.quantity_done) + line.product_uom.name for line in object.move_ids_without_package)) + " is on its way!" + " Vehicle:" + str((object.fleet_vehicle) if object.transport_mode == 'customer' else(object.fleet_vehicle_id.license_plate) if object.transport_mode == 'company' and object.is_rented == False else(object.rental_vehicle_id.name) if object.transport_mode == 'company' and object.is_rented == True else(object.fleet_vehicle) if object.transport_mode == 'pcriver' else(object.rental_vehicle_id.name) if object.transport_mode == 'ccriver' and object.is_rented == True else(object.fleet_vehicle_id.license_plate) if object.transport_mode == 'ccriver' and object.is_rented == False else "") + ",Driver:" + str((object.driver_phone) if object.driver_phone else "") + "." + "New Balance: " + str("%.2f" % object.partner_id.total_due) }}
+            </field>
+        </record>
+    </data>
+</odoo>
+

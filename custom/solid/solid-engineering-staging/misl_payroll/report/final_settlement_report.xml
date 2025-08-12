@@ -1,0 +1,497 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <template id="report_misl_final_settlement">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="misl_payroll.solid_final_settlement_external_layout">
+                    <head>
+                        <style type="text/css">
+                            .page{
+                            font-family: Arial;
+                            font-size: 10pt;
+                            }
+                            .info-block{
+                            border: 1px solid black;
+                            height: 100%;
+                            padding: 3px !important;
+                            }
+                            table {
+                            border-collapse: collapse;
+                            }
+                            table, td {
+                            border-left: 1px solid black;
+                            border-right: 1px solid black;
+                            border-top: none;
+                            border-bottom: none;
+                            }
+                            thead, th{
+                            border: 1px solid black;
+                            }
+                            tbody tr:last-child td{
+                            border-bottom: 1px solid black;
+                            }
+                            .signature{
+                            border-top: 1px solid black;
+                            margin: 10px !important;
+                            }
+                        </style>
+                    </head>
+                    <div class="page">
+                        <div class="row">
+                            <div class="col-12 text-center" style="font-weight: bold; font-size: 12pt;">
+                                FULL AND FINAL SETTLEMENT
+                            </div>
+                        </div>
+
+                        <div class="row mt-3">
+                            <t t-set="payslip_lines" t-value="o.get_salary_computation_lines()"/>
+                            <t t-set="no_of_allowances" t-value="payslip_lines['no_of_allowances']"/>
+                            <t t-set="current_allowance_index" t-value="0"/>
+                            <t t-set="total_sum" t-value="0"/>
+                            <div class="col-12 info-block">
+                                Name:
+                                <strong>
+                                    <span t-esc="o.employee_id.name"/>
+                                </strong>
+                                <br/>
+
+                                EMP No:
+                                <strong>
+                                    <span t-esc="o.employee_id.x_studio_employee_id"/>
+                                </strong>
+                                <br/>
+
+                                Project Deployed:
+                                <strong>
+                                    <span t-esc="o.employee_id.department_id.name"/>
+                                </strong>
+                                <br/>
+
+                                DOJ (SEL):
+                                <strong>
+                                    <t t-if="o.employee_id.joining_date">
+                                        <span t-esc="o.employee_id.joining_date.strftime('%d-%m-%Y')"/>
+                                    </t>
+                                    <t t-else="">
+
+                                    </t>
+                                </strong>
+                                <br/>
+
+                                Resignation Date:
+                                <strong>
+                                    <t t-if="o.resignation_date">
+                                        <span t-esc="o.resignation_date.strftime('%d-%m-%Y')"/>
+                                    </t>
+                                    <t t-else="">
+
+                                    </t>
+                                </strong>
+                                <br/>
+
+                                Last Working Day:
+                                <strong>
+                                    <t t-if="o.contract_id.date_end">
+                                        <span t-esc="o.contract_id.date_end.strftime('%d-%m-%Y')"/>
+                                    </t>
+                                    <t t-else="">
+
+                                    </t>
+                                </strong>
+                                <br/>
+
+                                Base Salary:
+                                <strong>
+                                    <span t-esc="'%.3f'% o.contract_id.wage"/>
+                                </strong>
+                                <br/>
+
+                                <div>
+                                    <t t-if="o.contract_id.x_studio_pa &gt; 0">
+                                        PA:
+                                        <strong>
+                                            <t t-esc="'%.3f'% o.contract_id.x_studio_pa"/>
+                                        </strong>
+                                        <br/>
+                                    </t>
+                                    <t t-else="">
+                                        <t t-esc="''"/>
+                                    </t>
+
+                                    <t t-if="o.contract_id.x_studio_hra &gt; 0">
+                                        House Rent Allowance:
+                                        <strong>
+                                            <t t-esc="'%.3f'% o.contract_id.x_studio_hra"/>
+                                        </strong>
+                                        <br/>
+                                    </t>
+                                    <t t-else="">
+                                        <t t-esc="''"/>
+                                    </t>
+
+                                    <t t-if="o.contract_id.x_studio_trp &gt; 0">
+                                        Transport Allowance:
+                                        <strong>
+                                            <t t-esc="'%.3f'% o.contract_id.x_studio_trp"/>
+                                        </strong>
+                                        <br/>
+                                    </t>
+                                    <t t-else="">
+                                        <t t-esc="''"/>
+                                    </t>
+
+                                    <t t-if="o.contract_id.x_studio_special_all &gt; 0">
+                                        Special Allowance:
+                                        <strong>
+                                            <t t-esc="'%.3f'% o.contract_id.x_studio_special_all"/>
+                                        </strong>
+                                        <br/>
+                                    </t>
+
+                                    <t t-if="o.contract_id.x_studio_hardship_all &gt; 0">
+                                        Hardship Allowance:
+                                        <strong>
+                                            <t t-esc="'%.3f'% o.contract_id.x_studio_hardship_all"/>
+                                        </strong>
+                                        <br/>
+                                    </t>
+
+                                    <t t-if="o.contract_id.x_studio_desert_all &gt; 0">
+                                        Desert Allowance:
+                                        <strong>
+                                            <t t-esc="'%.3f'% o.contract_id.x_studio_desert_all"/>
+                                        </strong>
+                                        <br/>
+                                    </t>
+
+                                    <t t-if="o.contract_id.x_studio_separation_all &gt; 0">
+                                        Separation Allowance:
+                                        <strong>
+                                            <t t-esc="'%.3f'% o.contract_id.x_studio_separation_all"/>
+                                        </strong>
+                                        <br/>
+                                    </t>
+
+                                    <t t-if="o.contract_id.x_studio_hra_special_all &gt; 0">
+                                        HRA Special Allowance:
+                                        <strong>
+                                            <t t-esc="'%.3f'% o.contract_id.x_studio_hra_special_all"/>
+                                        </strong>
+                                        <br/>
+                                    </t>
+
+                                    <t t-if="o.contract_id.x_studio_extra_duty_all &gt; 0">
+                                        Extra Duty Allowance:
+                                        <strong>
+                                            <t t-esc="'%.3f'% o.contract_id.x_studio_extra_duty_all"/>
+                                        </strong>
+                                        <br/>
+                                    </t>
+
+
+                                    <t t-if="o.contract_id.x_studio_cola &gt; 0">
+                                        COLA:
+                                        <strong>
+                                            <t t-esc="'%.3f'% o.contract_id.x_studio_cola"/>
+                                        </strong>
+                                        <br/>
+                                    </t>
+
+
+                                    <t t-if="o.contract_id.x_studio_education_all &gt; 0">
+                                        Education Allowance:
+                                        <strong>
+                                            <t t-esc="'%.3f'% o.contract_id.x_studio_education_all"/>
+                                        </strong>
+                                        <br/>
+                                    </t>
+
+                                    <t t-if="o.contract_id.x_studio_shift_allowance_2 &gt; 0">
+                                        Shift Allowance:
+                                        <strong>
+                                            <t t-esc="'%.3f'% o.contract_id.x_studio_shift_allowance_2"/>
+                                        </strong>
+                                        <br/>
+                                    </t>
+
+
+                                    <t t-if="o.contract_id.x_studio_duqm_allowance &gt; 0">
+                                        DUQM Allowance:
+                                        <strong>
+                                            <t t-esc="'%.3f'% o.contract_id.x_studio_duqm_allowance"/>
+                                        </strong>
+                                        <br/>
+                                    </t>
+
+
+                                    <t t-if="o.contract_id.x_studio_other_all &gt; 0">
+                                        Other Allowance:
+                                        <strong>
+                                            <t t-esc="'%.3f'% o.contract_id.x_studio_other_all"/>
+                                        </strong>
+                                        <br/>
+                                    </t>
+                                    <t t-else="">
+                                        <t t-esc="''"/>
+                                    </t>
+
+                                    <t t-if="o.contract_id.x_studio_allowances_all &gt; 0">
+                                        GSM Allowance:
+                                        <strong>
+                                            <t t-esc="'%.3f'% o.contract_id.x_studio_allowances_all"/>
+                                        </strong>
+                                        <br/>
+                                    </t>
+                                    <t t-else="">
+                                        <t t-esc="''"/>
+                                    </t>
+                                </div>
+                                Total:
+                                <strong>
+                                    <span t-esc="'%.3f'% (total_sum + o.contract_id.wage + o.contract_id.x_studio_other_all + o.contract_id.x_studio_trp + o.contract_id.x_studio_hra + o.contract_id.x_studio_pa + o.contract_id.x_studio_shift_allowance_2 + o.contract_id.x_studio_education_all + o.contract_id.x_studio_extra_duty_all + o.contract_id.x_studio_separation_all + o.contract_id.x_studio_hardship_all + o.contract_id.x_studio_special_all + o.contract_id.x_studio_desert_all + o.contract_id.x_studio_hra_special_all + o.contract_id.x_studio_cola + o.contract_id.x_studio_duqm_allowance + o.contract_id.x_studio_allowances_all)"/>
+                                </strong>
+                                <br/>
+                                Remarks:
+                                <strong>
+                                    <span t-esc="o.remarks"/>
+                                </strong>
+                                <br/>
+                            </div>
+                        </div>
+
+                        <div class="row mt-3">
+                            <table class="table">
+                                <thead style="text-align: center;">
+                                    <tr>
+                                        <th scope="col">PAYMENTS</th>
+                                        <th scope="col">REMARKS</th>
+                                        <th scope="col">AMOUNT (OMR)</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>
+                                            Salary Payment
+                                        </td>
+                                        <td>
+
+                                        </td>
+                                        <td class="text-end" style="font-weight: bold;">
+                                            <t t-esc="'%.3f'% payslip_lines['total_salary_with_overtime']['amount']"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            Extra Salary Payment
+                                        </td>
+                                        <td class="text-center">
+                                            <t t-if="o.extra_salary_payment_from">
+                                                <t t-esc="o.extra_salary_payment_from.strftime('%B %d, %Y')"/>
+                                            </t>
+                                            <t t-else="">
+
+                                            </t>
+
+                                            <t t-if="o.extra_salary_payment_to">
+                                                to
+                                                <t t-esc="o.extra_salary_payment_to.strftime('%B %d, %Y')"/>
+                                            </t>
+                                            <t t-else="">
+
+                                            </t>
+                                        </td>
+                                        <td class="text-end" style="font-weight: bold;">
+                                            <t t-esc="'%.3f'% payslip_lines['extra_salary_payment']['amount']"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            Gratuity Payment
+                                        </td>
+                                        <td>
+
+                                        </td>
+                                        <td class="text-end" style="font-weight: bold;">
+                                            <t t-esc="'%.3f'% payslip_lines['gratuity']['amount']"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            Leave Salary (Days)
+                                        </td>
+                                        <td>
+
+                                        </td>
+                                        <td class="text-end" style="font-weight: bold;">
+                                            <t t-esc="'%.3f'% payslip_lines['leave_salary']['amount']"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            Security Deposit Fund
+                                        </td>
+                                        <td>
+
+                                        </td>
+                                        <td class="text-end" style="font-weight: bold;">
+                                            <t t-esc="'%.3f'% payslip_lines['security_deposit_fund']['amount']"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            Air Ticket Eligibility
+                                        </td>
+                                        <td>
+
+                                        </td>
+                                        <td class="text-end" style="font-weight: bold;">
+                                            <t t-esc="'%.3f'% payslip_lines['air_ticket']['amount']"/>
+                                        </td>
+                                    </tr>
+                                    <tr style="border-bottom: 1px solid black;">
+                                        <td>
+                                            Deductions
+                                        </td>
+                                        <td>
+
+                                        </td>
+                                        <td class="text-end" style="font-weight: bold;">
+                                            <t t-esc="'%.3f'% payslip_lines['total_deduction']['amount']"/>
+                                        </td>
+                                    </tr>
+                                    <tr style="border-bottom: 1px solid black;">
+                                        <td colspan="2" class="text-center">
+                                            Net Payable to employee RO
+                                        </td>
+                                        <td class="text-end" style="font-weight: bold;">
+                                            <t t-esc="'%.3f'% payslip_lines['settlement_total_payable']['amount']"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="2" class="text-center">
+                                            In Figures
+                                        </td>
+                                        <td class="text-end" style="font-weight: bold;">
+                                            <t t-esc="o.currency_id.amount_to_text(payslip_lines['settlement_total_payable']['amount'])"/>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="row" style="margin-top: 100px; font-weight: bold;">
+                            <div class="col-4 text-center">
+                                <div class="signature">
+                                    <p style="margin-top: 5px;">Prepared By</p>
+                                </div>
+                            </div>
+
+                            <div class="col-4 text-center">
+                                <div class="signature">
+                                    <p style="margin-top: 5px;">Reviewed By</p>
+                                </div>
+                            </div>
+
+                            <div class="col-4 text-center">
+                                <div class="signature">
+                                    <p style="margin-top: 5px;">Received By</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row" style="line-height: 1.1; margin-top: 100px; font-size: 10pt;">
+                            Received above mentioned amount in full &amp; final settlement &amp; there is no dues
+                            balance from company side. I am accepting this as full &amp; final settlement.
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <template id="solid_final_settlement_external_layout">
+        <t t-if="not o" t-set="o" t-value="doc"/>
+
+        <t t-if="not company">
+            <!-- Multicompany -->
+            <t t-if="company_id">
+                <t t-set="company" t-value="company_id"/>
+            </t>
+            <t t-elif="o and 'company_id' in o and o.company_id.sudo()">
+                <t t-set="company" t-value="o.company_id.sudo()"/>
+            </t>
+            <t t-else="else">
+                <t t-set="company" t-value="res_company"/>
+            </t>
+        </t>
+        <t t-call="misl_payroll.solid_final_settlement_external_layout_standard">
+            <t t-out="0"/>
+        </t>
+
+    </template>
+
+    <template id="solid_final_settlement_external_layout_standard">
+        <div t-attf-class="header o_company_#{company.id}_layout" t-att-style="report_header_style">
+            <div class="row">
+                <div class="col-4" style="margin: 25px;">
+                    <img t-if="company.logo" t-att-src="image_data_uri(company.logo)" style="max-height: 50px;"
+                         alt="Logo"/>
+                </div>
+                <div class="col-8" style="margin: 25px;">
+                    <img src="misl_payroll/static/img/Bismillah_Arabic.png"
+                         style="max-height: 70px; max-width: 200px;"/>
+                </div>
+            </div>
+        </div>
+
+        <div t-attf-class="article o_report_layout_standard o_company_#{company.id}_layout {{  'o_report_layout_background' if company.layout_background in ['Geometric', 'Custom']  else  '' }}"
+             t-attf-style="background-image: url({{ 'data:image/png;base64,%s' % company.layout_background_image.decode('utf-8') if company.layout_background_image and company.layout_background == 'Custom' else '/base/static/img/bg_background_template.jpg' if company.layout_background == 'Geometric' else ''}});"
+             t-att-data-oe-model="o and o._name" t-att-data-oe-id="o and o.id"
+             t-att-data-oe-lang="o and o.env.context.get('lang')">
+            <div class="pt-2">
+                <!-- This div ensures that the address is not cropped by the header. -->
+                <t t-call="web.address_layout"/>
+            </div>
+            <t t-out="0"/>
+        </div>
+
+        <div t-attf-class="footer o_standard_footer o_company_#{company.id}_layout">
+            <div class="text-center" style="border-top: 1px solid black; font-size: 10pt; font-family: Arial;">
+                <ul class="list-inline mb-2">
+                    <div t-field="company.report_footer"/>
+                    <div>
+                        Printed Date and Time:
+                        <span t-esc="(datetime.datetime.now()+relativedelta(hours=4)).strftime('%Y-%m-%d %H:%M')"/>
+                    </div>
+                </ul>
+            </div>
+        </div>
+    </template>
+
+    <record id="paperformat_final_settlement_misl" model="report.paperformat">
+        <field name="name">Final Settlement Report Paper Format</field>
+        <field name="default" eval="True"/>
+        <field name="format">A4</field>
+        <field name="page_height">0</field>
+        <field name="page_width">0</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">30</field>
+        <field name="margin_bottom">30</field>
+        <field name="margin_left">5</field>
+        <field name="margin_right">5</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">26</field>
+        <field name="dpi">90</field>
+    </record>
+
+    <record id="action_report_final_settlement" model="ir.actions.report">
+        <field name="name">Full and Final Settlement</field>
+        <field name="model">hr.payslip</field>
+        <field name="report_type">qweb-html</field>
+        <field name="report_name">misl_payroll.report_misl_final_settlement</field>
+        <field name="report_file">misl_payroll.report_misl_final_settlement</field>
+        <field name="binding_model_id" ref="hr_payroll.model_hr_payslip"/>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="misl_payroll.paperformat_final_settlement_misl"/>
+    </record>
+</odoo>
